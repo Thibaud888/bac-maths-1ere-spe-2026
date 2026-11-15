@@ -1,0 +1,763 @@
+{
+  "chapitre": "mouvement",
+  "sections": [
+    {
+      "notion": "n-mouvement-vecteurs",
+      "blocs": [
+        {
+          "id": "l-mouvement-001",
+          "type": "idee",
+          "texte": "Le compteur d'une voiture affiche la vitesse à chaque instant, pas une moyenne sur le trajet. En seconde et en première, tu as approché le vecteur vitesse avec deux positions voisines, séparées par une petite durée. En terminale, on fait tendre cette durée vers zéro : le vecteur vitesse devient la **dérivée** du vecteur position. De même, le vecteur accélération décrit comment la vitesse change : c'est la dérivée du vecteur vitesse."
+        },
+        {
+          "id": "l-mouvement-002",
+          "type": "rappel",
+          "titre": "Rappel : position et vitesse",
+          "capacites": ["bo-pc1-mouvement-01"],
+          "texte": "Pour décrire un mouvement, on choisit un **référentiel** : un objet de référence, muni d'un repère et d'une horloge. Le système est modélisé par un point $M$. Sa position à l'instant $t$ est donnée par le **vecteur position** $\\overrightarrow{OM}$, où $O$ est l'origine du repère.\n\nEn première, le vecteur vitesse en $M_i$ est approché à partir de deux positions successives, $M_i$ à l'instant $t_i$ et $M_{i+1}$ à l'instant $t_{i+1}$ :\n\n$$\\vec{v}_i \\approx \\frac{\\overrightarrow{M_iM_{i+1}}}{t_{i+1} - t_i}$$\n\nSa valeur s'exprime en mètres par seconde ($\\mathrm{m \\cdot s^{-1}}$)."
+        },
+        {
+          "id": "l-mouvement-003",
+          "type": "rappel",
+          "titre": "Rappel : dériver une fonction du temps",
+          "capacites": ["bo-pc-mouvement-11"],
+          "lien": "1e:derivation",
+          "texte": "En physique, la variable est souvent le temps $t$. La dérivée de $x(t)$ par rapport au temps se note $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$, qui se lit « dé x sur dé t » : c'est la fonction $x'$ des maths. C'est la limite du taux de variation $\\dfrac{x(t + \\Delta t) - x(t)}{\\Delta t}$ quand la durée $\\Delta t$ (« delta t ») tend vers $0$. Les règles de première suffisent :\n\n- la dérivée d'une constante est nulle ;\n- $(t)' = 1$, $(t^2)' = 2t$ et $(t^3)' = 3t^2$ ;\n- on dérive une somme terme à terme, et un facteur constant reste : $(k\\,u)' = k\\,u'$.\n\nPar exemple, si $x(t) = 4{,}9\\,t^2 + 2{,}0\\,t + 1{,}5$, alors $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = 9{,}8\\,t + 2{,}0$."
+        },
+        {
+          "id": "l-mouvement-004",
+          "type": "definition",
+          "titre": "Vecteur vitesse",
+          "capacites": ["bo-pc-mouvement-01", "bo-pc-mouvement-05"],
+          "texte": "Le **vecteur vitesse** $\\vec{v}$ d'un point $M$ est la dérivée de son vecteur position par rapport au temps :\n\n$$\\vec{v}(t) = \\frac{\\mathrm{d}\\overrightarrow{OM}}{\\mathrm{d}t}$$\n\nC'est la limite de $\\dfrac{\\overrightarrow{M(t)M(t + \\Delta t)}}{\\Delta t}$ quand $\\Delta t$ tend vers $0$. Le vecteur vitesse est tangent à la trajectoire et orienté dans le sens du mouvement ; sa valeur $v$ s'exprime en $\\mathrm{m \\cdot s^{-1}}$.\n\nDans un repère orthonormé $(O\\,;\\,\\vec{i},\\,\\vec{j},\\,\\vec{k})$ fixe dans le référentiel, $\\overrightarrow{OM} = x(t)\\,\\vec{i} + y(t)\\,\\vec{j} + z(t)\\,\\vec{k}$ : $x$, $y$ et $z$ sont les **coordonnées cartésiennes** de $M$. Les vecteurs $\\vec{i}$, $\\vec{j}$ et $\\vec{k}$ ne changent pas : on dérive chaque coordonnée.\n\n$$v_x = \\frac{\\mathrm{d}x}{\\mathrm{d}t} \\qquad v_y = \\frac{\\mathrm{d}y}{\\mathrm{d}t} \\qquad v_z = \\frac{\\mathrm{d}z}{\\mathrm{d}t}$$\n\nSa valeur est $v = \\sqrt{v_x^2 + v_y^2 + v_z^2}$."
+        },
+        {
+          "id": "l-mouvement-005",
+          "type": "figure",
+          "titre": "Vecteurs position et vitesse",
+          "capacites": ["bo-pc-mouvement-01"],
+          "figure": {
+            "type": "image",
+            "data": {
+              "src": "terminale/physique-chimie/mouvement/vecteurs-position-vitesse.svg",
+              "alt": "Repère d'origine O, avec ses vecteurs unitaires i et j. Une trajectoire courbe monte vers la droite. Le vecteur position OM va de l'origine O au point M(t) de la trajectoire. En M(t), le vecteur vitesse v, en violet, est tangent à la trajectoire et orienté dans le sens du mouvement. En tirets, la corde qui relie M(t) à une position un peu plus tardive, M(t + Δt) : sa direction est proche de celle du vecteur vitesse.",
+              "width": 480,
+              "height": 300
+            },
+            "caption": "Le vecteur position OM et le vecteur vitesse v, tangent à la trajectoire en M. Quand Δt tend vers 0, la corde M(t)M(t + Δt) prend la direction de v."
+          }
+        },
+        {
+          "id": "l-mouvement-006",
+          "type": "exemple",
+          "titre": "Calculer une vitesse à partir de la position",
+          "capacites": ["bo-pc-mouvement-05", "bo-pc-mouvement-06"],
+          "enonce": "Un palet glisse sur une table inclinée. Dans un repère $(O\\,;\\,\\vec{i},\\,\\vec{j})$ lié à la table, avec $\\vec{j}$ orienté vers le bas de la pente, les coordonnées de son vecteur position sont, pour $x$ et $y$ en mètres et $t$ en secondes :\n\n$$x(t) = 3{,}0\\,t \\qquad y(t) = 1{,}0\\,t^2$$\n\n**1.** Établir les coordonnées du vecteur vitesse.\n\n**2.** Calculer la valeur de la vitesse à l'instant $t = 2{,}0\\ \\mathrm{s}$.",
+          "etapes": [
+            {
+              "texte": "$v_x = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$.",
+              "pourquoi": "La dérivée de $t$ vaut $1$ et le facteur constant $3{,}0$ reste : la dérivée de $3{,}0\\,t$ est $3{,}0$."
+            },
+            {
+              "texte": "$v_y = \\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = 2{,}0\\,t$, en $\\mathrm{m \\cdot s^{-1}}$.",
+              "pourquoi": "$(t^2)' = 2t$, donc la dérivée de $1{,}0\\,t^2$ est $1{,}0 \\times 2t = 2{,}0\\,t$."
+            },
+            {
+              "texte": "À $t = 2{,}0\\ \\mathrm{s}$ : $v_x = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$ et $v_y = 2{,}0 \\times 2{,}0 = 4{,}0\\ \\mathrm{m \\cdot s^{-1}}$.",
+              "pourquoi": "$v_x$ ne dépend pas du temps : elle vaut $3{,}0\\ \\mathrm{m \\cdot s^{-1}}$ à chaque instant."
+            },
+            {
+              "texte": "$v = \\sqrt{v_x^2 + v_y^2} = \\sqrt{3{,}0^2 + 4{,}0^2} = \\sqrt{9{,}0 + 16} = \\sqrt{25} = 5{,}0\\ \\mathrm{m \\cdot s^{-1}}$.",
+              "pourquoi": "La valeur d'un vecteur est sa norme : elle se calcule avec ses coordonnées, comme une longueur en maths (théorème de Pythagore)."
+            },
+            {
+              "texte": "**Conclusion** : le vecteur vitesse a pour coordonnées $v_x = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$ et $v_y = 2{,}0\\,t$ ; à $t = 2{,}0\\ \\mathrm{s}$, la vitesse du palet vaut $v = 5{,}0\\ \\mathrm{m \\cdot s^{-1}}$."
+            }
+          ]
+        },
+        {
+          "id": "l-mouvement-007",
+          "type": "verifie",
+          "capacites": ["bo-pc-mouvement-06"],
+          "question": {
+            "enonce": "Un point se déplace sur un axe $(O\\,;\\,\\vec{i})$ : $x(t) = 2{,}0\\,t^2 - 4{,}0\\,t + 1{,}0$, avec $x$ en mètres et $t$ en secondes. Calcule la coordonnée $v_x$ de sa vitesse à l'instant $t = 3{,}0\\ \\mathrm{s}$.",
+            "reponse": {
+              "type": "numerique",
+              "valeur": 8,
+              "tolerance": 0.05,
+              "unite": "\\mathrm{m \\cdot s^{-1}}",
+              "chiffresSignificatifs": 2
+            },
+            "explication": "$v_x = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = 4{,}0\\,t - 4{,}0$ : la constante $1{,}0$ disparaît. À $t = 3{,}0\\ \\mathrm{s}$ : $v_x = 4{,}0 \\times 3{,}0 - 4{,}0 = 8{,}0\\ \\mathrm{m \\cdot s^{-1}}$."
+          }
+        },
+        {
+          "id": "l-mouvement-008",
+          "type": "rappel",
+          "titre": "Rappel : variation du vecteur vitesse et forces",
+          "capacites": ["bo-pc1-mouvement-01"],
+          "texte": "En première, tu as étudié la **variation du vecteur vitesse** entre deux instants voisins $t$ et $t + \\Delta t$ : $\\Delta\\vec{v} = \\vec{v}(t + \\Delta t) - \\vec{v}(t)$. Elle est liée aux forces extérieures qui s'exercent sur le système, de masse $m$ :\n\n$$\\sum \\vec{F} \\approx m\\,\\frac{\\Delta\\vec{v}}{\\Delta t}$$\n\nLe symbole $\\sum \\vec{F}$ se lit « somme des forces ». Si cette somme est nulle, le vecteur vitesse ne change pas ; sinon, $\\Delta\\vec{v}$ a la direction et le sens de $\\sum \\vec{F}$. Le quotient $\\dfrac{\\Delta\\vec{v}}{\\Delta t}$ mesure à quel rythme le vecteur vitesse change."
+        },
+        {
+          "id": "l-mouvement-009",
+          "type": "definition",
+          "titre": "Vecteur accélération",
+          "capacites": ["bo-pc-mouvement-01", "bo-pc-mouvement-05"],
+          "texte": "Le **vecteur accélération** $\\vec{a}$ d'un point $M$ est la dérivée de son vecteur vitesse par rapport au temps :\n\n$$\\vec{a}(t) = \\frac{\\mathrm{d}\\vec{v}}{\\mathrm{d}t}$$\n\nC'est la limite de $\\dfrac{\\Delta\\vec{v}}{\\Delta t}$ quand $\\Delta t$ tend vers $0$. Sa valeur $a$ s'exprime en mètres par seconde au carré ($\\mathrm{m \\cdot s^{-2}}$). Le vecteur vitesse peut changer de valeur, de direction ou de sens : dans chacun de ces cas, $\\vec{a}$ n'est pas nul.\n\nDans un repère orthonormé fixe, on dérive chaque coordonnée de $\\vec{v}$, donc on dérive deux fois celles de la position :\n\n$$a_x = \\frac{\\mathrm{d}v_x}{\\mathrm{d}t} = \\frac{\\mathrm{d}^2x}{\\mathrm{d}t^2}$$\n\net de même $a_y = \\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t}$, $a_z = \\dfrac{\\mathrm{d}v_z}{\\mathrm{d}t}$. La notation $\\dfrac{\\mathrm{d}^2x}{\\mathrm{d}t^2}$ se lit « dé deux x sur dé t deux ». Ces coordonnées peuvent être positives ou négatives ; la valeur est $a = \\sqrt{a_x^2 + a_y^2 + a_z^2}$."
+        },
+        {
+          "id": "l-mouvement-010",
+          "type": "exemple",
+          "titre": "L'accélération du palet",
+          "capacites": ["bo-pc-mouvement-05", "bo-pc-mouvement-06"],
+          "enonce": "On reprend le palet de l'exemple « Calculer une vitesse à partir de la position » : $v_x = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$ et $v_y = 2{,}0\\,t$, en $\\mathrm{m \\cdot s^{-1}}$.\n\nÉtablir les coordonnées de son vecteur accélération, puis décrire ce vecteur.",
+          "etapes": [
+            {
+              "texte": "$a_x = \\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t} = 0$.",
+              "pourquoi": "$v_x$ est une constante : sa dérivée est nulle."
+            },
+            {
+              "texte": "$a_y = \\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t} = 2{,}0\\ \\mathrm{m \\cdot s^{-2}}$.",
+              "pourquoi": "La dérivée de $2{,}0\\,t$ est $2{,}0$."
+            },
+            {
+              "texte": "$a = \\sqrt{0^2 + 2{,}0^2} = 2{,}0\\ \\mathrm{m \\cdot s^{-2}}$, à chaque instant.",
+              "pourquoi": "Aucune coordonnée ne dépend de $t$ : le vecteur accélération garde la même direction, le même sens et la même valeur."
+            },
+            {
+              "texte": "**Conclusion** : $a_x = 0$ et $a_y = 2{,}0\\ \\mathrm{m \\cdot s^{-2}}$. Le vecteur accélération du palet est constant : il a la direction et le sens de $\\vec{j}$, vers le bas de la pente, et sa valeur est $2{,}0\\ \\mathrm{m \\cdot s^{-2}}$."
+            }
+          ]
+        },
+        {
+          "id": "l-mouvement-011",
+          "type": "verifie",
+          "capacites": ["bo-pc-mouvement-05"],
+          "question": {
+            "enonce": "Vrai ou faux : si la valeur de la vitesse d'un point reste constante, son vecteur accélération est forcément nul.",
+            "reponse": {
+              "type": "vrai-faux",
+              "valeur": false,
+              "justification": "Le vecteur vitesse peut garder sa valeur et changer de direction, comme dans un virage pris à vitesse constante. Il varie alors, et $\\vec{a}$ n'est pas nul."
+            },
+            "explication": "$\\vec{a}$ est la dérivée du **vecteur** vitesse, pas de sa valeur. Un changement de direction suffit pour que $\\vec{a}$ ne soit pas nul : la notion « Mouvement circulaire et repère de Frenet » le détaille."
+          }
+        },
+        {
+          "id": "l-mouvement-013",
+          "type": "methode",
+          "titre": "Comment établir les coordonnées des vecteurs vitesse et accélération ?",
+          "capacites": ["bo-pc-mouvement-06"],
+          "etapes": [
+            "Repère ce que donne l'énoncé : les coordonnées du vecteur position, $x(t)$, $y(t)$ et parfois $z(t)$, ou directement celles du vecteur vitesse.",
+            "Dérive chaque coordonnée de position par rapport au temps : $v_x = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$, $v_y = \\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$, $v_z = \\dfrac{\\mathrm{d}z}{\\mathrm{d}t}$. Une coordonnée constante a une dérivée nulle.",
+            "Dérive chaque coordonnée de la vitesse : $a_x = \\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}$, $a_y = \\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t}$, $a_z = \\dfrac{\\mathrm{d}v_z}{\\mathrm{d}t}$.",
+            "Pour un instant donné, remplace $t$ par sa valeur, puis calcule $v = \\sqrt{v_x^2 + v_y^2 + v_z^2}$, et de même $a$.",
+            "Garde le signe de chaque coordonnée et écris les unités : $\\mathrm{m \\cdot s^{-1}}$ pour la vitesse, $\\mathrm{m \\cdot s^{-2}}$ pour l'accélération."
+          ],
+          "exemple": "l-mouvement-014"
+        },
+        {
+          "id": "l-mouvement-014",
+          "type": "exemple",
+          "titre": "Partir des coordonnées de la vitesse : un drone",
+          "capacites": ["bo-pc-mouvement-06"],
+          "enonce": "Un drone décolle. Dans un repère $(O\\,;\\,\\vec{i},\\,\\vec{j})$, avec $\\vec{j}$ vertical vers le haut, les coordonnées de son vecteur vitesse sont, pour $t$ en secondes et les vitesses en $\\mathrm{m \\cdot s^{-1}}$ :\n\n$$v_x(t) = 1{,}2\\,t \\qquad v_y(t) = 0{,}40\\,t^2$$\n\n**1.** Établir les coordonnées du vecteur accélération.\n\n**2.** Calculer la valeur de l'accélération à $t = 2{,}0\\ \\mathrm{s}$.\n\n**3.** Le vecteur accélération est-il constant ?",
+          "etapes": [
+            {
+              "texte": "L'énoncé donne déjà la vitesse : on la dérive une seule fois. $a_x = \\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t} = 1{,}2\\ \\mathrm{m \\cdot s^{-2}}$.",
+              "pourquoi": "La dérivée de $1{,}2\\,t$ est $1{,}2$."
+            },
+            {
+              "texte": "$a_y = \\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t} = 0{,}80\\,t$, en $\\mathrm{m \\cdot s^{-2}}$.",
+              "pourquoi": "$(t^2)' = 2t$, donc la dérivée de $0{,}40\\,t^2$ est $0{,}40 \\times 2t = 0{,}80\\,t$."
+            },
+            {
+              "texte": "À $t = 2{,}0\\ \\mathrm{s}$ : $a_x = 1{,}2\\ \\mathrm{m \\cdot s^{-2}}$ et $a_y = 0{,}80 \\times 2{,}0 = 1{,}6\\ \\mathrm{m \\cdot s^{-2}}$."
+            },
+            {
+              "texte": "$a = \\sqrt{a_x^2 + a_y^2} = \\sqrt{1{,}2^2 + 1{,}6^2} = \\sqrt{1{,}44 + 2{,}56} = \\sqrt{4{,}00} = 2{,}0\\ \\mathrm{m \\cdot s^{-2}}$.",
+              "pourquoi": "Les données ont deux chiffres significatifs : le résultat en garde deux, $2{,}0$."
+            },
+            {
+              "texte": "$a_y = 0{,}80\\,t$ dépend du temps : la coordonnée verticale de l'accélération augmente. Le vecteur accélération n'est donc pas constant.",
+              "pourquoi": "Un vecteur est constant seulement si toutes ses coordonnées le sont."
+            },
+            {
+              "texte": "**Conclusion** : $a_x = 1{,}2\\ \\mathrm{m \\cdot s^{-2}}$ et $a_y = 0{,}80\\,t$ ; à $t = 2{,}0\\ \\mathrm{s}$, $a = 2{,}0\\ \\mathrm{m \\cdot s^{-2}}$. Le vecteur accélération du drone n'est pas constant, car $a_y$ varie avec le temps."
+            }
+          ]
+        },
+        {
+          "id": "l-mouvement-015",
+          "type": "verifie",
+          "capacites": ["bo-pc-mouvement-06"],
+          "question": {
+            "enonce": "Les coordonnées du vecteur position d'une balle sont $x(t) = 5{,}0\\,t$ et $y(t) = -4{,}9\\,t^2 + 3{,}0$, avec $x$ et $y$ en mètres et $t$ en secondes. Quelles sont les coordonnées de son vecteur accélération ?",
+            "reponse": {
+              "type": "qcm",
+              "choix": [
+                "$a_x = 5{,}0\\ \\mathrm{m \\cdot s^{-2}}$ et $a_y = -9{,}8\\,t$",
+                "$a_x = 0$ et $a_y = -4{,}9\\ \\mathrm{m \\cdot s^{-2}}$",
+                "$a_x = 0$ et $a_y = -9{,}8\\ \\mathrm{m \\cdot s^{-2}}$",
+                "$a_x = 0$ et $a_y = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$"
+              ],
+              "bonne": 2,
+              "pourquoiFaux": [
+                "Tu as dérivé une seule fois : ce sont les coordonnées de la vitesse, en $\\mathrm{m \\cdot s^{-1}}$. Pour l'accélération, dérive une seconde fois.",
+                "Tu as oublié le facteur 2 : $(t^2)' = 2t$, donc $v_y = -9{,}8\\,t$, puis $a_y = -9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.",
+                null,
+                "Le signe compte : le coefficient de $t^2$ dans $y(t)$ est négatif, donc $a_y$ est négative. L'accélération est orientée dans le sens opposé à $\\vec{j}$."
+              ]
+            },
+            "explication": "On dérive deux fois : $v_x = 5{,}0\\ \\mathrm{m \\cdot s^{-1}}$ puis $a_x = 0$ ; $v_y = -9{,}8\\,t$ puis $a_y = -9{,}8\\ \\mathrm{m \\cdot s^{-2}}$. Le signe moins indique que $\\vec{a}$ est orienté dans le sens opposé à $\\vec{j}$."
+          }
+        },
+        {
+          "id": "l-mouvement-016",
+          "type": "piege",
+          "titre": "Vitesse nulle ne veut pas dire accélération nulle",
+          "capacites": ["bo-pc-mouvement-01", "bo-pc-mouvement-05"],
+          "faux": "Au sommet de sa trajectoire, une balle lancée verticalement vers le haut s'arrête un instant : sa vitesse est nulle, donc son accélération aussi.",
+          "juste": "Avec $y(t) = -4{,}9\\,t^2 + 4{,}9\\,t$ (axe vertical vers le haut, $y$ en mètres, $t$ en secondes), $v_y = -9{,}8\\,t + 4{,}9$ s'annule à $t = 0{,}50\\ \\mathrm{s}$, au sommet. Mais $a_y = -9{,}8\\ \\mathrm{m \\cdot s^{-2}}$ à chaque instant, sommet compris.",
+          "explication": "L'accélération ne dépend pas de la valeur de la vitesse à un instant, mais de la façon dont elle change. Au sommet, $v_y$ passe d'une valeur positive (la balle monte) à une valeur négative (elle descend) : la vitesse change, donc $\\vec{a}$ n'est pas nul."
+        },
+        {
+          "id": "l-mouvement-012",
+          "type": "lien-matiere",
+          "titre": "Et en maths ?",
+          "matiere": "maths",
+          "capacites": ["bo-m-derivation-02"],
+          "lien": "n-derivation-convexite-derivee-seconde",
+          "texte": "En maths, la dérivée de la dérivée d'une fonction $f$ s'appelle sa **dérivée seconde** et se note $f''$. Pour un mouvement sur un axe, $a_x = \\dfrac{\\mathrm{d}^2x}{\\mathrm{d}t^2}$ est donc la dérivée seconde $x''(t)$ de la position."
+        },
+        {
+          "id": "l-mouvement-017",
+          "type": "retenir",
+          "texte": "$\\vec{v} = \\dfrac{\\mathrm{d}\\overrightarrow{OM}}{\\mathrm{d}t}$ et $\\vec{a} = \\dfrac{\\mathrm{d}\\vec{v}}{\\mathrm{d}t}$ : dans un repère fixe, on dérive chaque coordonnée, une fois pour la vitesse ($\\mathrm{m \\cdot s^{-1}}$), deux fois pour l'accélération ($\\mathrm{m \\cdot s^{-2}}$).\n\nValeur d'un vecteur : $v = \\sqrt{v_x^2 + v_y^2 + v_z^2}$. Le vecteur vitesse est tangent à la trajectoire."
+        }
+      ]
+    },
+    {
+      "notion": "n-mouvement-rectiligne",
+      "blocs": [
+        {
+          "id": "l-mouvement-018",
+          "type": "idee",
+          "texte": "Une bille qui tombe, une voiture qui démarre à un feu, un skieur sur une pente droite : beaucoup de mouvements se font en ligne droite. Un seul axe suffit alors pour les décrire, et chaque vecteur se résume à une coordonnée, positive ou négative. Deux cas reviennent sans cesse : la vitesse ne change pas, ou elle change de la même quantité à chaque seconde. Le vecteur accélération permet de les distinguer."
+        },
+        {
+          "id": "l-mouvement-019",
+          "type": "definition",
+          "titre": "Mouvement rectiligne uniforme, uniformément accéléré",
+          "capacites": ["bo-pc-mouvement-03"],
+          "texte": "Un mouvement est **rectiligne** quand sa trajectoire est une portion de droite. On prend un axe $(O\\,;\\,\\vec{i})$ porté par cette droite : $\\overrightarrow{OM} = x(t)\\,\\vec{i}$, $\\vec{v} = v_x\\,\\vec{i}$ et $\\vec{a} = a_x\\,\\vec{i}$. La vitesse et l'accélération ont la direction de la trajectoire.\n\n- Le mouvement est **rectiligne uniforme** quand le vecteur vitesse est constant : $\\vec{a} = \\vec{0}$.\n- Il est **rectiligne uniformément accéléré** quand le vecteur accélération est constant et non nul : $a_x$ est une constante non nulle.\n\nLes coordonnées $v_x$ et $a_x$ sont **algébriques** : positives si le vecteur a le sens de $\\vec{i}$, négatives sinon. La valeur de la vitesse augmente quand $\\vec{a}$ et $\\vec{v}$ ont le même sens ; elle diminue quand ils sont de sens contraires."
+        },
+        {
+          "id": "l-mouvement-020",
+          "type": "figure",
+          "titre": "Positions à intervalles de temps égaux",
+          "capacites": ["bo-pc-mouvement-03"],
+          "figure": {
+            "type": "image",
+            "data": {
+              "src": "terminale/physique-chimie/mouvement/rectiligne-espacements.svg",
+              "alt": "Deux suites de sept points sur des droites horizontales : les positions d'un mobile, relevées à intervalles de temps égaux. En haut, mouvement rectiligne uniforme : les points sont également espacés et les flèches violettes du vecteur vitesse ont toutes la même longueur ; l'accélération est nulle. En bas, mouvement rectiligne uniformément accéléré : l'écart entre deux points augmente de la même quantité à chaque intervalle, les flèches violettes de la vitesse s'allongent régulièrement, et les flèches orange de l'accélération, toutes identiques, pointent vers la droite.",
+              "width": 520,
+              "height": 240
+            },
+            "caption": "Positions successives à intervalles de temps égaux. En haut : écarts égaux, vitesse constante, accélération nulle. En bas : écarts qui augmentent régulièrement, vitesse qui augmente, accélération constante (flèches orange)."
+          }
+        },
+        {
+          "id": "l-mouvement-021",
+          "type": "exemple",
+          "titre": "Uniforme ou uniformément accéléré ?",
+          "capacites": ["bo-pc-mouvement-03"],
+          "enonce": "Trois mobiles se déplacent sur un axe $(O\\,;\\,\\vec{i})$. Leurs positions sont, pour $x$ en mètres et $t$ en secondes :\n\n- mobile A : $x_A(t) = 2{,}0\\,t + 5{,}0$ ;\n- mobile B : $x_B(t) = 1{,}5\\,t^2$ ;\n- mobile C : $x_C(t) = 0{,}10\\,t^3$.\n\nPour chacun, dire si le mouvement est rectiligne uniforme, rectiligne uniformément accéléré, ou ni l'un ni l'autre.",
+          "etapes": [
+            {
+              "texte": "Les trois mobiles restent sur l'axe : leurs mouvements sont rectilignes. Pour trancher, on calcule $a_x$ en dérivant deux fois la position."
+            },
+            {
+              "texte": "A : $v_x = 2{,}0\\ \\mathrm{m \\cdot s^{-1}}$, puis $a_x = 0$. Le vecteur vitesse est constant : le mouvement de A est **rectiligne uniforme**.",
+              "pourquoi": "La dérivée de $2{,}0\\,t + 5{,}0$ est $2{,}0$ ; la dérivée de la constante $2{,}0$ est nulle."
+            },
+            {
+              "texte": "B : $v_x = 3{,}0\\,t$, puis $a_x = 3{,}0\\ \\mathrm{m \\cdot s^{-2}}$, constante non nulle : le mouvement de B est **rectiligne uniformément accéléré**.",
+              "pourquoi": "$(1{,}5\\,t^2)' = 1{,}5 \\times 2t = 3{,}0\\,t$, puis $(3{,}0\\,t)' = 3{,}0$."
+            },
+            {
+              "texte": "C : $v_x = 0{,}30\\,t^2$, puis $a_x = 0{,}60\\,t$ : l'accélération varie avec le temps. Le mouvement de C est rectiligne, mais **ni uniforme, ni uniformément accéléré**.",
+              "pourquoi": "$(t^3)' = 3t^2$, donc $(0{,}10\\,t^3)' = 0{,}30\\,t^2$ ; puis $(0{,}30\\,t^2)' = 0{,}60\\,t$."
+            },
+            {
+              "texte": "**Conclusion** : A est en mouvement rectiligne uniforme ($a_x = 0$), B en mouvement rectiligne uniformément accéléré ($a_x = 3{,}0\\ \\mathrm{m \\cdot s^{-2}}$), et C en mouvement rectiligne d'accélération variable."
+            }
+          ]
+        },
+        {
+          "id": "l-mouvement-022",
+          "type": "verifie",
+          "capacites": ["bo-pc-mouvement-03"],
+          "question": {
+            "enonce": "Sur un axe $(O\\,;\\,\\vec{i})$, un mobile a pour position $x(t) = -1{,}5\\,t^2 + 6{,}0\\,t + 2{,}0$, avec $x$ en mètres et $t$ en secondes. Quelle est la nature de son mouvement ?",
+            "reponse": {
+              "type": "qcm",
+              "choix": [
+                "Rectiligne uniforme",
+                "Rectiligne uniformément accéléré",
+                "Ni l'un ni l'autre, car $a_x$ est négative",
+                "Ni l'un ni l'autre, car $x(t)$ contient trois termes"
+              ],
+              "bonne": 1,
+              "pourquoiFaux": [
+                "Un mouvement uniforme a une vitesse constante : ici, $v_x = -3{,}0\\,t + 6{,}0$ dépend du temps.",
+                null,
+                "Le signe de $a_x$ indique seulement le sens de $\\vec{a}$ par rapport à $\\vec{i}$. Ce qui compte : $a_x$ est constante et non nulle.",
+                "Le nombre de termes ne compte pas : dérive deux fois $x(t)$ et regarde si $a_x$ est constante."
+              ]
+            },
+            "explication": "$v_x = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = -3{,}0\\,t + 6{,}0$, puis $a_x = -3{,}0\\ \\mathrm{m \\cdot s^{-2}}$ : constante et non nulle, sur une droite. Le mouvement est rectiligne uniformément accéléré."
+          }
+        },
+        {
+          "id": "l-mouvement-023",
+          "type": "propriete",
+          "titre": "Position et vitesse au cours du temps",
+          "capacites": ["bo-pc-mouvement-03"],
+          "texte": "Sur un axe $(O\\,;\\,\\vec{i})$, on note $x_0$ la position et $v_{x0}$ (« v x zéro ») la vitesse à l'instant $t = 0$.\n\n- Mouvement **rectiligne uniforme** : $v_x$ est constante et $x(t) = v_x\\,t + x_0$.\n- Mouvement **rectiligne uniformément accéléré**, d'accélération constante $a_x$ :\n\n$$v_x(t) = a_x\\,t + v_{x0} \\qquad x(t) = \\frac{1}{2}\\,a_x\\,t^2 + v_{x0}\\,t + x_0$$\n\nInversement, si $x(t)$ a l'une de ces formes, le mouvement est de ce type : dériver deux fois $x(t)$ redonne $a_x$.",
+          "conditions": [
+            "Trajectoire rectiligne, portée par l'axe $(O\\,;\\,\\vec{i})$.",
+            "Accélération nulle (uniforme) ou constante (uniformément accéléré) pendant toute la durée étudiée.",
+            "$x_0$ et $v_{x0}$ : position et vitesse à l'instant $t = 0$."
+          ],
+          "admise": true
+        },
+        {
+          "id": "l-mouvement-024",
+          "type": "exemple",
+          "titre": "Une voiture freine",
+          "capacites": ["bo-pc-mouvement-03"],
+          "enonce": "Une voiture roule en ligne droite, puis freine. L'axe $(O\\,;\\,\\vec{i})$ est orienté dans le sens du mouvement ; l'origine des dates est le début du freinage. Jusqu'à l'arrêt, la position est, pour $x$ en mètres et $t$ en secondes :\n\n$$x(t) = -2{,}5\\,t^2 + 20\\,t$$\n\n**1.** Montrer que le mouvement est rectiligne uniformément accéléré et donner $a_x$.\n\n**2.** Donner la vitesse au début du freinage.\n\n**3.** Déterminer la date de l'arrêt et la distance de freinage.",
+          "etapes": [
+            {
+              "texte": "$v_x(t) = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = -5{,}0\\,t + 20$, en $\\mathrm{m \\cdot s^{-1}}$.",
+              "pourquoi": "$(-2{,}5\\,t^2)' = -2{,}5 \\times 2t = -5{,}0\\,t$ et $(20\\,t)' = 20$."
+            },
+            {
+              "texte": "$a_x = \\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t} = -5{,}0\\ \\mathrm{m \\cdot s^{-2}}$ : constante et non nulle, sur une trajectoire rectiligne. Le mouvement est rectiligne uniformément accéléré.",
+              "pourquoi": "On peut aussi reconnaître la forme $x(t) = \\frac{1}{2}\\,a_x\\,t^2 + v_{x0}\\,t + x_0$ : $\\frac{1}{2}\\,a_x = -2{,}5$, donc $a_x = -5{,}0\\ \\mathrm{m \\cdot s^{-2}}$."
+            },
+            {
+              "texte": "Au début du freinage : $v_x(0) = -5{,}0 \\times 0 + 20 = 20\\ \\mathrm{m \\cdot s^{-1}}$, soit $72\\ \\mathrm{km \\cdot h^{-1}}$.",
+              "pourquoi": "Pour passer des $\\mathrm{m \\cdot s^{-1}}$ aux $\\mathrm{km \\cdot h^{-1}}$, on multiplie par $3{,}6$ : $20 \\times 3{,}6 = 72$."
+            },
+            {
+              "texte": "$v_x > 0$ et $a_x < 0$ : $\\vec{a}$ est de sens contraire à $\\vec{v}$, la voiture ralentit. Elle s'arrête quand $v_x = 0$ : $-5{,}0\\,t + 20 = 0$, soit $t = \\dfrac{20}{5{,}0} = 4{,}0\\ \\mathrm{s}$."
+            },
+            {
+              "texte": "Position à l'arrêt : $x(4{,}0) = -2{,}5 \\times 4{,}0^2 + 20 \\times 4{,}0 = -40 + 80 = 40\\ \\mathrm{m}$. Comme $x(0) = 0$, la distance de freinage vaut $40\\ \\mathrm{m}$.",
+              "pourquoi": "$4{,}0^2 = 16$ et $2{,}5 \\times 16 = 40$."
+            },
+            {
+              "texte": "**Conclusion** : le mouvement est rectiligne uniformément accéléré, avec $a_x = -5{,}0\\ \\mathrm{m \\cdot s^{-2}}$, de sens opposé au mouvement. Partie à $20\\ \\mathrm{m \\cdot s^{-1}}$, la voiture s'arrête au bout de $4{,}0\\ \\mathrm{s}$, après $40\\ \\mathrm{m}$ de freinage."
+            }
+          ]
+        },
+        {
+          "id": "l-mouvement-025",
+          "type": "verifie",
+          "capacites": ["bo-pc-mouvement-03"],
+          "question": {
+            "enonce": "Un skieur part du repos et descend une pente rectiligne avec une accélération constante $a_x = 1{,}5\\ \\mathrm{m \\cdot s^{-2}}$, l'axe étant orienté dans le sens du mouvement. Calcule la valeur de sa vitesse au bout de $6{,}0\\ \\mathrm{s}$.",
+            "reponse": {
+              "type": "numerique",
+              "valeur": 9,
+              "tolerance": 0.05,
+              "unite": "\\mathrm{m \\cdot s^{-1}}",
+              "chiffresSignificatifs": 2
+            },
+            "explication": "Départ au repos : $v_{x0} = 0$. Le mouvement est rectiligne uniformément accéléré, donc $v_x(t) = a_x\\,t + v_{x0} = 1{,}5 \\times 6{,}0 + 0 = 9{,}0\\ \\mathrm{m \\cdot s^{-1}}$."
+          }
+        },
+        {
+          "id": "l-mouvement-026",
+          "type": "piege",
+          "titre": "Une coordonnée négative ne veut pas dire « ralentir »",
+          "capacites": ["bo-pc-mouvement-03"],
+          "faux": "$a_x < 0$, donc le mobile ralentit.",
+          "juste": "Le mobile ralentit seulement si $v_x$ et $a_x$ sont de signes contraires. Avec $v_x = -3{,}0\\ \\mathrm{m \\cdot s^{-1}}$ et $a_x = -2{,}0\\ \\mathrm{m \\cdot s^{-2}}$, il va dans le sens opposé à $\\vec{i}$, de plus en plus vite : une seconde plus tard, $v_x = -3{,}0 - 2{,}0 \\times 1{,}0 = -5{,}0\\ \\mathrm{m \\cdot s^{-1}}$.",
+          "explication": "Le signe d'une coordonnée dépend du sens choisi pour l'axe, pas du mouvement. Compare plutôt les sens de $\\vec{a}$ et de $\\vec{v}$ : même sens, la valeur de la vitesse augmente ; sens contraires, elle diminue."
+        },
+        {
+          "id": "l-mouvement-027",
+          "type": "retenir",
+          "texte": "Rectiligne uniforme : $\\vec{a} = \\vec{0}$ et $x(t) = v_x\\,t + x_0$. Rectiligne uniformément accéléré : $a_x$ constante non nulle, $v_x = a_x\\,t + v_{x0}$ et $x(t) = \\frac{1}{2}\\,a_x\\,t^2 + v_{x0}\\,t + x_0$.\n\nLa vitesse augmente si $\\vec{a}$ et $\\vec{v}$ sont de même sens ; elle diminue sinon."
+        }
+      ]
+    },
+    {
+      "notion": "n-mouvement-circulaire",
+      "blocs": [
+        {
+          "id": "l-mouvement-028",
+          "type": "idee",
+          "texte": "Une voiture prend un virage à vitesse constante : son compteur ne bouge pas. Accélère-t-elle ? Oui, car son vecteur vitesse change de direction à chaque instant. Pour décrire cette accélération, on utilise un repère qui suit le point dans son mouvement : le **repère de Frenet**. Il sépare ce qui change la valeur de la vitesse de ce qui change sa direction."
+        },
+        {
+          "id": "l-mouvement-029",
+          "type": "propriete",
+          "titre": "Repère de Frenet : vitesse et accélération",
+          "capacites": ["bo-pc-mouvement-02", "bo-pc-mouvement-07"],
+          "texte": "Pour un point $M$ qui décrit un cercle de centre $O$ et de rayon $R$, on utilise le **repère de Frenet** $(M\\,;\\,\\vec{u}_t,\\,\\vec{u}_n)$, dont l'origine est le point $M$ lui-même. On lit « u t » et « u n ».\n\n- $\\vec{u}_t$ est un vecteur **unitaire** (de norme 1), tangent au cercle, orienté dans le sens du mouvement ;\n- $\\vec{u}_n$ est un vecteur unitaire perpendiculaire à $\\vec{u}_t$, orienté vers le centre $O$.\n\nCe repère tourne avec $M$. Avec $v$ la valeur de la vitesse :\n\n$$\\vec{v} = v\\,\\vec{u}_t \\qquad \\vec{a} = \\frac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\vec{u}_t + \\frac{v^2}{R}\\,\\vec{u}_n$$\n\n- $a_t = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t}$, coordonnée **tangentielle**, traduit la variation de la valeur de la vitesse ;\n- $a_n = \\dfrac{v^2}{R}$, coordonnée **normale**, toujours positive, traduit le changement de direction.\n\nCertains sujets notent ces vecteurs $\\vec{t}$ et $\\vec{n}$.",
+          "conditions": [
+            "Trajectoire circulaire, de centre $O$ et de rayon $R$ en $\\mathrm{m}$.",
+            "$\\vec{u}_t$ orienté dans le sens du mouvement, $\\vec{u}_n$ orienté vers le centre.",
+            "$v$ en $\\mathrm{m \\cdot s^{-1}}$ : $a_t$ et $a_n$ en $\\mathrm{m \\cdot s^{-2}}$."
+          ],
+          "admise": true
+        },
+        {
+          "id": "l-mouvement-030",
+          "type": "figure",
+          "titre": "Le repère de Frenet",
+          "capacites": ["bo-pc-mouvement-02"],
+          "figure": {
+            "type": "image",
+            "data": {
+              "src": "terminale/physique-chimie/mouvement/repere-frenet.svg",
+              "alt": "Cercle de centre O parcouru dans le sens inverse des aiguilles d'une montre, indiqué par une flèche courbe. En haut à gauche, au point M(t1), le repère de Frenet : le vecteur ut, tangent au cercle, pointe dans le sens du mouvement, et le vecteur un, perpendiculaire, pointe vers le centre O, le long du rayon R tracé en tirets. À droite, au point M(t2), le vecteur vitesse v, en violet, est tangent au cercle et pointe vers le haut. Le vecteur accélération a, en orange, pointe vers l'intérieur du cercle et vers le bas : c'est la somme de sa composante normale an un, vers le centre, et de sa composante tangentielle at ut, vers le bas, opposée au mouvement, tracées en tirets. C'est le cas d'un mouvement ralenti.",
+              "width": 440,
+              "height": 340
+            },
+            "caption": "En M(t1) : le repère de Frenet, ut tangent dans le sens du mouvement, un vers le centre. En M(t2), mouvement ralenti : a = at ut + an un, avec at négatif (vers l'arrière) et an positif (vers le centre)."
+          }
+        },
+        {
+          "id": "l-mouvement-031",
+          "type": "exemple",
+          "titre": "Une voiture freine dans un virage",
+          "capacites": ["bo-pc-mouvement-02", "bo-pc-mouvement-07"],
+          "enonce": "Une voiture freine dans un virage circulaire de rayon $R = 50\\ \\mathrm{m}$. Pendant le freinage, la valeur de sa vitesse est $v(t) = 15 - 1{,}0\\,t$, avec $v$ en $\\mathrm{m \\cdot s^{-1}}$ et $t$ en secondes.\n\n**1.** Établir les coordonnées du vecteur accélération dans le repère de Frenet.\n\n**2.** Les calculer à $t = 5{,}0\\ \\mathrm{s}$, puis calculer la valeur de l'accélération.\n\n**3.** Décrire le vecteur accélération à cet instant.",
+          "etapes": [
+            {
+              "texte": "Coordonnée tangentielle : $a_t = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = -1{,}0\\ \\mathrm{m \\cdot s^{-2}}$.",
+              "pourquoi": "La dérivée de la constante $15$ est nulle, celle de $-1{,}0\\,t$ vaut $-1{,}0$. Le signe moins traduit le freinage : la valeur de la vitesse diminue."
+            },
+            {
+              "texte": "Coordonnée normale : $a_n = \\dfrac{v^2}{R} = \\dfrac{(15 - 1{,}0\\,t)^2}{50}$, en $\\mathrm{m \\cdot s^{-2}}$."
+            },
+            {
+              "texte": "À $t = 5{,}0\\ \\mathrm{s}$ : $v = 15 - 1{,}0 \\times 5{,}0 = 10\\ \\mathrm{m \\cdot s^{-1}}$, donc $a_n = \\dfrac{10^2}{50} = \\dfrac{100}{50} = 2{,}0\\ \\mathrm{m \\cdot s^{-2}}$, et toujours $a_t = -1{,}0\\ \\mathrm{m \\cdot s^{-2}}$."
+            },
+            {
+              "texte": "$a = \\sqrt{a_t^2 + a_n^2} = \\sqrt{(-1{,}0)^2 + 2{,}0^2} = \\sqrt{5{,}0} \\approx 2{,}2\\ \\mathrm{m \\cdot s^{-2}}$.",
+              "pourquoi": "Les vecteurs $\\vec{u}_t$ et $\\vec{u}_n$ sont unitaires et perpendiculaires : la valeur se calcule avec les coordonnées, comme dans un repère orthonormé."
+            },
+            {
+              "texte": "$a_n > 0$ : $\\vec{a}$ a une composante dirigée vers le centre du virage. $a_t < 0$ : il a une composante opposée au mouvement. Le vecteur accélération pointe donc vers l'intérieur du virage et vers l'arrière, comme en $M(t_2)$ sur la figure."
+            },
+            {
+              "texte": "**Conclusion** : $a_t = -1{,}0\\ \\mathrm{m \\cdot s^{-2}}$ et $a_n = \\dfrac{(15 - 1{,}0\\,t)^2}{50}$ ; à $t = 5{,}0\\ \\mathrm{s}$, $a_n = 2{,}0\\ \\mathrm{m \\cdot s^{-2}}$ et $a \\approx 2{,}2\\ \\mathrm{m \\cdot s^{-2}}$. Le vecteur accélération est orienté vers l'intérieur du virage et vers l'arrière de la voiture."
+            }
+          ]
+        },
+        {
+          "id": "l-mouvement-032",
+          "type": "verifie",
+          "capacites": ["bo-pc-mouvement-07"],
+          "question": {
+            "enonce": "Une moto aborde un virage circulaire de rayon $R = 80\\ \\mathrm{m}$. À un instant, sa vitesse vaut $v = 20\\ \\mathrm{m \\cdot s^{-1}}$ et augmente : $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = 1{,}5\\ \\mathrm{m \\cdot s^{-2}}$. Calcule la coordonnée normale $a_n$ de son accélération dans le repère de Frenet.",
+            "reponse": {
+              "type": "numerique",
+              "valeur": 5,
+              "tolerance": 0.05,
+              "unite": "\\mathrm{m \\cdot s^{-2}}",
+              "chiffresSignificatifs": 2
+            },
+            "explication": "$a_n = \\dfrac{v^2}{R} = \\dfrac{20^2}{80} = \\dfrac{400}{80} = 5{,}0\\ \\mathrm{m \\cdot s^{-2}}$. La donnée $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = 1{,}5\\ \\mathrm{m \\cdot s^{-2}}$ est la coordonnée tangentielle $a_t$ : elle ne sert pas ici."
+          }
+        },
+        {
+          "id": "l-mouvement-033",
+          "type": "propriete",
+          "titre": "Mouvement circulaire uniforme",
+          "capacites": ["bo-pc-mouvement-04", "bo-pc-mouvement-07"],
+          "texte": "Un mouvement circulaire est **uniforme** quand la valeur $v$ de la vitesse reste constante. Alors $a_t = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = 0$, et l'expression de l'accélération dans le repère de Frenet devient :\n\n$$\\vec{a} = \\frac{v^2}{R}\\,\\vec{u}_n$$\n\nLe vecteur accélération est **centripète** : dirigé de $M$ vers le centre du cercle. Sa valeur $a = \\dfrac{v^2}{R}$ est constante, mais sa direction tourne avec $M$ : le vecteur accélération n'est pas un vecteur constant.",
+          "conditions": [
+            "Trajectoire circulaire de rayon $R$.",
+            "Valeur $v$ de la vitesse constante au cours du temps."
+          ],
+          "admise": false
+        },
+        {
+          "id": "l-mouvement-034",
+          "type": "exemple",
+          "titre": "La centrifugeuse d'entraînement",
+          "capacites": ["bo-pc-mouvement-04", "bo-pc-mouvement-07", "bo-pc-mouvement-08"],
+          "enonce": "Pour entraîner les astronautes, une centrifugeuse fait tourner une cabine sur un cercle de rayon $R = 8{,}0\\ \\mathrm{m}$, avec une vitesse de valeur constante $v = 12\\ \\mathrm{m \\cdot s^{-1}}$.\n\n**1.** Caractériser le vecteur accélération de la cabine : direction, sens et valeur.\n\n**2.** Comparer sa valeur à $9{,}8\\ \\mathrm{m \\cdot s^{-2}}$, l'accélération d'un objet en chute libre.\n\n**3.** Le vecteur accélération est-il constant ?",
+          "etapes": [
+            {
+              "texte": "La trajectoire est un cercle et $v$ est constante : le mouvement est circulaire uniforme. Dans le repère de Frenet, $a_t = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = 0$.",
+              "pourquoi": "La dérivée d'une constante est nulle."
+            },
+            {
+              "texte": "$a_n = \\dfrac{v^2}{R} = \\dfrac{12^2}{8{,}0} = \\dfrac{144}{8{,}0} = 18\\ \\mathrm{m \\cdot s^{-2}}$."
+            },
+            {
+              "texte": "$\\vec{a} = a_n\\,\\vec{u}_n$ : il est porté par le rayon, orienté de la cabine vers le centre (centripète), et vaut $a = 18\\ \\mathrm{m \\cdot s^{-2}}$."
+            },
+            {
+              "texte": "$\\dfrac{18}{9{,}8} \\approx 1{,}8$ : l'accélération de la cabine vaut près de deux fois celle d'un objet en chute libre."
+            },
+            {
+              "texte": "En deux points diamétralement opposés du cercle, $\\vec{a}$ a la même valeur mais des sens opposés, puisqu'il pointe toujours vers le centre. Il n'est donc pas constant.",
+              "pourquoi": "Un vecteur est constant seulement si sa direction, son sens et sa valeur restent les mêmes. Ici, seule la valeur reste la même."
+            },
+            {
+              "texte": "**Conclusion** : le vecteur accélération de la cabine est centripète, de valeur $18\\ \\mathrm{m \\cdot s^{-2}}$, environ $1{,}8$ fois l'accélération d'une chute libre. Sa valeur est constante mais sa direction tourne avec la cabine : ce n'est pas un vecteur constant."
+            }
+          ]
+        },
+        {
+          "id": "l-mouvement-035",
+          "type": "propriete",
+          "titre": "Le vecteur accélération dans les cinq mouvements",
+          "capacites": ["bo-pc-mouvement-08"],
+          "texte": "Les résultats de ce chapitre se résument ainsi :\n\n| mouvement | vecteur accélération $\\vec{a}$ |\n|---|---|\n| rectiligne | dans la direction de la trajectoire, ou nul ; de même sens que $\\vec{v}$ si la vitesse augmente, de sens contraire si elle diminue |\n| rectiligne uniforme | nul : $\\vec{a} = \\vec{0}$ |\n| rectiligne uniformément accéléré | constant, non nul, dans la direction de la trajectoire |\n| circulaire | $\\vec{a} = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\vec{u}_t + \\dfrac{v^2}{R}\\,\\vec{u}_n$, orienté vers l'intérieur du cercle |\n| circulaire uniforme | centripète, de valeur constante $\\dfrac{v^2}{R}$, de direction qui tourne avec $M$ |\n\nSur une droite, $\\vec{v}$ garde la direction de la trajectoire : ses variations, donc $\\vec{a}$, aussi. Seul le mouvement rectiligne uniforme a une accélération nulle.",
+          "conditions": [
+            "Point $M$ étudié dans un référentiel donné.",
+            "Mouvement circulaire : repère de Frenet, $\\vec{u}_t$ dans le sens du mouvement, $\\vec{u}_n$ vers le centre."
+          ],
+          "admise": false
+        },
+        {
+          "id": "l-mouvement-036",
+          "type": "verifie",
+          "capacites": ["bo-pc-mouvement-08"],
+          "question": {
+            "enonce": "Une voiture accélère dans un virage circulaire : la valeur de sa vitesse augmente. Comment son vecteur accélération est-il orienté ?",
+            "reponse": {
+              "type": "qcm",
+              "choix": [
+                "Exactement vers le centre du virage",
+                "Tangent à la trajectoire, vers l'avant",
+                "Vers l'intérieur du virage et vers l'avant",
+                "Vers l'extérieur du virage"
+              ],
+              "bonne": 2,
+              "pourquoiFaux": [
+                "Tu as oublié la coordonnée tangentielle : la vitesse augmente, donc $a_t = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t} > 0$. $\\vec{a}$ n'est dirigé exactement vers le centre que si le mouvement est uniforme.",
+                "Tu as oublié la coordonnée normale : sur un cercle, $a_n = \\dfrac{v^2}{R}$ n'est jamais nulle quand le point bouge.",
+                null,
+                "Dans le repère de Frenet, $a_n = \\dfrac{v^2}{R}$ est positive : $\\vec{a}$ penche toujours vers l'intérieur du cercle. L'impression d'être poussé vers l'extérieur ne décrit pas l'accélération."
+              ]
+            },
+            "explication": "$\\vec{a} = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\vec{u}_t + \\dfrac{v^2}{R}\\,\\vec{u}_n$, avec $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t} > 0$ (composante vers l'avant) et $\\dfrac{v^2}{R} > 0$ (composante vers le centre) : $\\vec{a}$ pointe vers l'intérieur du virage et vers l'avant."
+          }
+        },
+        {
+          "id": "l-mouvement-037",
+          "type": "piege",
+          "titre": "Uniforme ne veut pas dire sans accélération",
+          "capacites": ["bo-pc-mouvement-04", "bo-pc-mouvement-08"],
+          "faux": "La cabine tourne à vitesse constante, donc son accélération est nulle.",
+          "juste": "La valeur de la vitesse est constante, mais sa direction change : $\\vec{a} = \\dfrac{v^2}{R}\\,\\vec{u}_n$, dirigé vers le centre, n'est pas nul.",
+          "explication": "« Uniforme » porte sur la valeur de la vitesse. L'accélération mesure la variation du vecteur vitesse, en valeur et en direction. Seul le mouvement rectiligne uniforme a une accélération nulle."
+        },
+        {
+          "id": "l-mouvement-038",
+          "type": "retenir",
+          "texte": "Repère de Frenet : $\\vec{v} = v\\,\\vec{u}_t$ et $\\vec{a} = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\vec{u}_t + \\dfrac{v^2}{R}\\,\\vec{u}_n$, avec $\\vec{u}_n$ vers le centre.\n\nCirculaire uniforme : $\\vec{a}$ centripète, $a = \\dfrac{v^2}{R}$. Seul le mouvement rectiligne uniforme a $\\vec{a} = \\vec{0}$."
+        }
+      ]
+    },
+    {
+      "notion": "n-mouvement-enregistrement",
+      "blocs": [
+        {
+          "id": "l-mouvement-039",
+          "type": "idee",
+          "texte": "Au bac comme en travaux pratiques, les équations du mouvement sont rarement données. Tu disposes plutôt d'une vidéo ou d'une **chronophotographie** : une seule image où l'on a superposé les positions d'un objet, photographié à intervalles de temps égaux. En pointant ces positions, tu obtiens un tableau de coordonnées. Les dérivées se remplacent alors par des quotients de petites variations : vitesses et accélérations se calculent et se tracent, à la main ou avec Python."
+        },
+        {
+          "id": "l-mouvement-040",
+          "type": "definition",
+          "titre": "Vitesse et accélération approchées",
+          "capacites": ["bo-pc-mouvement-09"],
+          "texte": "Sur un enregistrement, les positions $M_0$, $M_1$, $M_2$… sont relevées à intervalles de temps égaux, de durée $\\tau$ (lettre grecque « tau »). Une vidéo se **pointe** : on relève, image par image, la position de l'objet ; pour une vidéo de $f$ images par seconde, $\\tau = \\dfrac{1}{f}$.\n\nLa dérivée se remplace par un quotient sur un petit intervalle de temps. En $M_i$, on utilise les deux positions qui l'encadrent, séparées de $2\\tau$ :\n\n$$\\vec{v}_i \\approx \\frac{\\overrightarrow{M_{i-1}M_{i+1}}}{2\\tau} \\qquad \\vec{a}_i \\approx \\frac{\\vec{v}_{i+1} - \\vec{v}_{i-1}}{2\\tau}$$\n\nEn coordonnées : $v_{x,i} \\approx \\dfrac{x_{i+1} - x_{i-1}}{2\\tau}$ et $a_{x,i} \\approx \\dfrac{v_{x,i+1} - v_{x,i-1}}{2\\tau}$, de même pour $y$. Certains énoncés utilisent plutôt $\\vec{v}_i \\approx \\dfrac{\\overrightarrow{M_iM_{i+1}}}{\\tau}$ : on suit alors l'énoncé."
+        },
+        {
+          "id": "l-mouvement-041",
+          "type": "exemple",
+          "titre": "Un chariot sur un rail incliné",
+          "capacites": ["bo-pc-mouvement-09"],
+          "enonce": "Un chariot descend un rail rectiligne. Une vidéo pointée donne sa position $x$ le long du rail, sur un axe orienté dans le sens de la descente, toutes les $\\tau = 0{,}20\\ \\mathrm{s}$ :\n\n| point | $M_0$ | $M_1$ | $M_2$ | $M_3$ | $M_4$ | $M_5$ |\n|---|---|---|---|---|---|---|\n| $x$ en $\\mathrm{cm}$ | $0{,}0$ | $3{,}0$ | $12{,}0$ | $27{,}0$ | $48{,}0$ | $75{,}0$ |\n\n**1.** Calculer les vitesses approchées $v_1$, $v_2$, $v_3$ et $v_4$.\n\n**2.** En déduire les accélérations approchées $a_2$ et $a_3$.\n\n**3.** Le mouvement semble-t-il uniformément accéléré ?",
+          "etapes": [
+            {
+              "texte": "On convertit : $2\\tau = 0{,}40\\ \\mathrm{s}$, et les positions en mètres valent $0$ ; $0{,}030$ ; $0{,}120$ ; $0{,}270$ ; $0{,}480$ ; $0{,}750\\ \\mathrm{m}$.",
+              "pourquoi": "Une vitesse s'exprime en $\\mathrm{m \\cdot s^{-1}}$ : il faut des longueurs en mètres, avec $1\\ \\mathrm{cm} = 0{,}01\\ \\mathrm{m}$."
+            },
+            {
+              "texte": "$v_1 \\approx \\dfrac{x_2 - x_0}{2\\tau} = \\dfrac{0{,}120 - 0}{0{,}40} = 0{,}30\\ \\mathrm{m \\cdot s^{-1}}$ et $v_2 \\approx \\dfrac{x_3 - x_1}{2\\tau} = \\dfrac{0{,}270 - 0{,}030}{0{,}40} = 0{,}60\\ \\mathrm{m \\cdot s^{-1}}$.",
+              "pourquoi": "En $M_2$, les positions qui encadrent sont $M_1$ et $M_3$ : entre elles, il s'écoule $2\\tau$."
+            },
+            {
+              "texte": "De même, $v_3 \\approx \\dfrac{x_4 - x_2}{2\\tau} = \\dfrac{0{,}480 - 0{,}120}{0{,}40} = 0{,}90\\ \\mathrm{m \\cdot s^{-1}}$ et $v_4 \\approx \\dfrac{x_5 - x_3}{2\\tau} = \\dfrac{0{,}750 - 0{,}270}{0{,}40} = 1{,}2\\ \\mathrm{m \\cdot s^{-1}}$."
+            },
+            {
+              "texte": "$a_2 \\approx \\dfrac{v_3 - v_1}{2\\tau} = \\dfrac{0{,}90 - 0{,}30}{0{,}40} = 1{,}5\\ \\mathrm{m \\cdot s^{-2}}$ et $a_3 \\approx \\dfrac{v_4 - v_2}{2\\tau} = \\dfrac{1{,}2 - 0{,}60}{0{,}40} = 1{,}5\\ \\mathrm{m \\cdot s^{-2}}$.",
+              "pourquoi": "Même règle que pour la vitesse : en $M_2$, on utilise les vitesses en $M_1$ et en $M_3$, séparées de $2\\tau$."
+            },
+            {
+              "texte": "La vitesse augmente de $0{,}30\\ \\mathrm{m \\cdot s^{-1}}$ à chaque intervalle $\\tau$ : l'accélération approchée garde la même valeur."
+            },
+            {
+              "texte": "**Conclusion** : $v_1 \\approx 0{,}30\\ \\mathrm{m \\cdot s^{-1}}$, $v_2 \\approx 0{,}60\\ \\mathrm{m \\cdot s^{-1}}$, $v_3 \\approx 0{,}90\\ \\mathrm{m \\cdot s^{-1}}$, $v_4 \\approx 1{,}2\\ \\mathrm{m \\cdot s^{-1}}$, et $a_2 \\approx a_3 \\approx 1{,}5\\ \\mathrm{m \\cdot s^{-2}}$. Le chariot va en ligne droite avec une accélération constante : son mouvement semble rectiligne uniformément accéléré."
+            }
+          ]
+        },
+        {
+          "id": "l-mouvement-042",
+          "type": "verifie",
+          "capacites": ["bo-pc-mouvement-09"],
+          "question": {
+            "enonce": "Sur une vidéo, $\\tau = 0{,}040\\ \\mathrm{s}$. Les positions d'une balle sur un axe sont $x_4 = 12{,}0\\ \\mathrm{cm}$ et $x_6 = 20{,}0\\ \\mathrm{cm}$. Calcule la coordonnée $v_{x,5}$ de sa vitesse approchée en $M_5$, en $\\mathrm{m \\cdot s^{-1}}$.",
+            "reponse": {
+              "type": "numerique",
+              "valeur": 1,
+              "tolerance": 0.05,
+              "unite": "\\mathrm{m \\cdot s^{-1}}",
+              "chiffresSignificatifs": 2
+            },
+            "explication": "$v_{x,5} \\approx \\dfrac{x_6 - x_4}{2\\tau} = \\dfrac{0{,}200 - 0{,}120}{2 \\times 0{,}040} = \\dfrac{0{,}080}{0{,}080} = 1{,}0\\ \\mathrm{m \\cdot s^{-1}}$. Pense à convertir les centimètres en mètres, et à diviser par $2\\tau$ : de $M_4$ à $M_6$, il y a deux intervalles."
+          }
+        },
+        {
+          "id": "l-mouvement-043",
+          "type": "methode",
+          "titre": "Comment représenter les vecteurs vitesse et accélération sur un enregistrement ?",
+          "capacites": ["bo-pc-mouvement-09"],
+          "etapes": [
+            "Calcule les coordonnées de $\\vec{v}_i$ avec les deux positions qui encadrent $M_i$, en mètres, puis sa valeur.",
+            "Choisis une échelle, par exemple $1\\ \\mathrm{cm}$ pour $1\\ \\mathrm{m \\cdot s^{-1}}$, et trace $\\vec{v}_i$ à partir de $M_i$ : la flèche est tangente à la trajectoire, dans le sens du mouvement.",
+            "Pour l'accélération en $M_i$, trace $\\vec{v}_{i-1}$ et $\\vec{v}_{i+1}$ depuis un même point. Le vecteur $\\Delta\\vec{v} = \\vec{v}_{i+1} - \\vec{v}_{i-1}$ va de l'extrémité de $\\vec{v}_{i-1}$ à celle de $\\vec{v}_{i+1}$.",
+            "Calcule $\\vec{a}_i \\approx \\dfrac{\\Delta\\vec{v}}{2\\tau}$ : il a la direction et le sens de $\\Delta\\vec{v}$. Trace-le à partir de $M_i$, avec une autre échelle, par exemple $1\\ \\mathrm{cm}$ pour $5\\ \\mathrm{m \\cdot s^{-2}}$.",
+            "Indique les échelles sur le schéma, puis décris $\\vec{a}_i$ : direction, sens et valeur."
+          ],
+          "exemple": "l-mouvement-044"
+        },
+        {
+          "id": "l-mouvement-044",
+          "type": "exemple",
+          "titre": "Une balle lancée, pointée image par image",
+          "capacites": ["bo-pc-mouvement-09"],
+          "enonce": "Une balle est lancée. Une vidéo pointée donne ses positions toutes les $\\tau = 0{,}100\\ \\mathrm{s}$, dans un repère où l'axe $(Oy)$ est vertical, orienté vers le haut :\n\n| point | $M_0$ | $M_1$ | $M_2$ | $M_3$ | $M_4$ |\n|---|---|---|---|---|---|\n| $x$ en $\\mathrm{cm}$ | $0{,}0$ | $15{,}0$ | $30{,}0$ | $45{,}0$ | $60{,}0$ |\n| $y$ en $\\mathrm{cm}$ | $0{,}0$ | $15{,}1$ | $20{,}4$ | $15{,}9$ | $1{,}6$ |\n\n**1.** Calculer les coordonnées des vitesses approchées $\\vec{v}_1$ et $\\vec{v}_3$.\n\n**2.** En déduire les coordonnées de l'accélération approchée $\\vec{a}_2$, puis décrire ce vecteur.\n\n**3.** Indiquer comment représenter $\\vec{a}_2$ en $M_2$ avec l'échelle $1\\ \\mathrm{cm}$ pour $5\\ \\mathrm{m \\cdot s^{-2}}$.",
+          "etapes": [
+            {
+              "texte": "En $M_1$ : $v_{x,1} \\approx \\dfrac{x_2 - x_0}{2\\tau} = \\dfrac{0{,}300 - 0}{0{,}200} = 1{,}50\\ \\mathrm{m \\cdot s^{-1}}$ et $v_{y,1} \\approx \\dfrac{y_2 - y_0}{2\\tau} = \\dfrac{0{,}204 - 0}{0{,}200} = 1{,}02\\ \\mathrm{m \\cdot s^{-1}}$.",
+              "pourquoi": "Les longueurs sont converties en mètres ; de $M_0$ à $M_2$, il s'écoule $2\\tau = 0{,}200\\ \\mathrm{s}$."
+            },
+            {
+              "texte": "En $M_3$ : $v_{x,3} \\approx \\dfrac{x_4 - x_2}{2\\tau} = \\dfrac{0{,}600 - 0{,}300}{0{,}200} = 1{,}50\\ \\mathrm{m \\cdot s^{-1}}$ et $v_{y,3} \\approx \\dfrac{y_4 - y_2}{2\\tau} = \\dfrac{0{,}016 - 0{,}204}{0{,}200} = -0{,}940\\ \\mathrm{m \\cdot s^{-1}}$.",
+              "pourquoi": "$v_{y,3}$ est négative : en $M_3$, la balle redescend."
+            },
+            {
+              "texte": "En $M_2$ : $a_{x,2} \\approx \\dfrac{v_{x,3} - v_{x,1}}{2\\tau} = \\dfrac{1{,}50 - 1{,}50}{0{,}200} = 0$ et $a_{y,2} \\approx \\dfrac{v_{y,3} - v_{y,1}}{2\\tau} = \\dfrac{-0{,}940 - 1{,}02}{0{,}200} = \\dfrac{-1{,}96}{0{,}200} = -9{,}80\\ \\mathrm{m \\cdot s^{-2}}$."
+            },
+            {
+              "texte": "$a_{x,2} = 0$ : $\\vec{a}_2$ est vertical. $a_{y,2} < 0$ : il est orienté vers le bas. Sa valeur est $a_2 \\approx 9{,}80\\ \\mathrm{m \\cdot s^{-2}}$.",
+              "pourquoi": "Graphiquement, $\\Delta\\vec{v} = \\vec{v}_3 - \\vec{v}_1$ a pour coordonnées $(0\\,;\\,-1{,}96)$ : vertical, vers le bas, comme $\\vec{a}_2$."
+            },
+            {
+              "texte": "Représentation : $\\dfrac{9{,}80}{5} \\approx 2{,}0$. On trace en $M_2$ une flèche verticale, vers le bas, d'environ $2{,}0\\ \\mathrm{cm}$ (figure « Construction du vecteur accélération »)."
+            },
+            {
+              "texte": "**Conclusion** : $\\vec{v}_1$ a pour coordonnées $(1{,}50\\,;\\,1{,}02)$ et $\\vec{v}_3$ a pour coordonnées $(1{,}50\\,;\\,-0{,}940)$, en $\\mathrm{m \\cdot s^{-1}}$. L'accélération approchée $\\vec{a}_2$ est verticale, vers le bas, de valeur $9{,}80\\ \\mathrm{m \\cdot s^{-2}}$ ; à l'échelle donnée, c'est une flèche d'environ $2{,}0\\ \\mathrm{cm}$."
+            }
+          ]
+        },
+        {
+          "id": "l-mouvement-045",
+          "type": "figure",
+          "titre": "Construction du vecteur accélération",
+          "capacites": ["bo-pc-mouvement-09"],
+          "figure": {
+            "type": "image",
+            "data": {
+              "src": "terminale/physique-chimie/mouvement/construction-acceleration.svg",
+              "alt": "Positions M0 à M4 d'une balle lancée, sur une trajectoire en arc qui monte puis redescend. En M1, le vecteur vitesse v1, en violet, est tangent à la trajectoire et monte vers la droite. En M3, le vecteur vitesse v3, en violet, descend vers la droite. À droite, dans un encadré, v1 et v3 sont tracés depuis un même point : le vecteur Δv, en orange, va de l'extrémité de v1 à celle de v3 ; il est vertical, vers le bas. En M2, au sommet, le vecteur accélération a2, en orange, est vertical et dirigé vers le bas, comme Δv.",
+              "width": 640,
+              "height": 290
+            },
+            "caption": "Construction de a2 : on trace v1 et v3 depuis un même point ; Δv = v3 − v1 est vertical, vers le bas, et a2 ≈ Δv / (2τ) a sa direction et son sens."
+          }
+        },
+        {
+          "id": "l-mouvement-046",
+          "type": "code",
+          "titre": "Représenter les vecteurs accélération avec Python",
+          "capacites": ["bo-pc-mouvement-10"],
+          "code": {
+            "langage": "python",
+            "source": "import matplotlib.pyplot as plt\n\ntau = 0.100  # durée entre deux positions successives (s)\n# Positions de la balle pointées sur la vidéo (m)\nx = [0.000, 0.150, 0.300, 0.450, 0.600, 0.750, 0.900]\ny = [0.000, 0.151, 0.204, 0.159, 0.016, -0.225, -0.564]\nn = len(x)\n\n# Vitesse approchée en M_i, pour i de 1 à n - 2\nvx = [0.0] * n\nvy = [0.0] * n\nfor i in range(1, n - 1):\n    vx[i] = (x[i + 1] - x[i - 1]) / (2 * tau)\n    vy[i] = (y[i + 1] - y[i - 1]) / (2 * tau)\n\nplt.plot(x, y, \"o\", color=\"black\")  # les positions M_0 à M_6\n# Accélération approchée en M_i, pour i de 2 à n - 3\nfor i in range(2, n - 2):\n    ax = (vx[i + 1] - vx[i - 1]) / (2 * tau)\n    ay = (vy[i + 1] - vy[i - 1]) / (2 * tau)\n    a = (ax ** 2 + ay ** 2) ** 0.5\n    print(\"M\", i, \": a =\", round(a, 2), \"m/s2\")\n    # flèche : 0,01 m sur le graphique pour 1 m/s2\n    plt.arrow(x[i], y[i], 0.01 * ax, 0.01 * ay, width=0.003, color=\"red\")\n\nplt.axis(\"equal\")\nplt.xlabel(\"x (m)\")\nplt.ylabel(\"y (m)\")\nplt.title(\"Vecteurs accélération de la balle\")\nplt.show()"
+          },
+          "texte": "Les positions $M_0$ à $M_4$ sont celles de l'exemple « Une balle lancée, pointée image par image », complétées par $M_5$ et $M_6$. La première boucle calcule la vitesse approchée en chaque point encadré par deux autres : $v_{x,i} \\approx \\dfrac{x_{i+1} - x_{i-1}}{2\\tau}$, de même pour $y$. La seconde calcule, en $M_2$, $M_3$ et $M_4$, l'accélération approchée $a_{x,i} \\approx \\dfrac{v_{x,i+1} - v_{x,i-1}}{2\\tau}$, de même pour $y$.\n\nLe programme affiche $a = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$ aux trois points, puis trace en chacun une flèche de même direction et de même sens que $\\vec{a}_i$, longue de $0{,}01 \\times a_i$ sur le graphique. Les trois flèches sont verticales, vers le bas et de même longueur : l'accélération de la balle est constante."
+        },
+        {
+          "id": "l-mouvement-047",
+          "type": "verifie",
+          "capacites": ["bo-pc-mouvement-10"],
+          "question": {
+            "enonce": "Un autre programme calcule les vitesses approchées avec les lignes ci-dessous, où tau est la durée entre deux positions successives. Quelle expression de $v_{x,i}$ utilise-t-il ?",
+            "code": {
+              "langage": "python",
+              "source": "for i in range(n - 1):\n    vx[i] = (x[i + 1] - x[i]) / tau"
+            },
+            "reponse": {
+              "type": "qcm",
+              "choix": [
+                "$\\dfrac{x_{i+1} - x_{i-1}}{2\\tau}$",
+                "$\\dfrac{x_{i+1} - x_i}{\\tau}$",
+                "$\\dfrac{x_{i+1} - x_i}{2\\tau}$",
+                "$\\dfrac{x_i}{\\tau}$"
+              ],
+              "bonne": 1,
+              "pourquoiFaux": [
+                "C'est l'expression du cours, avec les deux positions qui encadrent $M_i$. Ce programme utilise les positions d'indices $i + 1$ et $i$.",
+                null,
+                "Entre $M_i$ et $M_{i+1}$, il ne s'écoule qu'une durée $\\tau$ : le programme divise par tau, pas par $2\\tau$.",
+                "Le programme calcule un écart entre deux positions, pas une position divisée par une durée."
+              ]
+            },
+            "explication": "Le programme divise l'écart entre deux positions voisines, $x_{i+1} - x_i$, par la durée $\\tau$ qui les sépare. C'est l'expression vue en première. La boucle s'arrête à $i = n - 2$, car la position d'indice $n$ n'existe pas."
+          }
+        },
+        {
+          "id": "l-mouvement-048",
+          "type": "experience",
+          "titre": "Filmer et pointer un mouvement",
+          "capacites": ["bo-pc-mouvement-09", "bo-pc-experimentales-21"],
+          "protocole": "- Fixer la caméra, ou un téléphone, sur un pied, face au plan du mouvement et assez loin pour limiter les déformations de l'image.\n- Placer dans ce plan un objet de longueur connue, par exemple une règle de $1{,}00\\ \\mathrm{m}$ : il sert d'étalon pour l'échelle.\n- Filmer le mouvement (balle lancée, chariot sur un rail) et relever la fréquence de la vidéo, par exemple 25 images par seconde.\n- Dans un logiciel de pointage : régler l'échelle avec la règle, placer l'origine et les axes, puis cliquer sur le centre de l'objet, image par image.\n- Exporter le tableau des valeurs de $t$, $x$ et $y$ vers un tableur ou un programme Python.",
+          "observation": "À 25 images par seconde, deux positions successives sont séparées de $\\tau = \\dfrac{1}{25}\\ \\mathrm{s} = 0{,}040\\ \\mathrm{s}$. Pour une balle lancée, les abscisses augmentent presque de la même quantité à chaque image. Les ordonnées augmentent de moins en moins, puis diminuent de plus en plus.",
+          "interpretation": "Des écarts égaux sur $x$ donnent une coordonnée $v_x$ constante, donc $a_x \\approx 0$. Sur $y$, l'écart change de la même quantité à chaque image : $v_y$ diminue régulièrement, et $a_y$ est constante et négative. Le programme Python du bloc précédent trouve un vecteur accélération vertical, vers le bas, de valeur proche de $9{,}8\\ \\mathrm{m \\cdot s^{-2}}$. Les petits écarts d'un point à l'autre viennent du pointage : précision du clic, flou de l'objet en mouvement."
+        },
+        {
+          "id": "l-mouvement-049",
+          "type": "piege",
+          "titre": "Diviser par $2\\tau$, pas par $\\tau$",
+          "capacites": ["bo-pc-mouvement-09"],
+          "faux": "$v_{x,2} \\approx \\dfrac{x_3 - x_1}{\\tau}$",
+          "juste": "$v_{x,2} \\approx \\dfrac{x_3 - x_1}{2\\tau}$ : entre $M_1$ et $M_3$, il s'écoule deux intervalles $\\tau$.",
+          "explication": "Compte les intervalles entre les deux positions utilisées : de $M_1$ à $M_3$, il y en a deux. Diviser par $\\tau$ seulement double la vitesse. Avec l'expression $\\dfrac{x_{i+1} - x_i}{\\tau}$, les deux positions sont voisines : on divise alors par $\\tau$."
+        },
+        {
+          "id": "l-mouvement-050",
+          "type": "retenir",
+          "texte": "$\\vec{v}_i \\approx \\dfrac{\\overrightarrow{M_{i-1}M_{i+1}}}{2\\tau}$ et $\\vec{a}_i \\approx \\dfrac{\\vec{v}_{i+1} - \\vec{v}_{i-1}}{2\\tau}$ : on divise par la durée écoulée entre les deux positions, ou les deux vitesses, utilisées.\n\nLongueurs converties en mètres grâce à l'échelle ; $\\vec{a}_i$ a la direction et le sens de $\\Delta\\vec{v}$."
+        }
+      ]
+    }
+  ]
+}
