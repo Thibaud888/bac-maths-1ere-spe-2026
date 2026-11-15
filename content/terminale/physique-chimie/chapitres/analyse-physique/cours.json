@@ -1,0 +1,801 @@
+{
+  "chapitre": "analyse-physique",
+  "sections": [
+    {
+      "notion": "n-analyse-physique-beer-lambert",
+      "blocs": [
+        {
+          "id": "l-analyse-physique-001",
+          "type": "idee",
+          "texte": "Un sirop de menthe dilué est d'autant plus vert qu'il est concentré. Le **spectrophotomètre** transforme cette impression en mesure. Il envoie une lumière d'une seule couleur à travers la solution et compare ce qui en sort à ce qui y entre. Le résultat, l'**absorbance**, est proportionnel à la concentration de l'espèce colorée. Tu vas apprendre à choisir la bonne longueur d'onde, puis à passer de l'absorbance à la concentration."
+        },
+        {
+          "id": "l-analyse-physique-002",
+          "type": "rappel",
+          "titre": "Rappel : couleur et spectre d'absorption",
+          "capacites": ["bo-pc1-composition-01"],
+          "texte": "La lumière blanche contient toutes les radiations visibles, de longueur d'onde comprise entre $400\\ \\mathrm{nm}$ (violet) et $800\\ \\mathrm{nm}$ (rouge). Une espèce colorée en solution absorbe une partie de ces radiations. La solution a la couleur de la lumière qui la traverse : à peu près la **couleur complémentaire** de la couleur la plus absorbée, opposée sur le cercle chromatique.\n\n| couleur absorbée | rouge | vert | bleu |\n|---|---|---|---|\n| couleur de la solution | cyan (bleu-vert) | magenta | jaune |\n\nLe **spectre d'absorption** d'une espèce est le graphe de son absorbance en fonction de la longueur d'onde."
+        },
+        {
+          "id": "l-analyse-physique-003",
+          "type": "definition",
+          "titre": "Absorbance",
+          "capacites": ["bo-pc-methodes-physiques-05", "bo-pc-methodes-physiques-04"],
+          "texte": "Un **spectrophotomètre** éclaire une **cuve** (un petit récipient transparent) remplie de solution. Il utilise une lumière **monochromatique**, c'est-à-dire d'une seule longueur d'onde $\\lambda$ (lire « lambda »). Il compare l'intensité lumineuse $I_0$ qui entre dans la solution à l'intensité $I$ qui en sort.\n\nL'**absorbance** $A$ de la solution à cette longueur d'onde est :\n\n$$A = \\mathrm{log}\\left(\\frac{I_0}{I}\\right)$$\n\noù $\\mathrm{log}$ est le logarithme décimal, déjà utilisé pour le pH : $\\mathrm{log}(10^n) = n$.\n\n- $A$ n'a pas d'unité : c'est le logarithme d'un quotient de deux intensités.\n- $A = 0$ si la solution n'absorbe rien ($I = I_0$) ; $A$ est d'autant plus grande que la solution absorbe."
+        },
+        {
+          "id": "l-analyse-physique-004",
+          "type": "exemple",
+          "titre": "De la lumière transmise à l'absorbance",
+          "capacites": ["bo-pc-methodes-physiques-05"],
+          "enonce": "Sans calculatrice. On donne $\\mathrm{log}(2) \\approx 0{,}30$.\n\n**1.** Une solution ne laisse sortir que le dixième de la lumière qui y entre : $I = \\dfrac{I_0}{10}$. Calculer son absorbance.\n\n**2.** Une solution plus diluée laisse sortir la moitié de la lumière : $I = \\dfrac{I_0}{2}$. Calculer son absorbance.",
+          "etapes": [
+            {
+              "texte": "Pour la première solution, $\\dfrac{I_0}{I} = \\dfrac{I_0}{I_0 / 10} = 10$.",
+              "pourquoi": "Diviser par une fraction revient à multiplier par son inverse : $I_0 \\times \\dfrac{10}{I_0} = 10$."
+            },
+            {
+              "texte": "Donc $A = \\mathrm{log}(10) = 1$.",
+              "pourquoi": "$10 = 10^1$ et $\\mathrm{log}(10^n) = n$."
+            },
+            {
+              "texte": "Pour la seconde solution, $\\dfrac{I_0}{I} = \\dfrac{I_0}{I_0 / 2} = 2$, donc $A = \\mathrm{log}(2) \\approx 0{,}30$."
+            },
+            {
+              "texte": "La seconde solution laisse passer plus de lumière : son absorbance est plus petite ($0{,}30 < 1$)."
+            },
+            {
+              "texte": "**Conclusion** : la première solution a une absorbance $A = 1$, la seconde $A \\approx 0{,}30$. Plus une solution absorbe la lumière, plus son absorbance est grande."
+            }
+          ]
+        },
+        {
+          "id": "l-analyse-physique-005",
+          "type": "verifie",
+          "capacites": ["bo-pc-methodes-physiques-05"],
+          "question": {
+            "enonce": "Une solution ne laisse sortir que 1 % de la lumière qui y entre : $I = \\dfrac{I_0}{100}$. Quelle est son absorbance (un nombre sans unité) ?",
+            "reponse": {
+              "type": "numerique",
+              "valeur": 2,
+              "tolerance": 0.05
+            },
+            "explication": "$\\dfrac{I_0}{I} = 100 = 10^2$, donc $A = \\mathrm{log}(10^2) = 2$. Une absorbance de 2 signifie que la solution arrête 99 % de la lumière qui y entre."
+          }
+        },
+        {
+          "id": "l-analyse-physique-006",
+          "type": "propriete",
+          "titre": "Loi de Beer-Lambert",
+          "capacites": ["bo-pc-methodes-physiques-05"],
+          "admise": true,
+          "texte": "L'absorbance $A$ d'une solution d'une espèce colorée, à une longueur d'onde donnée, est proportionnelle à la concentration $c$ de cette espèce :\n\n$$A = \\varepsilon \\, \\ell \\, c$$\n\n- $c$ : concentration en quantité de matière de l'espèce, en $\\mathrm{mol \\cdot L^{-1}}$ ;\n- $\\ell$ (lire « l ») : épaisseur de solution traversée par la lumière, en $\\mathrm{cm}$, c'est-à-dire la largeur intérieure de la cuve ;\n- $\\varepsilon$ (lire « epsilon ») : **coefficient d'absorption molaire**, en $\\mathrm{L \\cdot mol^{-1} \\cdot cm^{-1}}$. Il dépend de l'espèce, de la longueur d'onde, du solvant et de la température.\n\nPour une longueur d'onde et une cuve fixées, le produit $\\varepsilon\\,\\ell$ est une constante $k$ : $A = k \\times c$.",
+          "conditions": [
+            "La solution est diluée : en pratique, on le vérifie avec une courbe d'étalonnage (notion « Déterminer une concentration »).",
+            "La lumière est monochromatique.",
+            "La solution est limpide : elle ne contient pas de particules qui dévient la lumière.",
+            "Seule l'espèce étudiée absorbe à cette longueur d'onde ; l'absorption du solvant et de la cuve est retirée par le réglage du « blanc » (voir l'expérience plus bas)."
+          ]
+        },
+        {
+          "id": "l-analyse-physique-007",
+          "type": "exemple",
+          "titre": "Calculer une concentration avec la loi de Beer-Lambert",
+          "capacites": ["bo-pc-methodes-physiques-05"],
+          "enonce": "Une solution de permanganate de potassium est violette ; l'espèce colorée est l'ion permanganate $\\mathrm{MnO_4^-}$. À $525\\ \\mathrm{nm}$, son absorbance vaut $A = 0{,}46$ dans une cuve d'épaisseur $\\ell = 1{,}00\\ \\mathrm{cm}$.\n\nDonnée : à $525\\ \\mathrm{nm}$, le coefficient d'absorption molaire de l'ion permanganate vaut $\\varepsilon = 2{,}3 \\times 10^3\\ \\mathrm{L \\cdot mol^{-1} \\cdot cm^{-1}}$.\n\n**1.** Calculer la concentration $c$ en ion permanganate.\n\n**2.** On dilue la solution deux fois. Quelle absorbance prévoir ?",
+          "etapes": [
+            {
+              "texte": "On isole $c$ dans $A = \\varepsilon\\,\\ell\\,c$ : $c = \\dfrac{A}{\\varepsilon\\,\\ell}$.",
+              "pourquoi": "On divise les deux membres de l'égalité par $\\varepsilon\\,\\ell$, qui n'est pas nul."
+            },
+            {
+              "texte": "$c = \\dfrac{0{,}46}{2{,}3 \\times 10^3 \\times 1{,}00} = 0{,}20 \\times 10^{-3} = 2{,}0 \\times 10^{-4}\\ \\mathrm{mol \\cdot L^{-1}}$.",
+              "pourquoi": "$\\dfrac{0{,}46}{2{,}3} = 0{,}20$ et $\\dfrac{1}{10^3} = 10^{-3}$. Unités : $A$ n'en a pas, et $\\dfrac{1}{\\mathrm{L \\cdot mol^{-1} \\cdot cm^{-1}} \\times \\mathrm{cm}} = \\mathrm{mol \\cdot L^{-1}}$. On garde 2 chiffres significatifs, comme $A$ et $\\varepsilon$."
+            },
+            {
+              "texte": "Diluer deux fois divise la concentration par 2. L'absorbance, proportionnelle à $c$, est aussi divisée par 2 : $A' = \\dfrac{0{,}46}{2} = 0{,}23$.",
+              "pourquoi": "La longueur d'onde et la cuve ne changent pas : le produit $\\varepsilon\\,\\ell$ reste le même."
+            },
+            {
+              "texte": "**Conclusion** : la concentration en ion permanganate vaut $c = 2{,}0 \\times 10^{-4}\\ \\mathrm{mol \\cdot L^{-1}}$. Après une dilution par 2, l'absorbance vaut $0{,}23$."
+            }
+          ]
+        },
+        {
+          "id": "l-analyse-physique-008",
+          "type": "verifie",
+          "capacites": ["bo-pc-methodes-physiques-05"],
+          "question": {
+            "enonce": "À $630\\ \\mathrm{nm}$, un colorant a un coefficient d'absorption molaire $\\varepsilon = 1{,}5 \\times 10^4\\ \\mathrm{L \\cdot mol^{-1} \\cdot cm^{-1}}$. Sa solution, de concentration $c = 4{,}0 \\times 10^{-5}\\ \\mathrm{mol \\cdot L^{-1}}$, est placée dans une cuve de $1{,}00\\ \\mathrm{cm}$. Calcule son absorbance (un nombre sans unité).",
+            "reponse": {
+              "type": "numerique",
+              "valeur": 0.6,
+              "tolerance": 0.01,
+              "chiffresSignificatifs": 2
+            },
+            "explication": "$A = \\varepsilon\\,\\ell\\,c = 1{,}5 \\times 10^4 \\times 1{,}00 \\times 4{,}0 \\times 10^{-5} = 6{,}0 \\times 10^{-1} = 0{,}60$. Les unités se simplifient : $\\mathrm{L \\cdot mol^{-1} \\cdot cm^{-1}} \\times \\mathrm{cm} \\times \\mathrm{mol \\cdot L^{-1}}$ donne un nombre sans unité."
+          }
+        },
+        {
+          "id": "l-analyse-physique-009",
+          "type": "figure",
+          "titre": "Spectre d'absorption d'un colorant bleu",
+          "capacites": ["bo-pc-methodes-physiques-05"],
+          "figure": {
+            "type": "image",
+            "data": {
+              "src": "terminale/physique-chimie/analyse-physique/spectre-colorant-bleu.svg",
+              "alt": "Graphe de l'absorbance A, de 0 à 1,2, en fonction de la longueur d'onde λ, de 400 à 800 nm. La courbe reste proche de 0 de 400 à 540 nm, avec une petite bosse vers 410 nm. Elle monte ensuite jusqu'à un maximum A = 1,0 à 630 nm, puis redescend presque à 0 vers 700 nm et y reste jusqu'à 800 nm. Un trait pointillé vertical, en couleur, marque λmax = 630 nm.",
+              "width": 640,
+              "height": 360
+            },
+            "caption": "Spectre d'absorption d'une solution d'un colorant alimentaire bleu. Le maximum d'absorption est à λmax = 630 nm, dans le rouge-orangé."
+          }
+        },
+        {
+          "id": "l-analyse-physique-010",
+          "type": "exemple",
+          "titre": "Exploiter un spectre d'absorption",
+          "capacites": ["bo-pc-methodes-physiques-05"],
+          "enonce": "La figure ci-dessus montre le spectre d'absorption d'une solution d'un colorant alimentaire bleu. On veut mesurer l'absorbance de solutions de ce colorant pour en déterminer la concentration.\n\n**1.** Lire la longueur d'onde $\\lambda_\\text{max}$ du maximum d'absorption.\n\n**2.** Quelle couleur le colorant absorbe-t-il surtout ? Est-ce cohérent avec la couleur de la solution ?\n\n**3.** À quelle longueur d'onde régler le spectrophotomètre ? Justifier.",
+          "etapes": [
+            {
+              "texte": "Le point le plus haut de la courbe a pour abscisse $\\lambda_\\text{max} = 630\\ \\mathrm{nm}$, où $A \\approx 1{,}0$.",
+              "pourquoi": "$\\lambda_\\text{max}$ se lit « lambda max ». Le trait pointillé descend du maximum jusqu'à l'axe des longueurs d'onde."
+            },
+            {
+              "texte": "Vers $630\\ \\mathrm{nm}$, les radiations sont rouge-orangé. La solution absorbe surtout le rouge-orangé et laisse passer le reste : elle paraît bleue, la couleur complémentaire. C'est cohérent.",
+              "pourquoi": "Sur le cercle chromatique, l'orangé est entre le rouge et le jaune ; sa couleur complémentaire est donc entre le cyan et le bleu."
+            },
+            {
+              "texte": "On règle le spectrophotomètre à $\\lambda_\\text{max} = 630\\ \\mathrm{nm}$. L'absorbance y est la plus grande : pour une même variation de concentration, elle varie le plus. La mesure est la plus sensible, donc la plus précise.",
+              "pourquoi": "Dans $A = \\varepsilon\\,\\ell\\,c$, $\\varepsilon$ est maximal à $\\lambda_\\text{max}$. De plus, la courbe y est presque horizontale : une petite erreur de réglage de $\\lambda$ change peu $A$."
+            },
+            {
+              "texte": "**Conclusion** : $\\lambda_\\text{max} = 630\\ \\mathrm{nm}$. Le colorant absorbe surtout le rouge-orangé, d'où sa couleur bleue. Les mesures d'absorbance se font à $630\\ \\mathrm{nm}$, où l'absorbance est maximale."
+            }
+          ]
+        },
+        {
+          "id": "l-analyse-physique-011",
+          "type": "experience",
+          "titre": "Réaliser le spectre d'absorption UV-visible d'une espèce",
+          "capacites": ["bo-pc-experimentales-05", "bo-pc-experimentales-44"],
+          "protocole": "Matériel : spectrophotomètre UV-visible, cuves, solution du colorant, solvant (ici l'eau distillée). Ne pas regarder la source lumineuse de l'appareil.\n\n- Remplir une cuve aux trois quarts de solvant : c'est le **blanc**. La tenir par ses faces dépolies, essuyer ses faces lisses, que traverse la lumière.\n- Placer le blanc dans l'appareil et faire le zéro : l'appareil retire ainsi l'absorption du solvant et de la cuve.\n- Remplacer le blanc par une cuve de solution, préparée de la même façon.\n- Lancer l'acquisition de $400$ à $800\\ \\mathrm{nm}$, ou dès $200\\ \\mathrm{nm}$ pour l'ultraviolet. Avec un appareil simple, mesurer $A$ tous les $10$ ou $20\\ \\mathrm{nm}$, en refaisant le blanc à chaque longueur d'onde.",
+          "observation": "L'appareil trace $A$ en fonction de $\\lambda$. Pour le colorant bleu, on obtient le spectre de la figure : une absorbance presque nulle entre $450$ et $540\\ \\mathrm{nm}$, un maximum net à $\\lambda_\\text{max} = 630\\ \\mathrm{nm}$.",
+          "interpretation": "Le spectre montre quelles radiations l'espèce absorbe. Son maximum indique la longueur d'onde à choisir pour les mesures d'absorbance. La couleur bleue de la solution est la couleur complémentaire du rouge-orangé absorbé. Une espèce incolore peut aussi avoir un spectre : elle absorbe alors seulement dans l'ultraviolet, en dessous de $400\\ \\mathrm{nm}$."
+        },
+        {
+          "id": "l-analyse-physique-012",
+          "type": "verifie",
+          "capacites": ["bo-pc-methodes-physiques-05"],
+          "question": {
+            "enonce": "Le spectre d'absorption d'une solution présente un seul maximum, à $520\\ \\mathrm{nm}$ : elle absorbe surtout le vert. Quelle est sa couleur, et à quelle longueur d'onde faut-il mesurer son absorbance ?",
+            "reponse": {
+              "type": "qcm",
+              "choix": [
+                "Magenta ; à $520\\ \\mathrm{nm}$",
+                "Verte ; à $520\\ \\mathrm{nm}$",
+                "Magenta ; à $400\\ \\mathrm{nm}$, où elle absorbe peu",
+                "Jaune ; à $520\\ \\mathrm{nm}$"
+              ],
+              "bonne": 0,
+              "pourquoiFaux": [
+                null,
+                "La solution laisse passer ce qu'elle n'absorbe pas : elle ne peut pas avoir la couleur qu'elle absorbe le plus.",
+                "La mesure est la plus sensible là où l'absorbance est maximale, pas là où elle est faible.",
+                "La longueur d'onde est la bonne, mais le jaune est la couleur complémentaire du bleu, pas du vert."
+              ]
+            },
+            "explication": "La solution absorbe surtout le vert : elle a la couleur complémentaire, le magenta. On mesure son absorbance à $\\lambda_\\text{max} = 520\\ \\mathrm{nm}$, là où elle est la plus grande."
+          }
+        },
+        {
+          "id": "l-analyse-physique-013",
+          "type": "piege",
+          "titre": "La couleur vue n'est pas la couleur absorbée",
+          "capacites": ["bo-pc-methodes-physiques-05"],
+          "faux": "La solution de colorant est bleue : je règle le spectrophotomètre dans le bleu, vers $470\\ \\mathrm{nm}$.",
+          "juste": "La solution est bleue parce qu'elle absorbe le rouge-orangé : je règle le spectrophotomètre à $\\lambda_\\text{max} = 630\\ \\mathrm{nm}$, lu sur son spectre.",
+          "explication": "Une solution laisse passer la lumière de sa couleur : dans le bleu, elle absorbe très peu, et l'absorbance mesurée serait presque nulle. Lis toujours $\\lambda_\\text{max}$ sur le spectre ; sans spectre, pense à la couleur complémentaire."
+        },
+        {
+          "id": "l-analyse-physique-014",
+          "type": "retenir",
+          "texte": "$A = \\mathrm{log}\\left(\\dfrac{I_0}{I}\\right)$, sans unité. Loi de Beer-Lambert : $A = \\varepsilon\\,\\ell\\,c$, pour une solution diluée et une lumière monochromatique.\n\nOn mesure à $\\lambda_\\text{max}$, lu sur le spectre d'absorption ; la solution a la couleur complémentaire de la couleur absorbée."
+        }
+      ]
+    },
+    {
+      "notion": "n-analyse-physique-kohlrausch",
+      "blocs": [
+        {
+          "id": "l-analyse-physique-015",
+          "type": "idee",
+          "texte": "L'eau distillée conduit très mal le courant électrique ; l'eau salée, beaucoup mieux. Dans une solution, ce sont les **ions** dissous qui transportent le courant : plus il y en a, mieux elle conduit. Un **conductimètre** mesure cette aptitude, la conductivité. Pour une solution diluée, elle est proportionnelle aux concentrations des ions : c'est la loi de Kohlrausch. Elle permet de doser des ions, même incolores."
+        },
+        {
+          "id": "l-analyse-physique-016",
+          "type": "rappel",
+          "titre": "Rappel : le courant électrique, un débit de charges",
+          "capacites": ["bo-pc1-electrique-01"],
+          "texte": "En première, l'intensité $I$ d'un courant continu est le **débit de charges électriques** : $I = \\dfrac{Q}{\\Delta t}$, où $Q$ est la charge qui traverse une section du circuit pendant la durée $\\Delta t$ (lire « delta t »). $I$ s'exprime en ampères ($\\mathrm{A}$), $Q$ en coulombs ($\\mathrm{C}$), $\\Delta t$ en secondes ($\\mathrm{s}$).\n\nDans un métal, les charges qui se déplacent sont des électrons. Dans une solution, ce sont les **ions** : les cations, positifs, dans un sens ; les anions, négatifs, dans l'autre."
+        },
+        {
+          "id": "l-analyse-physique-017",
+          "type": "definition",
+          "titre": "Conductance et conductivité",
+          "capacites": ["bo-pc-methodes-physiques-06"],
+          "texte": "On plonge dans une solution une **cellule conductimétrique** : deux plaques métalliques parallèles, d'aire $S$, séparées d'une distance $L$. On applique entre elles une tension $U$ et on mesure l'intensité $I$ du courant qui traverse la solution.\n\n- La **conductance** $G$ de la portion de solution entre les plaques est $G = \\dfrac{I}{U}$, en siemens ($\\mathrm{S}$), avec $I$ en $\\mathrm{A}$ et $U$ en $\\mathrm{V}$. C'est l'inverse de sa résistance : $G = \\dfrac{1}{R}$.\n- La **conductivité** $\\sigma$ (lire « sigma ») de la solution est définie par $G = \\sigma \\times \\dfrac{S}{L}$, avec $S$ en $\\mathrm{m^2}$, $L$ en $\\mathrm{m}$ et $\\sigma$ en $\\mathrm{S \\cdot m^{-1}}$.\n\n$G$ dépend de la solution et de la cellule ; $\\sigma$ ne dépend que de la solution et de sa température."
+        },
+        {
+          "id": "l-analyse-physique-018",
+          "type": "exemple",
+          "titre": "De la conductance à la conductivité",
+          "capacites": ["bo-pc-methodes-physiques-06"],
+          "enonce": "Une cellule conductimétrique a des plaques d'aire $S = 1{,}0\\ \\mathrm{cm^2}$, distantes de $L = 1{,}0\\ \\mathrm{cm}$. Plongée dans de l'eau du robinet, sous une tension $U = 1{,}00\\ \\mathrm{V}$, elle est traversée par un courant d'intensité $I = 0{,}50\\ \\mathrm{mA}$.\n\n**1.** Calculer la conductance $G$ de la portion de solution.\n\n**2.** En déduire la conductivité $\\sigma$ de l'eau du robinet.",
+          "etapes": [
+            {
+              "texte": "On convertit l'intensité en ampères : $I = 0{,}50\\ \\mathrm{mA} = 5{,}0 \\times 10^{-4}\\ \\mathrm{A}$.",
+              "pourquoi": "$1\\ \\mathrm{mA} = 10^{-3}\\ \\mathrm{A}$, donc $0{,}50\\ \\mathrm{mA} = 0{,}50 \\times 10^{-3}\\ \\mathrm{A} = 5{,}0 \\times 10^{-4}\\ \\mathrm{A}$."
+            },
+            {
+              "texte": "$G = \\dfrac{I}{U} = \\dfrac{5{,}0 \\times 10^{-4}}{1{,}00} = 5{,}0 \\times 10^{-4}\\ \\mathrm{S}$."
+            },
+            {
+              "texte": "On convertit les dimensions de la cellule en mètres : $S = 1{,}0\\ \\mathrm{cm^2} = 1{,}0 \\times 10^{-4}\\ \\mathrm{m^2}$ et $L = 1{,}0\\ \\mathrm{cm} = 1{,}0 \\times 10^{-2}\\ \\mathrm{m}$.",
+              "pourquoi": "$1\\ \\mathrm{cm} = 10^{-2}\\ \\mathrm{m}$, donc $1\\ \\mathrm{cm^2} = (10^{-2}\\ \\mathrm{m})^2 = 10^{-4}\\ \\mathrm{m^2}$."
+            },
+            {
+              "texte": "De $G = \\sigma \\times \\dfrac{S}{L}$, on tire $\\sigma = G \\times \\dfrac{L}{S} = 5{,}0 \\times 10^{-4} \\times \\dfrac{1{,}0 \\times 10^{-2}}{1{,}0 \\times 10^{-4}} = 5{,}0 \\times 10^{-4} \\times 10^{2} = 5{,}0 \\times 10^{-2}\\ \\mathrm{S \\cdot m^{-1}}$.",
+              "pourquoi": "On multiplie les deux membres par $\\dfrac{L}{S}$. Unités : $\\mathrm{S} \\times \\dfrac{\\mathrm{m}}{\\mathrm{m^2}} = \\mathrm{S \\cdot m^{-1}}$. Attention : l'aire $S$ s'écrit en italique, le siemens $\\mathrm{S}$ en caractères droits."
+            },
+            {
+              "texte": "**Conclusion** : la conductance vaut $G = 5{,}0 \\times 10^{-4}\\ \\mathrm{S}$ et la conductivité de l'eau du robinet $\\sigma = 5{,}0 \\times 10^{-2}\\ \\mathrm{S \\cdot m^{-1}}$."
+            }
+          ]
+        },
+        {
+          "id": "l-analyse-physique-019",
+          "type": "verifie",
+          "capacites": ["bo-pc-methodes-physiques-06"],
+          "question": {
+            "enonce": "On mesure la même solution avec une seconde cellule, dont les plaques ont la même aire mais sont deux fois plus éloignées. Que deviennent la conductance $G$ et la conductivité $\\sigma$ ?",
+            "reponse": {
+              "type": "qcm",
+              "choix": [
+                "$G$ est divisée par 2 ; $\\sigma$ ne change pas",
+                "$G$ et $\\sigma$ sont divisées par 2",
+                "$G$ ne change pas ; $\\sigma$ est divisée par 2",
+                "$G$ est multipliée par 2 ; $\\sigma$ ne change pas"
+              ],
+              "bonne": 0,
+              "pourquoiFaux": [
+                null,
+                "La conductivité ne dépend que de la solution et de sa température : la même solution garde la même conductivité.",
+                "C'est l'inverse : la conductance dépend de la cellule, la conductivité non.",
+                "Le courant traverse une plus grande épaisseur de solution : il passe moins bien, la conductance diminue."
+              ]
+            },
+            "explication": "$G = \\sigma \\times \\dfrac{S}{L}$ : $\\sigma$ et $S$ ne changent pas, $L$ double, donc $G$ est divisée par 2. La conductivité caractérise la solution ; la conductance, la portion de solution entre les plaques."
+          }
+        },
+        {
+          "id": "l-analyse-physique-020",
+          "type": "propriete",
+          "titre": "Loi de Kohlrausch",
+          "capacites": ["bo-pc-methodes-physiques-06"],
+          "admise": true,
+          "texte": "La conductivité $\\sigma$ d'une solution diluée contenant les ions $\\mathrm{X}_1$, $\\mathrm{X}_2$, … est la somme des contributions de chaque ion :\n\n$$\\sigma = \\lambda_1 [\\mathrm{X}_1] + \\lambda_2 [\\mathrm{X}_2] + \\dots = \\sum_i \\lambda_i\\,[\\mathrm{X}_i]$$\n\nLe symbole $\\sum_i$ se lit « somme sur tous les ions ».\n\n- $[\\mathrm{X}_i]$ : concentration de l'ion $\\mathrm{X}_i$, en $\\mathrm{mol \\cdot m^{-3}}$ ;\n- $\\lambda_i$ (lire « lambda i », sans rapport avec une longueur d'onde) : **conductivité molaire ionique** de l'ion $\\mathrm{X}_i$, en $\\mathrm{S \\cdot m^2 \\cdot mol^{-1}}$, donnée par des tables à une température fixée.\n\nUnités : $1\\ \\mathrm{L} = 10^{-3}\\ \\mathrm{m^3}$, donc $1\\ \\mathrm{mol \\cdot L^{-1}} = 10^3\\ \\mathrm{mol \\cdot m^{-3}}$.\n\nPour un seul soluté, $\\sigma$ est proportionnelle à sa **concentration apportée** $c$, la quantité de soluté dissous par litre de solution : $\\sigma = k \\times c$.",
+          "conditions": [
+            "Solution diluée : concentrations de l'ordre de $10^{-2}\\ \\mathrm{mol \\cdot L^{-1}}$ au plus.",
+            "Température fixée : les $\\lambda_i$ en dépendent."
+          ]
+        },
+        {
+          "id": "l-analyse-physique-021",
+          "type": "exemple",
+          "titre": "Conductivité d'une solution de chlorure de sodium",
+          "capacites": ["bo-pc-methodes-physiques-06"],
+          "enonce": "On dissout du chlorure de sodium $\\mathrm{NaCl}$ dans l'eau ; la concentration apportée est $c = 2{,}0 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$. La dissolution est totale : $\\mathrm{NaCl(s) \\rightarrow Na^+(aq) + Cl^-(aq)}$.\n\nDonnées à 25 °C : $\\lambda_{\\mathrm{Na^+}} = 5{,}01\\ \\mathrm{mS \\cdot m^2 \\cdot mol^{-1}}$ et $\\lambda_{\\mathrm{Cl^-}} = 7{,}63\\ \\mathrm{mS \\cdot m^2 \\cdot mol^{-1}}$, avec $1\\ \\mathrm{mS} = 10^{-3}\\ \\mathrm{S}$.\n\nCalculer la conductivité $\\sigma$ de la solution à 25 °C.",
+          "etapes": [
+            {
+              "texte": "D'après l'équation de dissolution, une mole de $\\mathrm{NaCl}$ donne une mole d'ions $\\mathrm{Na^+}$ et une mole d'ions $\\mathrm{Cl^-}$ : $[\\mathrm{Na^+}] = [\\mathrm{Cl^-}] = c$.",
+              "pourquoi": "Les nombres devant les espèces de l'équation de dissolution valent tous 1."
+            },
+            {
+              "texte": "On convertit en $\\mathrm{mol \\cdot m^{-3}}$ : $c = 2{,}0 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}} = 2{,}0 \\times 10^{-3} \\times 10^3\\ \\mathrm{mol \\cdot m^{-3}} = 2{,}0\\ \\mathrm{mol \\cdot m^{-3}}$.",
+              "pourquoi": "Un mètre cube contient $1\\,000$ litres, donc $1\\,000$ fois plus de soluté qu'un litre : $1\\ \\mathrm{mol \\cdot L^{-1}} = 10^3\\ \\mathrm{mol \\cdot m^{-3}}$."
+            },
+            {
+              "texte": "Loi de Kohlrausch : $\\sigma = \\lambda_{\\mathrm{Na^+}} [\\mathrm{Na^+}] + \\lambda_{\\mathrm{Cl^-}} [\\mathrm{Cl^-}] = (\\lambda_{\\mathrm{Na^+}} + \\lambda_{\\mathrm{Cl^-}}) \\times c$.",
+              "pourquoi": "Les deux concentrations sont égales à $c$ : on factorise par $c$."
+            },
+            {
+              "texte": "$\\sigma = (5{,}01 + 7{,}63) \\times 10^{-3} \\times 2{,}0 = 12{,}64 \\times 10^{-3} \\times 2{,}0 \\approx 2{,}5 \\times 10^{-2}\\ \\mathrm{S \\cdot m^{-1}}$.",
+              "pourquoi": "$12{,}64 \\times 2{,}0 = 25{,}28$, donc $\\sigma \\approx 25 \\times 10^{-3} = 2{,}5 \\times 10^{-2}$. Unités : $\\mathrm{S \\cdot m^2 \\cdot mol^{-1}} \\times \\mathrm{mol \\cdot m^{-3}} = \\mathrm{S \\cdot m^{-1}}$. On garde 2 chiffres significatifs, comme $c$."
+            },
+            {
+              "texte": "**Conclusion** : à 25 °C, la conductivité de la solution vaut $\\sigma \\approx 2{,}5 \\times 10^{-2}\\ \\mathrm{S \\cdot m^{-1}}$."
+            }
+          ]
+        },
+        {
+          "id": "l-analyse-physique-022",
+          "type": "verifie",
+          "capacites": ["bo-pc-methodes-physiques-06"],
+          "question": {
+            "enonce": "Une solution de chlorure de potassium ($\\mathrm{K^+}$, $\\mathrm{Cl^-}$) a une concentration $c = 1{,}0 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$. À 25 °C, $\\lambda_{\\mathrm{K^+}} = 7{,}35\\ \\mathrm{mS \\cdot m^2 \\cdot mol^{-1}}$ et $\\lambda_{\\mathrm{Cl^-}} = 7{,}63\\ \\mathrm{mS \\cdot m^2 \\cdot mol^{-1}}$. Calcule la conductivité de la solution. Complète : $\\sigma = \\ldots \\times 10^{-2}\\ \\mathrm{S \\cdot m^{-1}}$.",
+            "reponse": {
+              "type": "numerique",
+              "valeur": 1.5,
+              "tolerance": 0.05,
+              "unite": "\\times 10^{-2}\\ \\mathrm{S \\cdot m^{-1}}",
+              "chiffresSignificatifs": 2
+            },
+            "explication": "$[\\mathrm{K^+}] = [\\mathrm{Cl^-}] = c = 1{,}0\\ \\mathrm{mol \\cdot m^{-3}}$. Donc $\\sigma = (7{,}35 + 7{,}63) \\times 10^{-3} \\times 1{,}0 = 14{,}98 \\times 10^{-3} \\approx 1{,}5 \\times 10^{-2}\\ \\mathrm{S \\cdot m^{-1}}$. Sans la conversion en $\\mathrm{mol \\cdot m^{-3}}$, tu trouverais une valeur $1\\,000$ fois trop petite."
+          }
+        },
+        {
+          "id": "l-analyse-physique-023",
+          "type": "experience",
+          "titre": "Mesurer des conductivités avec un conductimètre et sa notice",
+          "capacites": ["bo-pc-experimentales-06"],
+          "protocole": "Lire d'abord la notice du conductimètre : elle indique comment l'étalonner et dans quelle unité il affiche.\n\n- **Étalonner** : plonger la cellule dans la solution étalon fournie, dont la conductivité est écrite sur le flacon, puis régler l'appareil sur cette valeur comme l'indique la notice.\n- Rincer la cellule à l'eau distillée, puis avec un peu de la solution à mesurer, sans toucher les plaques.\n- Plonger la cellule pour que les plaques soient entièrement immergées, sans bulle d'air entre elles.\n- Attendre que l'affichage se stabilise, puis relever la conductivité, son unité et la température.\n- Mesurer ainsi l'eau distillée, l'eau du robinet et la solution de chlorure de sodium à $2{,}0 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$.",
+          "observation": "Exemple de résultats à 25 °C (ils varient d'une eau à l'autre) :\n\n| solution | eau distillée | eau du robinet | chlorure de sodium |\n|---|---|---|---|\n| conductivité affichée | $3\\ \\mathrm{\\mu S \\cdot cm^{-1}}$ | $500\\ \\mathrm{\\mu S \\cdot cm^{-1}}$ | $0{,}25\\ \\mathrm{mS \\cdot cm^{-1}}$ |\n\nL'appareil change d'unité selon la valeur mesurée ; $\\mathrm{\\mu S}$ se lit « microsiemens » ($1\\ \\mathrm{\\mu S} = 10^{-6}\\ \\mathrm{S}$).",
+          "interpretation": "L'eau distillée contient très peu d'ions : sa conductivité est presque nulle. L'eau du robinet contient des ions dissous (calcium, magnésium, hydrogénocarbonate…) : elle conduit bien mieux. Pour comparer avec l'exemple, on convertit : $1\\ \\mathrm{mS \\cdot cm^{-1}} = \\dfrac{10^{-3}\\ \\mathrm{S}}{10^{-2}\\ \\mathrm{m}} = 10^{-1}\\ \\mathrm{S \\cdot m^{-1}}$. Donc $0{,}25\\ \\mathrm{mS \\cdot cm^{-1}} = 2{,}5 \\times 10^{-2}\\ \\mathrm{S \\cdot m^{-1}}$ : c'est la valeur prévue par la loi de Kohlrausch pour cette solution diluée."
+        },
+        {
+          "id": "l-analyse-physique-024",
+          "type": "piege",
+          "titre": "Les concentrations en mol par mètre cube",
+          "capacites": ["bo-pc-methodes-physiques-06"],
+          "faux": "Pour la solution de chlorure de sodium : $\\sigma = 12{,}64 \\times 10^{-3} \\times 2{,}0 \\times 10^{-3} \\approx 2{,}5 \\times 10^{-5}\\ \\mathrm{S \\cdot m^{-1}}$, avec $c$ en $\\mathrm{mol \\cdot L^{-1}}$.",
+          "juste": "On convertit d'abord : $c = 2{,}0 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}} = 2{,}0\\ \\mathrm{mol \\cdot m^{-3}}$, d'où $\\sigma \\approx 2{,}5 \\times 10^{-2}\\ \\mathrm{S \\cdot m^{-1}}$.",
+          "explication": "Les $\\lambda_i$ sont en $\\mathrm{S \\cdot m^2 \\cdot mol^{-1}}$ : pour obtenir des $\\mathrm{S \\cdot m^{-1}}$, les concentrations doivent être en $\\mathrm{mol \\cdot m^{-3}}$. Oublier la conversion donne une conductivité $1\\,000$ fois trop petite. Écris les unités dans le calcul : l'erreur saute aux yeux."
+        },
+        {
+          "id": "l-analyse-physique-025",
+          "type": "retenir",
+          "texte": "$G = \\dfrac{I}{U}$, en siemens, et $G = \\sigma \\times \\dfrac{S}{L}$ : la conductivité $\\sigma$, en $\\mathrm{S \\cdot m^{-1}}$, ne dépend que de la solution et de sa température.\n\nLoi de Kohlrausch, pour une solution diluée : $\\sigma = \\sum_i \\lambda_i\\,[\\mathrm{X}_i]$, avec les $[\\mathrm{X}_i]$ en $\\mathrm{mol \\cdot m^{-3}}$."
+        }
+      ]
+    },
+    {
+      "notion": "n-analyse-physique-concentration",
+      "blocs": [
+        {
+          "id": "l-analyse-physique-026",
+          "type": "idee",
+          "texte": "Pour utiliser $A = \\varepsilon\\,\\ell\\,c$ ou la loi de Kohlrausch, il faut connaître $\\varepsilon$ ou les $\\lambda_i$, et être sûr que la loi s'applique. Le chimiste fait plus simple : il mesure des solutions de concentrations connues, trace une **courbe d'étalonnage**, puis y lit la concentration cherchée. Pour un gaz, c'est encore plus direct : sa pression, son volume et sa température donnent sa quantité de matière."
+        },
+        {
+          "id": "l-analyse-physique-027",
+          "type": "rappel",
+          "titre": "Rappel : préparer une solution par dilution",
+          "capacites": ["bo-pc1-composition-01"],
+          "texte": "Diluer une **solution mère** de concentration $c_\\text{m}$, c'est en prélever un volume $V_\\text{m}$ (pipette jaugée) et compléter avec de l'eau jusqu'au volume $V_\\text{f}$ (fiole jaugée). La quantité de soluté ne change pas : $c_\\text{m} \\times V_\\text{m} = c_\\text{f} \\times V_\\text{f}$, où $c_\\text{f}$ est la concentration de la **solution fille**.\n\nLe **facteur de dilution** est $F = \\dfrac{c_\\text{m}}{c_\\text{f}} = \\dfrac{V_\\text{f}}{V_\\text{m}}$. Par exemple, $10{,}0\\ \\mathrm{mL}$ de solution mère complétés à $50{,}0\\ \\mathrm{mL}$ donnent une solution diluée $F = 5$ fois : $c_\\text{f} = \\dfrac{c_\\text{m}}{5}$."
+        },
+        {
+          "id": "l-analyse-physique-028",
+          "type": "methode",
+          "titre": "Comment déterminer une concentration avec une courbe d'étalonnage ?",
+          "capacites": ["bo-pc-methodes-physiques-08", "bo-pc-methodes-physiques-09", "bo-pc-experimentales-08"],
+          "etapes": [
+            "Prépare, par dilution d'une solution mère, une **gamme étalon** : plusieurs solutions de la même espèce, de concentrations connues, qui encadrent la concentration cherchée.",
+            "Mesure pour chacune l'absorbance $A$ (à $\\lambda_\\text{max}$), la conductivité $\\sigma$ ou la conductance $G$, toujours dans les mêmes conditions : même longueur d'onde et même cuve, ou même cellule et même température.",
+            "Trace la grandeur mesurée en fonction de $c$. Si les points sont alignés sur une droite passant par l'origine, la loi est vérifiée dans ce domaine : modélise par $A = k \\times c$ (ou $\\sigma = k \\times c$).",
+            "Mesure la grandeur pour la solution inconnue, dans les mêmes conditions. Vérifie qu'elle tombe dans le domaine de la gamme ; sinon, dilue la solution et recommence.",
+            "Lis $c$ sur la droite, ou calcule $c = \\dfrac{A}{k}$. Si la solution a été diluée, multiplie par le facteur de dilution. Écris le résultat avec son unité."
+          ],
+          "exemple": "l-analyse-physique-030"
+        },
+        {
+          "id": "l-analyse-physique-029",
+          "type": "figure",
+          "titre": "Droite d'étalonnage du colorant bleu",
+          "capacites": ["bo-pc-methodes-physiques-08"],
+          "figure": {
+            "type": "image",
+            "data": {
+              "src": "terminale/physique-chimie/analyse-physique/courbe-etalonnage.svg",
+              "alt": "Graphe de l'absorbance A, de 0 à 1,5, en fonction de la concentration c, de 0 à 12 × 10⁻⁶ mol·L⁻¹. Cinq points de mesure, pour c = 2, 4, 6, 8 et 10 × 10⁻⁶ mol·L⁻¹, sont presque alignés sur une droite qui passe par l'origine. En couleur, des pointillés partent de A = 0,60 sur l'axe vertical, rejoignent la droite, puis descendent jusqu'à c = 4,8 × 10⁻⁶ mol·L⁻¹ sur l'axe horizontal.",
+              "width": 640,
+              "height": 380
+            },
+            "caption": "Gamme étalon du colorant bleu, mesurée à 630 nm : A = k × c avec k = 1,25 × 10⁵ L·mol⁻¹. En couleur, la lecture graphique pour A = 0,60."
+          }
+        },
+        {
+          "id": "l-analyse-physique-030",
+          "type": "exemple",
+          "titre": "Le colorant bleu d'une boisson",
+          "capacites": ["bo-pc-methodes-physiques-08", "bo-pc-experimentales-08"],
+          "enonce": "On veut doser le colorant bleu d'une boisson. On prépare une gamme étalon de ce colorant et on mesure l'absorbance de chaque solution à $630\\ \\mathrm{nm}$, dans une cuve de $1{,}00\\ \\mathrm{cm}$ :\n\n| $c$ en $10^{-6}\\ \\mathrm{mol \\cdot L^{-1}}$ | $2{,}0$ | $4{,}0$ | $6{,}0$ | $8{,}0$ | $10{,}0$ |\n|---|---|---|---|---|---|\n| $A$ | $0{,}24$ | $0{,}51$ | $0{,}74$ | $1{,}01$ | $1{,}25$ |\n\nUn tableur modélise ces mesures par $A = k \\times c$, avec $k = 1{,}25 \\times 10^5\\ \\mathrm{L \\cdot mol^{-1}}$. La boisson, trop colorée, est diluée 5 fois ; la solution obtenue a une absorbance $A_\\text{d} = 0{,}60$.\n\n**1.** La loi de Beer-Lambert est-elle vérifiée dans ce domaine ?\n\n**2.** Déterminer la concentration $c$ en colorant de la boisson.\n\n**3.** En déduire la quantité de matière de colorant dans une canette de $33\\ \\mathrm{cL}$.",
+          "etapes": [
+            {
+              "texte": "Placés sur le graphe ci-dessus, les points sont presque alignés sur une droite qui passe par l'origine : $A$ est proportionnelle à $c$. La loi de Beer-Lambert est vérifiée dans tout le domaine de la gamme, jusqu'à $1{,}0 \\times 10^{-5}\\ \\mathrm{mol \\cdot L^{-1}}$.",
+              "pourquoi": "Les petits écarts à la droite viennent des incertitudes de mesure et de préparation des solutions."
+            },
+            {
+              "texte": "Lecture graphique : on part de $A_\\text{d} = 0{,}60$ sur l'axe vertical, on rejoint la droite, puis on descend sur l'axe horizontal. On lit $c_\\text{d} \\approx 4{,}8 \\times 10^{-6}\\ \\mathrm{mol \\cdot L^{-1}}$.",
+              "pourquoi": "$A_\\text{d} = 0{,}60$ est compris entre $0{,}24$ et $1{,}25$ : la mesure est dans le domaine de la gamme, où la droite est fiable."
+            },
+            {
+              "texte": "Par le calcul : $c_\\text{d} = \\dfrac{A_\\text{d}}{k} = \\dfrac{0{,}60}{1{,}25 \\times 10^5} = 4{,}8 \\times 10^{-6}\\ \\mathrm{mol \\cdot L^{-1}}$.",
+              "pourquoi": "$\\dfrac{0{,}60}{1{,}25} = 0{,}48$, et $0{,}48 \\times 10^{-5} = 4{,}8 \\times 10^{-6}$."
+            },
+            {
+              "texte": "La boisson a été diluée 5 fois : sa concentration est 5 fois plus grande. $c = 5 \\times c_\\text{d} = 5 \\times 4{,}8 \\times 10^{-6} = 2{,}4 \\times 10^{-5}\\ \\mathrm{mol \\cdot L^{-1}}$.",
+              "pourquoi": "$5 \\times 4{,}8 = 24$ et $24 \\times 10^{-6} = 2{,}4 \\times 10^{-5}$. Sans dilution, l'absorbance aurait été d'environ $5 \\times 0{,}60 = 3{,}0$ : bien au-delà de la gamme, où la loi n'est plus sûre."
+            },
+            {
+              "texte": "Dans $V = 33\\ \\mathrm{cL} = 0{,}33\\ \\mathrm{L}$ : $n = c \\times V = 2{,}4 \\times 10^{-5} \\times 0{,}33 \\approx 7{,}9 \\times 10^{-6}\\ \\mathrm{mol}$.",
+              "pourquoi": "$c = \\dfrac{n}{V}$ donne $n = c \\times V$. $2{,}4 \\times 0{,}33 = 0{,}792$, donc $n \\approx 0{,}79 \\times 10^{-5} = 7{,}9 \\times 10^{-6}\\ \\mathrm{mol}$."
+            },
+            {
+              "texte": "**Conclusion** : la loi de Beer-Lambert est vérifiée dans le domaine de la gamme. La boisson contient le colorant à la concentration $c = 2{,}4 \\times 10^{-5}\\ \\mathrm{mol \\cdot L^{-1}}$, soit environ $7{,}9 \\times 10^{-6}\\ \\mathrm{mol}$ par canette."
+            }
+          ]
+        },
+        {
+          "id": "l-analyse-physique-031",
+          "type": "verifie",
+          "capacites": ["bo-pc-methodes-physiques-08"],
+          "question": {
+            "enonce": "Avec la même droite d'étalonnage ($A = k \\times c$, $k = 1{,}25 \\times 10^5\\ \\mathrm{L \\cdot mol^{-1}}$), une autre boisson, diluée 2 fois, donne une absorbance de $0{,}50$. Détermine la concentration en colorant de cette boisson. Complète : $c = \\ldots \\times 10^{-6}\\ \\mathrm{mol \\cdot L^{-1}}$.",
+            "reponse": {
+              "type": "numerique",
+              "valeur": 8,
+              "tolerance": 0.1,
+              "unite": "\\times 10^{-6}\\ \\mathrm{mol \\cdot L^{-1}}",
+              "chiffresSignificatifs": 2
+            },
+            "explication": "Solution diluée : $c_\\text{d} = \\dfrac{0{,}50}{1{,}25 \\times 10^5} = 0{,}40 \\times 10^{-5} = 4{,}0 \\times 10^{-6}\\ \\mathrm{mol \\cdot L^{-1}}$. La boisson a été diluée 2 fois : $c = 2 \\times 4{,}0 \\times 10^{-6} = 8{,}0 \\times 10^{-6}\\ \\mathrm{mol \\cdot L^{-1}}$. Si tu as trouvé $4{,}0$, tu as oublié le facteur de dilution."
+          }
+        },
+        {
+          "id": "l-analyse-physique-032",
+          "type": "definition",
+          "titre": "Domaine de validité",
+          "capacites": ["bo-pc-methodes-physiques-08"],
+          "texte": "Le **domaine de validité** d'une relation est l'ensemble des conditions dans lesquelles elle décrit correctement les mesures. Hors de ce domaine, les mesures s'en écartent.\n\n| relation | domaine de validité |\n|---|---|\n| loi de Beer-Lambert, $A = \\varepsilon\\,\\ell\\,c$ | solution diluée et limpide, lumière monochromatique |\n| loi de Kohlrausch, $\\sigma = \\sum_i \\lambda_i\\,[\\mathrm{X}_i]$ | solution diluée (environ $10^{-2}\\ \\mathrm{mol \\cdot L^{-1}}$ au plus), température fixée |\n\nSur une courbe d'étalonnage, le domaine de validité est la partie où les points sont alignés sur une droite passant par l'origine. L'équation d'état du gaz parfait, présentée plus bas, a elle aussi un domaine de validité : les faibles pressions."
+        },
+        {
+          "id": "l-analyse-physique-033",
+          "type": "figure",
+          "titre": "Une gamme qui sort du domaine de validité",
+          "capacites": ["bo-pc-methodes-physiques-08"],
+          "figure": {
+            "type": "image",
+            "data": {
+              "src": "terminale/physique-chimie/analyse-physique/domaine-validite.svg",
+              "alt": "Graphe de l'absorbance A, de 0 à 2,5, en fonction de la concentration c, de 0 à 3,5 × 10⁻³ mol·L⁻¹. Les trois premiers points, jusqu'à c = 1,50 × 10⁻³ mol·L⁻¹, sont sur une droite passant par l'origine ; cette zone est teintée et marquée « domaine de validité ». Les trois points suivants, en couleur, passent de plus en plus nettement sous le prolongement de la droite, tracé en pointillés.",
+              "width": 640,
+              "height": 380
+            },
+            "caption": "Au-delà de 1,50 × 10⁻³ mol·L⁻¹, l'absorbance n'est plus proportionnelle à la concentration : la loi de Beer-Lambert n'est plus vérifiée."
+          }
+        },
+        {
+          "id": "l-analyse-physique-034",
+          "type": "exemple",
+          "titre": "Rester dans le domaine de validité",
+          "capacites": ["bo-pc-methodes-physiques-08"],
+          "enonce": "On mesure l'absorbance, à $\\lambda_\\text{max}$, de solutions d'une espèce colorée :\n\n| $c$ en $10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$ | $0{,}50$ | $1{,}00$ | $1{,}50$ | $2{,}00$ | $2{,}50$ | $3{,}00$ |\n|---|---|---|---|---|---|---|\n| $A$ | $0{,}40$ | $0{,}80$ | $1{,}20$ | $1{,}52$ | $1{,}76$ | $1{,}92$ |\n\nUne solution S de cette espèce a une absorbance de $1{,}85$.\n\n**1.** Dans quel domaine de concentration la loi de Beer-Lambert est-elle vérifiée ?\n\n**2.** Peut-on déterminer la concentration de S avec cette loi ? Diluée 4 fois, S a une absorbance de $0{,}58$ : calculer sa concentration.",
+          "etapes": [
+            {
+              "texte": "On calcule $\\dfrac{A}{c}$ pour chaque solution, avec $c$ en $10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$ : $0{,}80$ ; $0{,}80$ ; $0{,}80$ ; puis $0{,}76$ ; $0{,}70$ ; $0{,}64$.",
+              "pourquoi": "Si $A$ est proportionnelle à $c$, le quotient $\\dfrac{A}{c}$ est constant. Par exemple, $\\dfrac{1{,}20}{1{,}50} = 0{,}80$ mais $\\dfrac{1{,}52}{2{,}00} = 0{,}76$."
+            },
+            {
+              "texte": "Le quotient est constant jusqu'à $1{,}50 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$, puis il diminue. La loi de Beer-Lambert est vérifiée pour $c \\leq 1{,}50 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$, avec $A = 0{,}80 \\times c$ ($c$ en $10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$).",
+              "pourquoi": "Sur la figure ci-dessus, les trois derniers points passent de plus en plus sous la droite."
+            },
+            {
+              "texte": "L'absorbance de S, $1{,}85$, dépasse $1{,}20$ : S est hors du domaine de validité. On ne peut pas utiliser $A = 0{,}80 \\times c$ pour elle ; on la dilue pour ramener son absorbance dans le domaine.",
+              "pourquoi": "Avec la droite, on trouverait $\\dfrac{1{,}85}{0{,}80} \\approx 2{,}3 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$ : une valeur fausse, trop petite."
+            },
+            {
+              "texte": "S diluée 4 fois a une absorbance de $0{,}58$, dans le domaine : $c_\\text{d} = \\dfrac{0{,}58}{0{,}80} = 0{,}725 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$.",
+              "pourquoi": "On garde ici tous les chiffres ; on arrondira le résultat final."
+            },
+            {
+              "texte": "On multiplie par le facteur de dilution : $c_\\text{S} = 4 \\times 0{,}725 \\times 10^{-3} = 2{,}90 \\times 10^{-3} \\approx 2{,}9 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$.",
+              "pourquoi": "On garde 2 chiffres significatifs, comme l'absorbance mesurée $0{,}58$."
+            },
+            {
+              "texte": "**Conclusion** : la loi de Beer-Lambert est vérifiée pour $c \\leq 1{,}50 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$. La solution S, hors de ce domaine, a été diluée 4 fois : sa concentration vaut $c_\\text{S} \\approx 2{,}9 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$."
+            }
+          ]
+        },
+        {
+          "id": "l-analyse-physique-035",
+          "type": "experience",
+          "titre": "Doser le sérum physiologique par étalonnage conductimétrique",
+          "capacites": ["bo-pc-methodes-physiques-09", "bo-pc-experimentales-08"],
+          "protocole": "Le sérum physiologique est une solution de chlorure de sodium ($\\mathrm{Na^+}$, $\\mathrm{Cl^-}$). Trop concentré pour la loi de Kohlrausch, il est d'abord dilué 100 fois.\n\n- Préparer, par dilution d'une solution mère de chlorure de sodium, cinq solutions étalons, de $0{,}40 \\times 10^{-3}$ à $2{,}00 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$.\n- Montage : un générateur de tension alternative (qui change de signe périodiquement) alimente la cellule conductimétrique ; un ampèremètre en série mesure $I$, un voltmètre aux bornes de la cellule mesure $U$.\n- Pour chaque étalon, avec la même cellule et à la même température, régler $U = 1{,}00\\ \\mathrm{V}$, mesurer $I$ et calculer $G = \\dfrac{I}{U}$. Rincer la cellule entre deux mesures.\n- Mesurer de même $G$ pour le sérum dilué, puis tracer $G$ en fonction de $c$.",
+          "observation": "Exemple de résultats ($\\mathrm{\\mu A}$ : microampère ; $\\mathrm{\\mu S}$ : microsiemens) :\n\n| $c$ en $10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$ | $0{,}40$ | $0{,}80$ | $1{,}20$ | $1{,}60$ | $2{,}00$ | sérum dilué |\n|---|---|---|---|---|---|---|\n| $I$ en $\\mathrm{\\mu A}$ | $50$ | $101$ | $149$ | $200$ | $251$ | $190$ |\n| $G$ en $\\mathrm{\\mu S}$ | $50$ | $101$ | $149$ | $200$ | $251$ | $190$ |\n\nLes points des étalons sont alignés sur une droite passant par l'origine : $G = k \\times c$, avec $k = 125\\ \\mathrm{\\mu S}$ par $10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$.",
+          "interpretation": "$G$ est proportionnelle à $c$. Comme $G = \\sigma \\times \\dfrac{S}{L}$, la conductivité l'est aussi : la loi de Kohlrausch est vérifiée dans ce domaine. Pour le sérum dilué, $c_\\text{d} = \\dfrac{190}{125} \\times 10^{-3} = 1{,}52 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$. Le sérum, 100 fois plus concentré, a une concentration $c \\approx 0{,}152\\ \\mathrm{mol \\cdot L^{-1}}$, proche de celle qu'indique l'étiquette, $0{,}154\\ \\mathrm{mol \\cdot L^{-1}}$."
+        },
+        {
+          "id": "l-analyse-physique-036",
+          "type": "verifie",
+          "capacites": ["bo-pc-methodes-physiques-08"],
+          "question": {
+            "enonce": "Pourquoi dilue-t-on 100 fois le sérum physiologique, de concentration voisine de $0{,}15\\ \\mathrm{mol \\cdot L^{-1}}$, avant de mesurer sa conductance ?",
+            "reponse": {
+              "type": "qcm",
+              "choix": [
+                "Pour que sa concentration soit dans le domaine de validité de la loi de Kohlrausch et dans la gamme étalon",
+                "Pour que sa conductance soit plus grande, donc plus facile à mesurer",
+                "Parce qu'une solution concentrée ne conduit pas le courant",
+                "Pour économiser le sérum physiologique"
+              ],
+              "bonne": 0,
+              "pourquoiFaux": [
+                null,
+                "Diluer diminue la concentration des ions : la conductance devient plus petite, pas plus grande.",
+                "Une solution concentrée conduit très bien le courant ; c'est la proportionnalité entre $\\sigma$ et $c$ qui n'est plus assurée.",
+                "Ce n'est pas une raison de chimiste : il en faut de toute façon très peu."
+              ]
+            },
+            "explication": "La loi de Kohlrausch ne s'applique qu'aux solutions diluées, environ $10^{-2}\\ \\mathrm{mol \\cdot L^{-1}}$ au plus. Dilué 100 fois, le sérum est à environ $1{,}5 \\times 10^{-3}\\ \\mathrm{mol \\cdot L^{-1}}$ : dans le domaine de validité, et au milieu de la gamme étalon."
+          }
+        },
+        {
+          "id": "l-analyse-physique-037",
+          "type": "rappel",
+          "titre": "Rappel : volume molaire d'un gaz et kelvin",
+          "capacites": ["bo-pc1-composition-01", "bo-pc1-lumiere-01"],
+          "texte": "En première, le **volume molaire** $V_\\text{m}$ d'un gaz est le volume occupé par une mole de ce gaz : $V_\\text{m} = \\dfrac{V}{n}$. À une température et une pression données, il est le même pour tous les gaz : environ $24\\ \\mathrm{L \\cdot mol^{-1}}$ à 20 °C, sous la pression atmosphérique.\n\nLa **température absolue** $T$, en kelvins ($\\mathrm{K}$), déjà utilisée avec la loi de Wien, se déduit de la température $\\theta$ (lire « thêta ») en degrés Celsius : $T = \\theta + 273{,}15$. Par exemple, 20 °C correspondent à $293{,}15\\ \\mathrm{K}$, soit environ $293\\ \\mathrm{K}$."
+        },
+        {
+          "id": "l-analyse-physique-038",
+          "type": "propriete",
+          "titre": "Équation d'état du gaz parfait",
+          "capacites": ["bo-pc-methodes-physiques-08"],
+          "admise": true,
+          "texte": "À faible pression, un gaz se comporte comme un **gaz parfait** : sa pression $P$, son volume $V$, sa quantité de matière $n$ et sa température absolue $T$ sont liés par l'**équation d'état du gaz parfait** :\n\n$$P\\,V = n\\,R\\,T$$\n\n- $P$ en pascals ($\\mathrm{Pa}$) ; $1\\ \\mathrm{hPa} = 10^2\\ \\mathrm{Pa}$ et $1\\ \\mathrm{bar} = 10^5\\ \\mathrm{Pa}$ ;\n- $V$ en $\\mathrm{m^3}$ ; $1\\ \\mathrm{L} = 10^{-3}\\ \\mathrm{m^3}$ ;\n- $n$ en $\\mathrm{mol}$ ; $T$ en kelvins ($\\mathrm{K}$) ;\n- $R = 8{,}314\\ \\mathrm{J \\cdot K^{-1} \\cdot mol^{-1}}$ est la **constante des gaz parfaits**.\n\nOn en tire la quantité de matière d'un gaz : $n = \\dfrac{P\\,V}{R\\,T}$. On retrouve aussi le volume molaire : $V_\\text{m} = \\dfrac{V}{n} = \\dfrac{R\\,T}{P}$, le même pour tous les gaz.",
+          "conditions": [
+            "Gaz à faible pression : de l'ordre de $10^5\\ \\mathrm{Pa}$, la pression atmosphérique, ou moins. À haute pression, les mesures s'écartent du modèle.",
+            "Unités du Système international : $P$ en $\\mathrm{Pa}$, $V$ en $\\mathrm{m^3}$, $T$ en $\\mathrm{K}$."
+          ]
+        },
+        {
+          "id": "l-analyse-physique-039",
+          "type": "exemple",
+          "titre": "Quantité de matière d'un gaz",
+          "capacites": ["bo-pc-methodes-physiques-08"],
+          "enonce": "Une ampoule de $250\\ \\mathrm{mL}$ contient du dioxyde de carbone $\\mathrm{CO_2}$ pur, à 25 °C, sous une pression de $1\\,000\\ \\mathrm{hPa}$.\n\nDonnées : $R = 8{,}314\\ \\mathrm{J \\cdot K^{-1} \\cdot mol^{-1}}$ ; $M(\\mathrm{CO_2}) = 44{,}0\\ \\mathrm{g \\cdot mol^{-1}}$.\n\n**1.** Peut-on utiliser l'équation d'état du gaz parfait ?\n\n**2.** Calculer la quantité de matière de dioxyde de carbone, puis sa masse.",
+          "etapes": [
+            {
+              "texte": "La pression vaut $1\\,000\\ \\mathrm{hPa} = 1{,}000 \\times 10^5\\ \\mathrm{Pa}$ : c'est l'ordre de grandeur de la pression atmosphérique, une faible pression. Le modèle du gaz parfait s'applique.",
+              "pourquoi": "$1\\ \\mathrm{hPa} = 10^2\\ \\mathrm{Pa}$, donc $1\\,000\\ \\mathrm{hPa} = 10^3 \\times 10^2\\ \\mathrm{Pa} = 10^5\\ \\mathrm{Pa}$."
+            },
+            {
+              "texte": "On convertit les autres données : $V = 250\\ \\mathrm{mL} = 2{,}50 \\times 10^{-4}\\ \\mathrm{m^3}$ et $T = 25 + 273{,}15 \\approx 298\\ \\mathrm{K}$.",
+              "pourquoi": "$1\\ \\mathrm{mL} = 10^{-3}\\ \\mathrm{L}$ et $1\\ \\mathrm{L} = 10^{-3}\\ \\mathrm{m^3}$, donc $1\\ \\mathrm{mL} = 10^{-6}\\ \\mathrm{m^3}$ et $250\\ \\mathrm{mL} = 250 \\times 10^{-6}\\ \\mathrm{m^3} = 2{,}50 \\times 10^{-4}\\ \\mathrm{m^3}$."
+            },
+            {
+              "texte": "$n = \\dfrac{P\\,V}{R\\,T} = \\dfrac{1{,}000 \\times 10^5 \\times 2{,}50 \\times 10^{-4}}{8{,}314 \\times 298} = \\dfrac{25{,}0}{2\\,478} \\approx 1{,}01 \\times 10^{-2}\\ \\mathrm{mol}$.",
+              "pourquoi": "Au numérateur, $10^5 \\times 10^{-4} = 10$, donc $1{,}000 \\times 2{,}50 \\times 10 = 25{,}0$. Au dénominateur, $8{,}314 \\times 298 \\approx 2\\,478$. Unités : $1\\ \\mathrm{Pa \\cdot m^3} = 1\\ \\mathrm{J}$, donc $\\dfrac{\\mathrm{J}}{\\mathrm{J \\cdot K^{-1} \\cdot mol^{-1}} \\times \\mathrm{K}} = \\mathrm{mol}$."
+            },
+            {
+              "texte": "Masse : $m = n \\times M = 1{,}01 \\times 10^{-2} \\times 44{,}0 \\approx 0{,}444\\ \\mathrm{g}$.",
+              "pourquoi": "$n = \\dfrac{m}{M}$ donne $m = n \\times M$. $1{,}01 \\times 44{,}0 \\approx 44{,}4$, donc $m \\approx 44{,}4 \\times 10^{-2} = 0{,}444\\ \\mathrm{g}$."
+            },
+            {
+              "texte": "Contrôle : $V_\\text{m} = \\dfrac{V}{n} = \\dfrac{0{,}250\\ \\mathrm{L}}{1{,}01 \\times 10^{-2}\\ \\mathrm{mol}} \\approx 24{,}8\\ \\mathrm{L \\cdot mol^{-1}}$, proche des $24\\ \\mathrm{L \\cdot mol^{-1}}$ du rappel.",
+              "pourquoi": "Le volume molaire est un peu plus grand qu'à 20 °C, car le gaz est un peu plus chaud."
+            },
+            {
+              "texte": "**Conclusion** : sous $1\\,000\\ \\mathrm{hPa}$, le dioxyde de carbone se comporte comme un gaz parfait. L'ampoule en contient $n \\approx 1{,}01 \\times 10^{-2}\\ \\mathrm{mol}$, soit une masse $m \\approx 0{,}444\\ \\mathrm{g}$."
+            }
+          ]
+        },
+        {
+          "id": "l-analyse-physique-040",
+          "type": "verifie",
+          "capacites": ["bo-pc-methodes-physiques-08"],
+          "question": {
+            "enonce": "Un ballon de $2{,}0\\ \\mathrm{L}$ contient de l'hélium à 27 °C, sous une pression de $1{,}5 \\times 10^5\\ \\mathrm{Pa}$. On donne $R = 8{,}314\\ \\mathrm{J \\cdot K^{-1} \\cdot mol^{-1}}$. Calcule la quantité de matière d'hélium.",
+            "reponse": {
+              "type": "numerique",
+              "valeur": 0.12,
+              "tolerance": 0.005,
+              "unite": "mol",
+              "chiffresSignificatifs": 2
+            },
+            "explication": "On convertit : $V = 2{,}0 \\times 10^{-3}\\ \\mathrm{m^3}$ et $T = 27 + 273{,}15 \\approx 300\\ \\mathrm{K}$. Alors $n = \\dfrac{P\\,V}{R\\,T} = \\dfrac{1{,}5 \\times 10^5 \\times 2{,}0 \\times 10^{-3}}{8{,}314 \\times 300} = \\dfrac{300}{2\\,494} \\approx 0{,}12\\ \\mathrm{mol}$. La pression est faible : le modèle du gaz parfait s'applique."
+          }
+        },
+        {
+          "id": "l-analyse-physique-041",
+          "type": "piege",
+          "titre": "Des degrés Celsius et des litres dans PV = nRT",
+          "capacites": ["bo-pc-methodes-physiques-08"],
+          "faux": "Pour l'ampoule de dioxyde de carbone : $n = \\dfrac{1{,}000 \\times 10^5 \\times 0{,}250}{8{,}314 \\times 25} \\approx 120\\ \\mathrm{mol}$, avec $V$ en litres et la température en degrés Celsius.",
+          "juste": "Avec $V = 2{,}50 \\times 10^{-4}\\ \\mathrm{m^3}$ et $T \\approx 298\\ \\mathrm{K}$, on trouve $n \\approx 1{,}01 \\times 10^{-2}\\ \\mathrm{mol}$.",
+          "explication": "La valeur $R = 8{,}314\\ \\mathrm{J \\cdot K^{-1} \\cdot mol^{-1}}$ impose les unités du Système international : $P$ en $\\mathrm{Pa}$, $V$ en $\\mathrm{m^3}$, $T$ en $\\mathrm{K}$. Ici, les deux erreurs donnent un résultat plus de $10\\,000$ fois trop grand. Contrôle toujours l'ordre de grandeur : une petite ampoule ne contient pas 120 moles de gaz, soit plus de 5 kg."
+        },
+        {
+          "id": "l-analyse-physique-042",
+          "type": "retenir",
+          "texte": "Étalonnage : une gamme étalon donne la droite $A = k \\times c$ (ou $\\sigma = k \\times c$) ; on y lit $c$, puis on multiplie par le facteur de dilution.\n\nDomaines de validité : Beer-Lambert et Kohlrausch, solutions diluées ; $P\\,V = n\\,R\\,T$, gaz à faible pression, avec $P$ en $\\mathrm{Pa}$, $V$ en $\\mathrm{m^3}$ et $T$ en $\\mathrm{K}$."
+        }
+      ]
+    },
+    {
+      "notion": "n-analyse-physique-spectroscopies",
+      "blocs": [
+        {
+          "id": "l-analyse-physique-043",
+          "type": "idee",
+          "texte": "Tu viens de fabriquer une espèce chimique : comment vérifier ce que tu as obtenu ? On l'éclaire et on regarde ce qu'elle absorbe. En **infrarouge**, chaque type de liaison ($\\mathrm{O{-}H}$, $\\mathrm{C{=}O}$, $\\mathrm{N{-}H}$…) absorbe des radiations bien précises : le spectre révèle les groupes caractéristiques de la molécule. En **UV-visible**, la position des maxima d'absorption sert de carte d'identité. Dans les deux cas, on compare à des données tabulées."
+        },
+        {
+          "id": "l-analyse-physique-044",
+          "type": "rappel",
+          "titre": "Rappel : groupes caractéristiques et familles",
+          "capacites": ["bo-pc1-synthese-01", "bo-pc-acide-base-02"],
+          "lien": "n-acides-bases-couples-usuels",
+          "texte": "Une famille de molécules se reconnaît à son **groupe caractéristique** :\n\n| famille | groupe caractéristique | exemple |\n|---|---|---|\n| alcool | $\\mathrm{{-}OH}$ (hydroxyle) | éthanol $\\mathrm{CH_3{-}CH_2{-}OH}$ |\n| aldéhyde | $\\mathrm{{-}CHO}$, en bout de chaîne | éthanal $\\mathrm{CH_3{-}CHO}$ |\n| cétone | $\\mathrm{C{=}O}$ (carbonyle), dans la chaîne | propanone $\\mathrm{CH_3{-}CO{-}CH_3}$ |\n| acide carboxylique | $\\mathrm{{-}COOH}$ (carboxyle) | acide éthanoïque $\\mathrm{CH_3{-}COOH}$ |\n| amine | $\\mathrm{{-}NH_2}$ | méthylamine $\\mathrm{CH_3{-}NH_2}$ |\n\nLes quatre premières familles ont été vues en première ; les amines, avec les couples acide-base."
+        },
+        {
+          "id": "l-analyse-physique-045",
+          "type": "definition",
+          "titre": "Spectre infrarouge",
+          "capacites": ["bo-pc-methodes-physiques-07"],
+          "texte": "Une molécule absorbe certaines radiations **infrarouges** (IR), de longueur d'onde comprise entre $2{,}5$ et $25\\ \\mathrm{\\mu m}$ environ : chaque type de liaison en absorbe dans un domaine précis.\n\nUn **spectre IR** représente la **transmittance**, pourcentage de lumière transmise, en fonction du **nombre d'onde** $\\dfrac{1}{\\lambda}$, en $\\mathrm{cm^{-1}}$. Les nombres d'onde croissent de droite à gauche, de $500$ à $4\\,000\\ \\mathrm{cm^{-1}}$ environ. Une absorption apparaît comme une **bande** dirigée vers le bas.\n\n| liaison | nombre d'onde ($\\mathrm{cm^{-1}}$) | bande |\n|---|---|---|\n| $\\mathrm{O{-}H}$ d'un alcool | $3\\,200$ à $3\\,400$ | forte, large |\n| $\\mathrm{O{-}H}$ d'un acide carboxylique | $2\\,500$ à $3\\,200$ | forte, très large |\n| $\\mathrm{N{-}H}$ d'une amine | $3\\,100$ à $3\\,500$ | moyenne |\n| $\\mathrm{C{-}H}$ | $2\\,800$ à $3\\,100$ | moyenne à forte |\n| $\\mathrm{C{=}O}$ | $1\\,650$ à $1\\,740$ | forte, fine |\n\nLes valeurs varient un peu d'une table à l'autre : au bac, la table est fournie."
+        },
+        {
+          "id": "l-analyse-physique-046",
+          "type": "figure",
+          "titre": "Spectre IR d'une espèce inconnue",
+          "capacites": ["bo-pc-methodes-physiques-10"],
+          "figure": {
+            "type": "image",
+            "data": {
+              "src": "terminale/physique-chimie/analyse-physique/spectre-ir-inconnu.svg",
+              "alt": "Spectre infrarouge : transmittance de 0 à 100 % en fonction du nombre d'onde, de 4 000 cm⁻¹ à gauche à 500 cm⁻¹ à droite. Au-dessus de 3 400 cm⁻¹, la transmittance reste vers 90 %. Une bande très large et forte descend jusque vers 30 % entre 3 300 et 2 500 cm⁻¹. Une bande fine et très forte descend sous 10 % vers 1 710 cm⁻¹. En dessous de 1 500 cm⁻¹, dans une zone grisée, plusieurs bandes plus petites.",
+              "width": 640,
+              "height": 370
+            },
+            "caption": "Spectre IR simplifié de l'espèce inconnue de l'exemple. Zone grisée : en dessous de 1 500 cm⁻¹, les bandes sont nombreuses et propres à chaque molécule."
+          }
+        },
+        {
+          "id": "l-analyse-physique-047",
+          "type": "exemple",
+          "titre": "Identifier une espèce par son spectre IR",
+          "capacites": ["bo-pc-methodes-physiques-10", "bo-pc-methodes-physiques-07"],
+          "enonce": "Une espèce inconnue est l'éthanol $\\mathrm{CH_3{-}CH_2{-}OH}$, l'éthanal $\\mathrm{CH_3{-}CHO}$ ou l'acide éthanoïque $\\mathrm{CH_3{-}COOH}$. Son spectre IR est représenté ci-dessus.\n\nÀ l'aide de la table du cours, identifier l'espèce.",
+          "etapes": [
+            {
+              "texte": "On repère les bandes au-dessus de $1\\,500\\ \\mathrm{cm^{-1}}$ : une bande forte et très large entre $2\\,500$ et $3\\,300\\ \\mathrm{cm^{-1}}$ environ, et une bande forte et fine vers $1\\,710\\ \\mathrm{cm^{-1}}$.",
+              "pourquoi": "En dessous de $1\\,500\\ \\mathrm{cm^{-1}}$, les bandes sont nombreuses et difficiles à attribuer : on ne s'en sert pas pour trouver un groupe."
+            },
+            {
+              "texte": "La bande vers $1\\,710\\ \\mathrm{cm^{-1}}$ est dans le domaine $1\\,650$ à $1\\,740\\ \\mathrm{cm^{-1}}$ : la molécule possède une liaison $\\mathrm{C{=}O}$. Ce n'est donc pas l'éthanol.",
+              "pourquoi": "L'éthanol $\\mathrm{CH_3{-}CH_2{-}OH}$ n'a pas de double liaison $\\mathrm{C{=}O}$."
+            },
+            {
+              "texte": "La bande très large, qui s'étend jusque vers $2\\,500\\ \\mathrm{cm^{-1}}$, est celle d'une liaison $\\mathrm{O{-}H}$ d'acide carboxylique. Ce n'est donc pas l'éthanal, qui n'a pas de liaison $\\mathrm{O{-}H}$.",
+              "pourquoi": "Une liaison $\\mathrm{O{-}H}$ d'alcool donnerait une bande moins large, entre $3\\,200$ et $3\\,400\\ \\mathrm{cm^{-1}}$. Les bandes $\\mathrm{C{-}H}$, vers $2\\,900\\ \\mathrm{cm^{-1}}$, sont noyées dans cette large bande."
+            },
+            {
+              "texte": "Une liaison $\\mathrm{C{=}O}$ et une liaison $\\mathrm{O{-}H}$ à bande très large : c'est le groupe carboxyle $\\mathrm{{-}COOH}$."
+            },
+            {
+              "texte": "**Conclusion** : le spectre présente la bande $\\mathrm{C{=}O}$, vers $1\\,710\\ \\mathrm{cm^{-1}}$, et la bande $\\mathrm{O{-}H}$ d'acide, très large entre $2\\,500$ et $3\\,300\\ \\mathrm{cm^{-1}}$ : l'espèce est l'acide éthanoïque $\\mathrm{CH_3{-}COOH}$."
+            }
+          ]
+        },
+        {
+          "id": "l-analyse-physique-048",
+          "type": "methode",
+          "titre": "Comment identifier un groupe caractéristique sur un spectre IR ?",
+          "capacites": ["bo-pc-methodes-physiques-10"],
+          "etapes": [
+            "Lis l'axe : les nombres d'onde, en $\\mathrm{cm^{-1}}$, croissent de droite à gauche ; une absorption est une bande vers le bas.",
+            "Repère les bandes au-dessus de $1\\,500\\ \\mathrm{cm^{-1}}$. Note pour chacune son nombre d'onde, sa largeur (fine ou large) et son intensité (forte si elle descend bas).",
+            "Associe chaque bande à une liaison grâce à la table fournie. Note aussi les bandes absentes : pas de bande vers $1\\,700\\ \\mathrm{cm^{-1}}$, pas de liaison $\\mathrm{C{=}O}$.",
+            "Déduis le groupe caractéristique, puis choisis parmi les formules proposées celle qui a les liaisons trouvées et pas celles qui manquent.",
+            "Pour identifier l'espèce elle-même, compare tout le spectre, zone en dessous de $1\\,500\\ \\mathrm{cm^{-1}}$ comprise, à un spectre de référence."
+          ],
+          "exemple": "l-analyse-physique-047"
+        },
+        {
+          "id": "l-analyse-physique-049",
+          "type": "verifie",
+          "capacites": ["bo-pc-methodes-physiques-10"],
+          "question": {
+            "enonce": "Au-dessus de $1\\,500\\ \\mathrm{cm^{-1}}$, le spectre IR d'une espèce présente une bande forte et fine vers $1\\,715\\ \\mathrm{cm^{-1}}$ et des bandes fines vers $2\\,950\\ \\mathrm{cm^{-1}}$ ; aucune bande large. Avec la table du cours, de quelle espèce s'agit-il ?",
+            "reponse": {
+              "type": "qcm",
+              "choix": [
+                "La propanone $\\mathrm{CH_3{-}CO{-}CH_3}$",
+                "Le propan-2-ol $\\mathrm{CH_3{-}CH(OH){-}CH_3}$",
+                "L'acide propanoïque $\\mathrm{CH_3{-}CH_2{-}COOH}$",
+                "La propylamine $\\mathrm{CH_3{-}CH_2{-}CH_2{-}NH_2}$"
+              ],
+              "bonne": 0,
+              "pourquoiFaux": [
+                null,
+                "Un alcool donnerait une bande $\\mathrm{O{-}H}$ forte et large entre $3\\,200$ et $3\\,400\\ \\mathrm{cm^{-1}}$, absente ici. Et il n'a pas de liaison $\\mathrm{C{=}O}$.",
+                "Un acide carboxylique a bien une bande $\\mathrm{C{=}O}$, mais aussi une bande $\\mathrm{O{-}H}$ très large entre $2\\,500$ et $3\\,200\\ \\mathrm{cm^{-1}}$, absente ici.",
+                "Une amine donnerait une bande $\\mathrm{N{-}H}$ entre $3\\,100$ et $3\\,500\\ \\mathrm{cm^{-1}}$, et elle n'a pas de liaison $\\mathrm{C{=}O}$."
+              ]
+            },
+            "explication": "La bande vers $1\\,715\\ \\mathrm{cm^{-1}}$ signale une liaison $\\mathrm{C{=}O}$ ; les bandes fines vers $2\\,950\\ \\mathrm{cm^{-1}}$ sont celles des liaisons $\\mathrm{C{-}H}$. Aucune bande $\\mathrm{O{-}H}$ ni $\\mathrm{N{-}H}$ : la molécule a un groupe carbonyle sans $\\mathrm{O{-}H}$, c'est la propanone, une cétone."
+          }
+        },
+        {
+          "id": "l-analyse-physique-050",
+          "type": "definition",
+          "titre": "Spectre UV-visible et identification d'une espèce",
+          "capacites": ["bo-pc-methodes-physiques-07"],
+          "texte": "Le **spectre UV-visible** d'une espèce en solution représente son absorbance en fonction de la longueur d'onde, de $200$ à $800\\ \\mathrm{nm}$ environ : ultraviolet (UV) en dessous de $400\\ \\mathrm{nm}$, visible au-dessus.\n\nDans un solvant donné, la position des maxima d'absorption ($\\lambda_\\text{max}$) et l'allure du spectre sont caractéristiques de l'espèce. Pour identifier une espèce, on compare son spectre, ou ses valeurs de $\\lambda_\\text{max}$, à ceux d'espèces de référence données dans une table. Le spectre d'un mélange présente les maxima de chacune de ses espèces."
+        },
+        {
+          "id": "l-analyse-physique-051",
+          "type": "exemple",
+          "titre": "Les colorants d'un sirop de menthe",
+          "capacites": ["bo-pc-methodes-physiques-10", "bo-pc-methodes-physiques-07"],
+          "enonce": "Le spectre UV-visible d'un sirop de menthe dilué présente deux maxima d'absorption, à $427\\ \\mathrm{nm}$ et à $630\\ \\mathrm{nm}$. L'étiquette indique deux colorants, sans dire lesquels. Table de colorants alimentaires (dans l'eau) :\n\n| colorant | E102 | E110 | E122 | E133 |\n|---|---|---|---|---|\n| couleur | jaune | orangé | rouge | bleu |\n| $\\lambda_\\text{max}$ en $\\mathrm{nm}$ | $427$ | $480$ | $516$ | $630$ |\n\nIdentifier les deux colorants, puis expliquer la couleur verte du sirop.",
+          "etapes": [
+            {
+              "texte": "Le maximum à $427\\ \\mathrm{nm}$ est celui de E102 : le sirop contient ce colorant jaune.",
+              "pourquoi": "On compare chaque $\\lambda_\\text{max}$ du sirop aux valeurs de la table ; aucun autre colorant de la table n'a son maximum vers $427\\ \\mathrm{nm}$."
+            },
+            {
+              "texte": "Le maximum à $630\\ \\mathrm{nm}$ est celui de E133 : le sirop contient aussi ce colorant bleu."
+            },
+            {
+              "texte": "E102 absorbe le violet-bleu, vers $427\\ \\mathrm{nm}$ ; E133 absorbe le rouge-orangé, vers $630\\ \\mathrm{nm}$. Le sirop absorbe ces deux zones et laisse surtout passer le vert, situé entre les deux : il paraît vert.",
+              "pourquoi": "C'est une synthèse soustractive, vue en première : chaque colorant retire une partie de la lumière blanche."
+            },
+            {
+              "texte": "**Conclusion** : les maxima à $427\\ \\mathrm{nm}$ et $630\\ \\mathrm{nm}$ sont ceux de E102 (jaune) et de E133 (bleu). Le mélange absorbe le violet-bleu et le rouge-orangé : le sirop est vert."
+            }
+          ]
+        },
+        {
+          "id": "l-analyse-physique-052",
+          "type": "verifie",
+          "capacites": ["bo-pc-methodes-physiques-10"],
+          "question": {
+            "enonce": "Avec la table de l'exemple, quel colorant contient une boisson rouge dont le spectre UV-visible présente un seul maximum, à $516\\ \\mathrm{nm}$ ?",
+            "reponse": {
+              "type": "qcm",
+              "choix": ["E122", "E133", "E110", "E102"],
+              "bonne": 0,
+              "pourquoiFaux": [
+                null,
+                "E133 a son maximum à $630\\ \\mathrm{nm}$, pas à $516\\ \\mathrm{nm}$ ; et il est bleu.",
+                "E110 a son maximum à $480\\ \\mathrm{nm}$ : l'écart avec $516\\ \\mathrm{nm}$ est trop grand.",
+                "E102 a son maximum à $427\\ \\mathrm{nm}$ ; et il est jaune."
+              ]
+            },
+            "explication": "On compare le $\\lambda_\\text{max}$ mesuré à ceux de la table : $516\\ \\mathrm{nm}$ est celui de E122. Ce colorant absorbe le vert : la boisson a la couleur complémentaire, rouge-magenta."
+          }
+        },
+        {
+          "id": "l-analyse-physique-053",
+          "type": "piege",
+          "titre": "Une bande O–H ne prouve pas un alcool",
+          "capacites": ["bo-pc-methodes-physiques-10"],
+          "faux": "Le spectre présente une large bande $\\mathrm{O{-}H}$ au-dessus de $2\\,500\\ \\mathrm{cm^{-1}}$ : la molécule est un alcool.",
+          "juste": "Une bande $\\mathrm{C{=}O}$ forte vers $1\\,700\\ \\mathrm{cm^{-1}}$, avec une bande $\\mathrm{O{-}H}$ très large entre $2\\,500$ et $3\\,200\\ \\mathrm{cm^{-1}}$, signale un acide carboxylique. Sans bande $\\mathrm{C{=}O}$, et avec une bande $\\mathrm{O{-}H}$ entre $3\\,200$ et $3\\,400\\ \\mathrm{cm^{-1}}$, c'est un alcool.",
+          "explication": "Les alcools et les acides carboxyliques ont tous deux une liaison $\\mathrm{O{-}H}$. Ce qui les distingue : la liaison $\\mathrm{C{=}O}$, présente seulement dans l'acide, et la largeur de la bande $\\mathrm{O{-}H}$. Pour chaque bande, cherche toutes les liaisons possibles dans la table, puis élimine."
+        },
+        {
+          "id": "l-analyse-physique-054",
+          "type": "retenir",
+          "texte": "Spectre IR : transmittance en fonction du nombre d'onde ; chaque bande signale une liaison, identifiée avec la table fournie ($\\mathrm{C{=}O}$ vers $1\\,700\\ \\mathrm{cm^{-1}}$, $\\mathrm{O{-}H}$ large au-dessus de $2\\,500\\ \\mathrm{cm^{-1}}$).\n\nSpectre UV-visible : les $\\lambda_\\text{max}$, comparés à une table, identifient une espèce."
+        }
+      ]
+    }
+  ]
+}
