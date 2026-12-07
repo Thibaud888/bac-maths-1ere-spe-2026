@@ -198,6 +198,23 @@ describe('couverture-terminale.mjs — garde-fous du chapitre', () => {
   });
 });
 
+describe('couverture-terminale.mjs — figure SVG mal formée', () => {
+  it('trouve l\'espace manquante entre deux attributs, accepte un SVG correct', () => {
+    const code = [
+      "import { erreurXml } from './scripts/couverture-terminale.mjs';",
+      "const ns = 'xmlns=\"http://www.w3.org/2000/svg\"';",
+      "console.log(JSON.stringify([",
+      "  erreurXml(`<svg ${ns}><text x=\"1\"y=\"2\">D</text></svg>`),",
+      "  erreurXml(`<svg ${ns}><text x=\"1\" y=\"2\">D</text></svg>`),",
+      "]));",
+    ].join('\n');
+    const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { cwd: DEPOT, encoding: 'utf8' });
+    const [casse, juste] = JSON.parse(r.stdout) as [string | null, string | null];
+    expect(casse).toMatch(/whitespace/);
+    expect(juste).toBeNull();
+  });
+});
+
 describe('sans-reponses.mjs', () => {
   const r = lancer('sans-reponses.mjs', ['maths', 'temoin-maths', '--racine', TEMOIN]);
   const version = JSON.parse(r.sortie);

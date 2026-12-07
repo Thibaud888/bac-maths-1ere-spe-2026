@@ -12,7 +12,8 @@
  * et à 390 px, après avoir tout dévoilé (étapes, démonstrations, indices, solutions).
  *
  * Écarts (code de sortie 1) : défilement horizontal de la page, formule que KaTeX n'a pas su
- * compiler (`.katex-error`), erreur de console, ressource introuvable, exception de la page,
+ * compiler (`.katex-error`), figure qui ne s'affiche pas (image chargée sans contenu, par
+ * exemple un SVG mal formé), erreur de console, ressource introuvable, exception de la page,
  * page vide. Les avertissements de React (« Warning: … ») sont listés à part : ce sont des
  * défauts d'interface, à noter au backlog, pas à corriger dans une session de chapitre.
  * Toutes les captures sont écrites dans --sortie (dossier temporaire par défaut) ; le script
@@ -188,7 +189,11 @@ function mesurer() {
     (e) => `${(e.getAttribute('title') ?? 'erreur KaTeX').slice(0, 120)} — « ${(e.textContent ?? '').slice(0, 60)} »`,
   );
   const texte = (document.querySelector('main')?.textContent ?? '').trim().length;
-  return { deborde, largeurPage: document.documentElement.scrollWidth, coupables, katex, texte };
+  // Figure qui ne s'affiche pas : chargée, mais sans image (SVG mal formé, fichier absent).
+  const images = [...document.querySelectorAll('img')]
+    .filter((i) => i.complete && i.naturalWidth === 0)
+    .map((i) => i.getAttribute('src') ?? '?');
+  return { deborde, largeurPage: document.documentElement.scrollWidth, coupables, katex, texte, images };
 }
 
 /** Regroupe un signalement par message : la liste des pages où il apparaît. */
@@ -247,8 +252,18 @@ export async function controlerRendu({ url, pages, sortie }) {
             ecarts.push(`${ici} : redirigé vers ${new URL(page.url()).pathname} (page introuvable ?)`);
           }
           await toutDevoiler(page);
+          // Les figures chargées « à la demande » doivent toutes être chargées pour être contrôlées.
+          await page.evaluate(async () => {
+            const imgs = [...document.querySelectorAll('img')];
+            for (const i of imgs) i.loading = 'eager';
+            await Promise.race([
+              Promise.allSettled(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.onload = r; i.onerror = r; })))),
+              new Promise((r) => setTimeout(r, 3000)),
+            ]);
+          });
           await page.waitForTimeout(150);
           const m = await page.evaluate(mesurer);
+          for (const src of m.images) ecarts.push(`${ici} : figure qui ne s'affiche pas (${src})`);
           if (m.deborde) ecarts.push(`${ici} : défilement horizontal (page de ${m.largeurPage} px) ${m.coupables.join(' ; ')}`);
           for (const k of m.katex) ecarts.push(`${ici} : KaTeX ${k}`);
           if (m.texte < 20) ecarts.push(`${ici} : page vide`);
