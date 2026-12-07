@@ -405,6 +405,22 @@ describe('controles-mecaniques.mjs — avant la relecture', () => {
     expect(r.has('couverture/marche')).toBe(true);
   });
 
+  it('trouve un « ** » sans pendant et un mot-clé de mémo écrit comme un identifiant', () => {
+    const c = copieDuTemoin();
+    const cours = c.lire('maths/chapitres/temoin-maths/cours.json');
+    const bloc = cours.sections[0].blocs.find((b: { texte?: string }) => typeof b.texte === 'string');
+    bloc.texte = `${bloc.texte} En Python, 2**10 vaut 1024 ; le code $\\texttt{u = 0.75 * u}$ reste du code.`;
+    c.ecrire('maths/chapitres/temoin-maths/cours.json', cours);
+    const memo = c.lire('maths/chapitres/temoin-maths/memo.json');
+    memo[0].simplifie.motCle = 'probabilites-totales';
+    c.ecrire('maths/chapitres/temoin-maths/memo.json', memo);
+    const { resultat } = controler('maths', 'temoin-maths', c.racine);
+    const r = reglesDe(resultat);
+    expect(r.has('gras')).toBe(true);
+    expect(r.has('mot-cle')).toBe(true);
+    expect(r.has('virgule')).toBe(false);
+  });
+
   it('trouve une somme de points fausse dans un type bac', () => {
     const c = copieDuTemoin();
     const tb = c.lire('maths/chapitres/temoin-maths/type-bac.json');
