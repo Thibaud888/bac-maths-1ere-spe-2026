@@ -105,7 +105,7 @@
           "type": "exemple",
           "titre": "Développer, puis polariser",
           "capacites": ["bo-m-orthogonalite-01", "bo-m-orthogonalite-05"],
-          "enonce": "**1.** $ABCDEFGH$ est un cube d'arête $3$. En écrivant $\\overrightarrow{AG} = \\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CG}$, calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AG}$.\n\n**2.** $\\vec{u}$ et $\\vec{v}$ sont deux vecteurs tels que $\\lVert \\vec{u} \\rVert = 3$, $\\lVert \\vec{v} \\rVert = 2$ et $\\lVert \\vec{u} + \\vec{v} \\rVert = 4$. Calculer $\\vec{u} \\cdot \\vec{v}$, puis $\\lVert \\vec{u} - \\vec{v} \\rVert$.",
+          "enonce": "**1.** $ABCDEFGH$ est un cube d'arête $3$. En écrivant $\\overrightarrow{AG} = \\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CG}$, calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AG}$, puis $AG^2$ et $AG$.\n\n**2.** $\\vec{u}$ et $\\vec{v}$ sont deux vecteurs tels que $\\lVert \\vec{u} \\rVert = 3$, $\\lVert \\vec{v} \\rVert = 2$ et $\\lVert \\vec{u} + \\vec{v} \\rVert = 4$. Calculer $\\vec{u} \\cdot \\vec{v}$, puis $\\lVert \\vec{u} - \\vec{v} \\rVert$. Contrôler avec la formule de polarisation en $\\dfrac{1}{4}$.",
           "etapes": [
             {
               "texte": "**1.** Par bilinéarité : $\\overrightarrow{AB} \\cdot \\overrightarrow{AG} = \\overrightarrow{AB} \\cdot \\overrightarrow{AB} + \\overrightarrow{AB} \\cdot \\overrightarrow{BC} + \\overrightarrow{AB} \\cdot \\overrightarrow{CG}$.",
@@ -119,6 +119,14 @@
               "texte": "Donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AG} = 9 + 0 + 0 = 9$."
             },
             {
+              "texte": "Pour $AG^2 = \\overrightarrow{AG} \\cdot \\overrightarrow{AG}$, on écrit $\\overrightarrow{AG} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AE}$. On développe alors trois termes par trois termes : $3 \\times 3 = 9$ produits.",
+              "pourquoi": "$\\overrightarrow{BC} = \\overrightarrow{AD}$ et $\\overrightarrow{CG} = \\overrightarrow{AE}$. Par bilinéarité, chaque terme du premier facteur multiplie chaque terme du second, comme pour $(a + b + c)(a + b + c)$ avec des nombres."
+            },
+            {
+              "texte": "Les six produits de deux vecteurs différents, comme $\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$, sont nuls. Il reste les trois carrés : $AG^2 = AB^2 + AD^2 + AE^2 = 9 + 9 + 9 = 27$, donc $AG = \\sqrt{27} = 3\\sqrt{3}$.",
+              "pourquoi": "Les angles $\\widehat{BAD}$, $\\widehat{BAE}$ et $\\widehat{DAE}$ sont droits, et $\\overrightarrow{AB} \\cdot \\overrightarrow{AB} = AB^2$. Une longueur est positive, et $\\sqrt{27} = \\sqrt{9 \\times 3} = 3\\sqrt{3}$."
+            },
+            {
               "texte": "**2.** Première formule de polarisation : $\\vec{u} \\cdot \\vec{v} = \\dfrac{1}{2}\\left(\\lVert \\vec{u} + \\vec{v} \\rVert^2 - \\lVert \\vec{u} \\rVert^2 - \\lVert \\vec{v} \\rVert^2\\right) = \\dfrac{1}{2}(16 - 9 - 4) = \\dfrac{3}{2}$.",
               "pourquoi": "On élève les normes au carré : $4^2 = 16$, $3^2 = 9$ et $2^2 = 4$."
             },
@@ -126,7 +134,11 @@
               "texte": "Développement : $\\lVert \\vec{u} - \\vec{v} \\rVert^2 = \\lVert \\vec{u} \\rVert^2 - 2\\,\\vec{u} \\cdot \\vec{v} + \\lVert \\vec{v} \\rVert^2 = 9 - 2 \\times \\dfrac{3}{2} + 4 = 10$. Une norme est positive, donc $\\lVert \\vec{u} - \\vec{v} \\rVert = \\sqrt{10}$."
             },
             {
-              "texte": "**Conclusion** : $\\overrightarrow{AB} \\cdot \\overrightarrow{AG} = 9$ ; $\\vec{u} \\cdot \\vec{v} = \\dfrac{3}{2}$ et $\\lVert \\vec{u} - \\vec{v} \\rVert = \\sqrt{10}$."
+              "texte": "Contrôle par la formule en $\\dfrac{1}{4}$ : $\\vec{u} \\cdot \\vec{v} = \\dfrac{1}{4}\\left(\\lVert \\vec{u} + \\vec{v} \\rVert^2 - \\lVert \\vec{u} - \\vec{v} \\rVert^2\\right) = \\dfrac{1}{4}(16 - 10) = \\dfrac{6}{4} = \\dfrac{3}{2}$. On retrouve le même produit scalaire.",
+              "pourquoi": "Cette formule n'utilise que les longueurs $\\lVert \\vec{u} + \\vec{v} \\rVert$ et $\\lVert \\vec{u} - \\vec{v} \\rVert$. Elle sert quand l'énoncé donne seulement ces deux longueurs. Ici $\\lVert \\vec{u} - \\vec{v} \\rVert^2 = 10$, calculé juste avant."
+            },
+            {
+              "texte": "**Conclusion** : $\\overrightarrow{AB} \\cdot \\overrightarrow{AG} = 9$ et $AG = 3\\sqrt{3}$ ; $\\vec{u} \\cdot \\vec{v} = \\dfrac{3}{2}$ et $\\lVert \\vec{u} - \\vec{v} \\rVert = \\sqrt{10}$."
             }
           ]
         },
@@ -287,7 +299,7 @@
           "type": "definition",
           "titre": "Base orthonormée, repère orthonormé",
           "capacites": ["bo-m-orthogonalite-03"],
-          "texte": "Une base $\\left(\\vec{i}, \\vec{j}, \\vec{k}\\right)$ de l'espace est **orthonormée** lorsque ses trois vecteurs sont orthogonaux deux à deux et de norme $1$ :\n\n$$\\vec{i} \\cdot \\vec{j} = \\vec{i} \\cdot \\vec{k} = \\vec{j} \\cdot \\vec{k} = 0 \\qquad \\text{et} \\qquad \\lVert \\vec{i} \\rVert = \\lVert \\vec{j} \\rVert = \\lVert \\vec{k} \\rVert = 1.$$\n\nUn repère $\\left(O\\,;\\,\\vec{i}, \\vec{j}, \\vec{k}\\right)$ est **orthonormé** lorsque sa base $\\left(\\vec{i}, \\vec{j}, \\vec{k}\\right)$ l'est : ses trois axes sont perpendiculaires deux à deux, et chacun est gradué par un vecteur de norme $1$."
+          "texte": "Une base $\\left(\\vec{i}, \\vec{j}, \\vec{k}\\right)$ de l'espace est **orthonormée** lorsque ses trois vecteurs sont orthogonaux deux à deux et de norme $1$. Autrement dit :\n\n$$\\vec{i} \\cdot \\vec{j} = \\vec{i} \\cdot \\vec{k} = \\vec{j} \\cdot \\vec{k} = 0 \\qquad \\text{et} \\qquad \\lVert \\vec{i} \\rVert = \\lVert \\vec{j} \\rVert = \\lVert \\vec{k} \\rVert = 1.$$\n\nUn repère $\\left(O\\,;\\,\\vec{i}, \\vec{j}, \\vec{k}\\right)$ est **orthonormé** lorsque sa base $\\left(\\vec{i}, \\vec{j}, \\vec{k}\\right)$ l'est. Ses trois axes sont alors perpendiculaires deux à deux, et chacun est gradué par un vecteur de norme $1$."
         },
         {
           "id": "l-orthogonalite-espace-021",
@@ -308,6 +320,10 @@
             {
               "texte": "Le vecteur $\\dfrac{1}{2}\\overrightarrow{AB}$ a la même direction que $\\overrightarrow{AB}$ et pour norme $\\dfrac{1}{2} \\times 2 = 1$. Il reste orthogonal à $\\overrightarrow{AD}$ et à $\\overrightarrow{AE}$.",
               "pourquoi": "$\\lVert k\\,\\vec{u} \\rVert = |k| \\times \\lVert \\vec{u} \\rVert$ : multiplier par $\\dfrac{1}{2}$ divise la longueur par $2$. Et $\\left(\\dfrac{1}{2}\\overrightarrow{AB}\\right) \\cdot \\overrightarrow{AD} = \\dfrac{1}{2}\\left(\\overrightarrow{AB} \\cdot \\overrightarrow{AD}\\right) = 0$ par bilinéarité."
+            },
+            {
+              "texte": "Autre choix possible : $-\\dfrac{1}{2}\\overrightarrow{AB}$. Sa norme vaut aussi $\\left|-\\dfrac{1}{2}\\right| \\times 2 = \\dfrac{1}{2} \\times 2 = 1$, et il est orthogonal à $\\overrightarrow{AD}$ et à $\\overrightarrow{AE}$ pour la même raison.",
+              "pourquoi": "Multiplier un vecteur par un réel négatif change son sens, pas sa longueur. C'est pourquoi la règle $\\lVert k\\,\\vec{u} \\rVert = |k| \\times \\lVert \\vec{u} \\rVert$ utilise la valeur absolue $|k|$, et non $k$."
             },
             {
               "texte": "**Conclusion** : $\\left(A\\,;\\,\\overrightarrow{AB}, \\overrightarrow{AD}, \\overrightarrow{AE}\\right)$ est orthonormé pour le cube, pas pour le pavé droit ; pour le pavé, $\\left(A\\,;\\,\\dfrac{1}{2}\\overrightarrow{AB}, \\overrightarrow{AD}, \\overrightarrow{AE}\\right)$ est un repère orthonormé."
@@ -521,7 +537,7 @@
               "width": 440,
               "height": 305
             },
-            "caption": "Le cube ABCDEFGH des exemples de cette page, avec le repère (A ; AB, AD, AE), orthonormé quand l'arête vaut 1. À côté de chaque sommet : ses coordonnées dans ce repère. En pointillé : ce qui est caché."
+            "caption": "Le cube ABCDEFGH des exemples « Lire des orthogonalités dans un cube » et « Une diagonale orthogonale à un plan », avec le repère (A ; AB, AD, AE), orthonormé quand l'arête vaut 1. Les autres exemples de cette notion ont leurs propres points A, B, C, donnés par leurs coordonnées. À côté de chaque sommet : ses coordonnées dans ce repère. En pointillé : ce qui est caché."
           }
         },
         {
@@ -707,10 +723,11 @@
           "type": "propriete",
           "titre": "Plan passant par un point et normal à un vecteur",
           "capacites": ["bo-m-orthogonalite-07"],
-          "texte": "Soit $A$ un point et $\\vec{n}$ un vecteur non nul. Il existe un unique plan $\\mathcal{P}$ passant par $A$ et normal à $\\vec{n}$, c'est-à-dire dont $\\vec{n}$ est un vecteur normal. C'est l'ensemble des points $M$ de l'espace tels que\n\n$$\\overrightarrow{AM} \\cdot \\vec{n} = 0.$$\n\nAutrement dit, un point $M$ est dans $\\mathcal{P}$ si et seulement si $\\overrightarrow{AM}$ est orthogonal à $\\vec{n}$.",
+          "texte": "Soit $A$ un point et $\\vec{n}$ un vecteur non nul. Il existe un unique plan $\\mathcal{P}$ passant par $A$ et normal à $\\vec{n}$, c'est-à-dire dont $\\vec{n}$ est un vecteur normal. C'est l'ensemble des points $M$ de l'espace tels que\n\n$$\\overrightarrow{AM} \\cdot \\vec{n} = 0.$$\n\nAutrement dit, un point $M$ est dans $\\mathcal{P}$ si et seulement si $\\overrightarrow{AM}$ est orthogonal à $\\vec{n}$.\n\n**Conséquence** : un vecteur $\\vec{u}$ est dans la direction de $\\mathcal{P}$ si et seulement si $\\vec{u} \\cdot \\vec{n} = 0$. Une droite passant par un point de $\\mathcal{P}$ et dirigée par un tel vecteur est donc contenue dans $\\mathcal{P}$.",
           "conditions": [
             "$\\vec{n}$ n'est pas le vecteur nul : sinon, tous les points de l'espace vérifieraient l'égalité.",
-            "$A$ est un point du plan cherché, et $\\overrightarrow{AM}$ part de ce point."
+            "$A$ est un point du plan cherché, et $\\overrightarrow{AM}$ part de ce point.",
+            "Pour qu'une droite soit contenue dans $\\mathcal{P}$, il faut aussi qu'un de ses points soit dans $\\mathcal{P}$. Sinon, elle est strictement parallèle à $\\mathcal{P}$."
           ],
           "admise": true
         },
@@ -719,7 +736,7 @@
           "type": "exemple",
           "titre": "Le plan médiateur d'un segment",
           "capacites": ["bo-m-orthogonalite-12", "bo-m-orthogonalite-07"],
-          "enonce": "Soit $A$ et $B$ deux points distincts, et $I$ le milieu de $[AB]$.\n\n**1.** Démontrer qu'un point $M$ vérifie $MA = MB$ si et seulement si $\\overrightarrow{IM} \\cdot \\overrightarrow{AB} = 0$. En déduire l'ensemble des points équidistants de $A$ et de $B$.\n\n**2.** Dans un repère orthonormé, $A(1\\,;\\,-1\\,;\\,2)$ et $B(3\\,;\\,1\\,;\\,0)$. Le point $M(3\\,;\\,0\\,;\\,2)$ est-il à égale distance de $A$ et de $B$ ?",
+          "enonce": "Soit $A$ et $B$ deux points distincts, et $I$ le milieu de $[AB]$.\n\n**1.** Démontrer qu'un point $M$ vérifie $MA = MB$ si et seulement si $\\overrightarrow{IM} \\cdot \\overrightarrow{AB} = 0$. En déduire l'ensemble des points équidistants de $A$ et de $B$.\n\n**2.** Dans un repère orthonormé, $A(1\\,;\\,-1\\,;\\,2)$ et $B(3\\,;\\,1\\,;\\,0)$. Le point $M(3\\,;\\,0\\,;\\,2)$ est-il à égale distance de $A$ et de $B$ ?\n\n**3.** La droite $d$ passant par $M$ et de vecteur directeur $\\vec{u}\\begin{pmatrix} 1 \\\\ -1 \\\\ 0 \\end{pmatrix}$ est-elle contenue dans le plan médiateur de $[AB]$ ?",
           "etapes": [
             {
               "texte": "**1.** Des longueurs sont positives, donc $MA = MB$ équivaut à $MA^2 - MB^2 = 0$. Or $MA^2 - MB^2 = \\left(\\overrightarrow{MA} + \\overrightarrow{MB}\\right) \\cdot \\left(\\overrightarrow{MA} - \\overrightarrow{MB}\\right)$.",
@@ -740,7 +757,15 @@
               "texte": "Vérification directe : $MA = \\sqrt{(1 - 3)^2 + (-1 - 0)^2 + (2 - 2)^2} = \\sqrt{5}$ et $MB = \\sqrt{(3 - 3)^2 + (1 - 0)^2 + (0 - 2)^2} = \\sqrt{5}$."
             },
             {
-              "texte": "**Conclusion** : les points équidistants de $A$ et de $B$ forment le plan médiateur de $[AB]$, passant par $I$ et normal à $\\overrightarrow{AB}$. Le point $M(3\\,;\\,0\\,;\\,2)$ en fait partie : $MA = MB = \\sqrt{5}$."
+              "texte": "**3.** Le point $M$ est dans le plan médiateur (question 2). De plus, $\\vec{u} \\cdot \\overrightarrow{AB} = 1 \\times 2 + (-1) \\times 2 + 0 \\times (-2) = 0$ : $\\vec{u}$ est dans la direction de ce plan.",
+              "pourquoi": "C'est la conséquence de la propriété précédente. Le point $R$ tel que $\\overrightarrow{IR} = \\vec{u}$ vérifie $\\overrightarrow{IR} \\cdot \\overrightarrow{AB} = 0$ : il est dans le plan, donc $\\vec{u} = \\overrightarrow{IR}$ est un vecteur de sa direction."
+            },
+            {
+              "texte": "Soit $N$ un point de $d$ : $\\overrightarrow{MN} = t\\,\\vec{u}$ pour un réel $t$. Alors $\\overrightarrow{IN} \\cdot \\overrightarrow{AB} = \\overrightarrow{IM} \\cdot \\overrightarrow{AB} + t\\left(\\vec{u} \\cdot \\overrightarrow{AB}\\right) = 0 + t \\times 0 = 0$ : le point $N$ est dans le plan médiateur.",
+              "pourquoi": "Relation de Chasles : $\\overrightarrow{IN} = \\overrightarrow{IM} + \\overrightarrow{MN} = \\overrightarrow{IM} + t\\,\\vec{u}$, puis bilinéarité. Les deux conditions servent : sans $M$ dans le plan, $d$ serait strictement parallèle au plan ; sans $\\vec{u} \\cdot \\overrightarrow{AB} = 0$, elle le couperait en $M$ seulement."
+            },
+            {
+              "texte": "**Conclusion** : les points équidistants de $A$ et de $B$ forment le plan médiateur de $[AB]$, passant par $I$ et normal à $\\overrightarrow{AB}$. Le point $M(3\\,;\\,0\\,;\\,2)$ en fait partie : $MA = MB = \\sqrt{5}$. La droite $d$ passe par $M$ et $\\vec{u} \\cdot \\overrightarrow{AB} = 0$ : elle est contenue dans ce plan médiateur."
             }
           ]
         },
@@ -835,7 +860,7 @@
               "width": 440,
               "height": 305
             },
-            "caption": "Le cube ABCDEFGH des exemples de cette page, avec le repère (A ; AB, AD, AE), orthonormé quand l'arête vaut 1. À côté de chaque sommet : ses coordonnées dans ce repère. En pointillé : ce qui est caché."
+            "caption": "Le cube ABCDEFGH des exemples « Des projetés dans un cube » et « Le projeté d'un sommet du cube sur le plan (BDE) », avec le repère (A ; AB, AD, AE), orthonormé quand l'arête vaut 1. L'exemple « La distance d'un point à une droite » a ses propres points A, B, H, donnés par leurs coordonnées. À côté de chaque sommet : ses coordonnées dans ce repère. En pointillé : ce qui est caché."
           }
         },
         {
@@ -968,11 +993,11 @@
           "titre": "Comment montrer qu'un point $H$ est le projeté orthogonal de $M$ sur un plan, puis calculer la distance ?",
           "capacites": ["bo-m-orthogonalite-08", "bo-m-orthogonalite-10"],
           "etapes": [
-            "Montre que $H$ est dans le plan : avec un point $A$ du plan et un vecteur $\\vec{n}$ normal au plan, vérifie $\\overrightarrow{AH} \\cdot \\vec{n} = 0$. Si l'énoncé ne donne aucun vecteur normal, fais d'abord l'étape suivante : elle montre que $\\overrightarrow{MH}$ est normal au plan, et tu prends $\\vec{n} = \\overrightarrow{MH}$.",
-            "Montre que $\\overrightarrow{MH}$ est normal au plan : il est colinéaire à un vecteur normal $\\vec{n}$ déjà connu, ou orthogonal à deux vecteurs non colinéaires du plan, comme $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ pour le plan $(ABC)$.",
+            "Montre que $H$ est dans le plan : avec un point $A$ du plan et un vecteur $\\vec{n}$ normal au plan, vérifie $\\overrightarrow{AH} \\cdot \\vec{n} = 0$. Si l'énoncé ne donne aucun vecteur normal, fais d'abord l'étape suivante. Elle montre que $\\overrightarrow{MH}$ est normal au plan : tu prends alors $\\vec{n} = \\overrightarrow{MH}$.",
+            "Montre que $\\overrightarrow{MH}$ est normal au plan. Le plus simple : il est colinéaire à un vecteur normal $\\vec{n}$ déjà connu. Sinon, montre qu'il est orthogonal à deux vecteurs non colinéaires du plan, comme $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ pour le plan $(ABC)$.",
             "Conclus : « $H$ est dans le plan et $\\overrightarrow{MH}$ est normal au plan, donc $H$ est le projeté orthogonal de $M$ sur ce plan ».",
             "Calcule la distance de $M$ au plan : $MH = \\sqrt{(x_H - x_M)^2 + (y_H - y_M)^2 + (z_H - z_M)^2}$.",
-            "Pour une droite $d$ de vecteur directeur $\\vec{u}$ : montre que $H \\in d$, puis que $\\overrightarrow{MH} \\cdot \\vec{u} = 0$ ; la distance de $M$ à $d$ est encore $MH$."
+            "Pour une droite $d$ de vecteur directeur $\\vec{u}$ : montre que $H \\in d$, puis que $\\overrightarrow{MH} \\cdot \\vec{u} = 0$. La distance de $M$ à $d$ est encore $MH$."
           ],
           "exemple": "l-orthogonalite-espace-060"
         },
@@ -1162,7 +1187,7 @@
             "Si le triangle est isocèle en $A$, prends pour hauteur la médiane : avec $I$ milieu de $[BC]$, l'aire vaut $\\dfrac{BC \\times AI}{2}$.",
             "Sinon, prends $[AB]$ pour base et cherche la hauteur $CK$, où $K$ est le projeté orthogonal de $C$ sur $(AB)$. La formule du projeté donne $AK = \\dfrac{\\overrightarrow{AB} \\cdot \\overrightarrow{AC}}{AB}$ si ce produit est positif, et $AK = -\\dfrac{\\overrightarrow{AB} \\cdot \\overrightarrow{AC}}{AB}$ s'il est négatif. Dans les deux cas, $AK^2 = \\dfrac{\\left(\\overrightarrow{AB} \\cdot \\overrightarrow{AC}\\right)^2}{AB^2}$.",
             "Le triangle $AKC$ est rectangle en $K$ : $CK^2 = AC^2 - AK^2$ par le théorème de Pythagore. Conclus avec l'aire $\\mathcal{A} = \\dfrac{AB \\times CK}{2}$, ou avec son carré $\\mathcal{A}^2 = \\dfrac{AB^2 \\times CK^2}{4}$ pour éviter les racines.",
-            "Si l'énoncé donne le volume $V$ d'un tétraèdre et la hauteur $h$ qui va avec cette face, passe plutôt par le volume : l'aire de la face vaut $\\dfrac{3V}{h}$ (méthode suivante)."
+            "Tu connais parfois le volume $V$ d'un tétraèdre dont le triangle est une face, et la hauteur $h$ issue du sommet opposé. Passe alors par le volume : l'aire du triangle vaut $\\dfrac{3V}{h}$ (méthode suivante)."
           ],
           "exemple": "l-orthogonalite-espace-072"
         },
