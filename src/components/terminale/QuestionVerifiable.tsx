@@ -7,6 +7,7 @@ import {
   ecritureValeurAttendue,
   melanger,
   numeriqueJuste,
+  ordreDesChoix,
   ordreJuste,
 } from '@/lib/terminale/reponses';
 import type { QuestionVerifiable as Question, ReponseNumerique } from '@/lib/terminale/types';
@@ -78,6 +79,15 @@ export default function QuestionVerifiable({
     () => (reponse.type === 'ordre' ? melanger(reponse.elements, graine) : []),
     [reponse, graine]
   );
+  // Position à l'écran → indice d'origine du choix.
+  const ordreChoix = useMemo(
+    () =>
+      reponse.type === 'qcm' || reponse.type === 'qcm-multiple'
+        ? ordreDesChoix(reponse.choix, graine, JSON.stringify(question))
+        : [],
+    [reponse, graine, question]
+  );
+  const lettreDe = (index: number) => lettre(Math.max(0, ordreChoix.indexOf(index)));
 
   const [choix, setChoix] = useState<number | null>(null);
   const [coches, setCoches] = useState<number[]>([]);
@@ -169,7 +179,8 @@ export default function QuestionVerifiable({
 
       {reponse.type === 'qcm' && (
         <ul className="space-y-2">
-          {reponse.choix.map((texte, index) => {
+          {ordreChoix.map((index, position) => {
+            const texte = reponse.choix[index] ?? '';
             const etat = !repondu
               ? choix === index
                 ? CHOIX_PRIS
@@ -190,7 +201,7 @@ export default function QuestionVerifiable({
                   }}
                   className={`${CHOIX_BASE} ${etat}`}
                 >
-                  <span className="font-semibold text-slate-500 dark:text-slate-400">{lettre(index)}.</span>
+                  <span className="font-semibold text-slate-500 dark:text-slate-400">{lettre(position)}.</span>
                   <span className="min-w-0 flex-1 text-slate-800 dark:text-slate-200">
                     <TextWithMath text={texte} />
                   </span>
@@ -205,7 +216,8 @@ export default function QuestionVerifiable({
         <>
           <p className="text-xs text-slate-500 dark:text-slate-400">Plusieurs réponses possibles.</p>
           <ul className="space-y-2">
-            {reponse.choix.map((texte, index) => {
+            {ordreChoix.map((index) => {
+              const texte = reponse.choix[index] ?? '';
               const coche = coches.includes(index);
               const bonne = reponse.bonnes.includes(index);
               const etat = !repondu
@@ -391,11 +403,10 @@ export default function QuestionVerifiable({
           {revelee && (reponse.type === 'qcm' || reponse.type === 'qcm-multiple') && (
             <p className="text-slate-700 dark:text-slate-300">
               {reponse.type === 'qcm'
-                ? `Bonne réponse : ${lettre(reponse.bonne)}.`
+                ? `Bonne réponse : ${lettreDe(reponse.bonne)}.`
                 : `Bonnes réponses : ${reponse.bonnes
-                    .slice()
-                    .sort((a, b) => a - b)
-                    .map(lettre)
+                    .map(lettreDe)
+                    .sort()
                     .join(', ')}.`}
             </p>
           )}

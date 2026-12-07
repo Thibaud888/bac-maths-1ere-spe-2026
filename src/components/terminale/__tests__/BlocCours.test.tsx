@@ -6,6 +6,14 @@ import coursPc from '../../../../tests/fixtures/terminale/physique-chimie/chapit
 import type { Bloc, Cours } from '@/lib/terminale/types';
 import BlocCours from '../BlocCours';
 
+/** Le bouton d'un choix de QCM, par son texte (les choix sont mélangés à l'affichage). */
+function boutonChoix(texte: string): HTMLElement {
+  const motif = new RegExp(`^[A-H]\\.\\s*${texte}$`);
+  const bouton = screen.getAllByRole('button').find((b) => motif.test(b.textContent ?? ''));
+  if (!bouton) throw new Error(`choix « ${texte} » introuvable`);
+  return bouton;
+}
+
 const blocs: Bloc[] = [...(coursMaths as Cours).sections, ...(coursPc as Cours).sections].flatMap(
   (s) => s.blocs
 );
@@ -55,13 +63,13 @@ describe('BlocCours', () => {
   it('corrige un « vérifie » et le signale', () => {
     const onVerifie = vi.fn();
     afficher(bloc('l-temoin-maths-005'), onVerifie);
-    fireEvent.click(screen.getByRole('button', { name: /^A\./ }));
+    fireEvent.click(boutonChoix('1'));
     fireEvent.click(screen.getByRole('button', { name: 'Valider' }));
     expect(screen.getByRole('status')).toHaveTextContent('Pas tout à fait');
     expect(screen.getByRole('status')).toHaveTextContent('Message d\'essai : c\'est');
     expect(onVerifie).toHaveBeenLastCalledWith('l-temoin-maths-005', false);
     fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }));
-    fireEvent.click(screen.getByRole('button', { name: /^B\./ }));
+    fireEvent.click(boutonChoix('3'));
     fireEvent.click(screen.getByRole('button', { name: 'Valider' }));
     expect(screen.getByRole('status')).toHaveTextContent('Juste');
     expect(onVerifie).toHaveBeenLastCalledWith('l-temoin-maths-005', true);

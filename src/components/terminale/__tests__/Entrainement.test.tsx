@@ -8,6 +8,14 @@ import ExerciceRunner from '../ExerciceRunner';
 import QuestionVerifiable from '../QuestionVerifiable';
 import TypeBacRunner from '../TypeBacRunner';
 
+/** Le bouton d'un choix de QCM, par son texte (les choix sont mélangés à l'affichage). */
+function boutonChoix(texte: string): HTMLElement {
+  const motif = new RegExp(`^[A-H]\\.\\s*${texte}$`);
+  const bouton = screen.getAllByRole('button').find((b) => motif.test(b.textContent ?? ''));
+  if (!bouton) throw new Error(`choix « ${texte} » introuvable`);
+  return bouton;
+}
+
 const liste = exercices as Exercice[];
 
 function exercice(id: string): Exercice {
@@ -47,7 +55,7 @@ describe('ExerciceRunner', () => {
         <ExerciceRunner exercice={exercice('x-temoin-maths-001')} matiere="maths" onTermine={onTermine} />
       </MemoryRouter>
     );
-    fireEvent.click(screen.getByRole('button', { name: /^B\./ }));
+    fireEvent.click(boutonChoix('3'));
     fireEvent.click(screen.getByRole('button', { name: 'Valider' }));
     expect(onTermine).toHaveBeenLastCalledWith('reussi');
   });
@@ -140,10 +148,13 @@ describe('Voir la réponse', () => {
       />
     );
     fireEvent.click(screen.getByRole('button', { name: 'Voir la réponse' }));
-    expect(screen.getByText('Bonne réponse : B.')).toBeInTheDocument();
+    // Choix mélangés à l'affichage : la bonne réponse (4) passe en A, et la
+    // correction suit la lettre affichée.
+    expect(boutonChoix('4')).toBeInTheDocument();
+    expect(screen.getByText('Bonne réponse : A.')).toBeInTheDocument();
     expect(onRepondre).toHaveBeenCalledWith(false);
     fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }));
-    fireEvent.click(screen.getByRole('button', { name: /^B\./ }));
+    fireEvent.click(boutonChoix('4'));
     fireEvent.click(screen.getByRole('button', { name: 'Valider' }));
     expect(onRepondre).toHaveBeenLastCalledWith(true);
   });

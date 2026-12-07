@@ -139,3 +139,24 @@ export function melanger<T>(elements: readonly T[], graine: string): T[] {
   }
   return copie;
 }
+
+// Une correction qui nomme un choix par sa lettre (« la proposition B ») ou un
+// choix qui renvoie aux autres (« aucune des réponses ci-dessus ») : l'ordre
+// d'origine doit rester.
+const LETTRE_CITEE = /\b(?:propositions?|réponses?|choix|options?)\s+[A-H]\b/;
+const CHOIX_LIE = /ci-dessus|précédent|aucune des|toutes les (?:réponses|propositions)|les deux\b/i;
+
+/**
+ * Ordre d'affichage des choix d'un QCM : position à l'écran → indice d'origine.
+ * Les choix sont écrits la bonne réponse le plus souvent en tête ; on les mélange
+ * à l'affichage, de façon stable pour une même question (graine). On garde l'ordre
+ * d'origine quand un texte de la question cite un choix par sa lettre ou qu'un
+ * choix renvoie aux autres.
+ */
+export function ordreDesChoix(choix: readonly string[], graine: string, textesDeLaQuestion: string): number[] {
+  const identite = choix.map((_, i) => i);
+  if (choix.length < 2 || LETTRE_CITEE.test(textesDeLaQuestion) || choix.some((c) => CHOIX_LIE.test(c))) {
+    return identite;
+  }
+  return melanger(identite, `choix-${graine}`);
+}
