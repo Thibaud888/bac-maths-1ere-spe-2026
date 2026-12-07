@@ -1782,10 +1782,10 @@
     "duree": 15,
     "calculatrice": true,
     "ordre": 413,
-    "preambule": "Un hôtel accepte $40$ réservations pour une nuit. Chaque client qui a réservé se présente avec la probabilité $0{,}85$, indépendamment des autres. On note $X$ le nombre de clients qui se présentent ; on admet que $X$ suit la loi $\\mathcal{B}(40\\,;\\,0{,}85)$. Pour savoir combien de chambres prévoir, on dispose des fonctions Python ci-dessous ; comb(n, k) calcule $\\binom{n}{k}$.",
+    "preambule": "Un hôtel accepte $40$ réservations pour une nuit. Chaque client qui a réservé se présente avec la probabilité $0{,}85$, indépendamment des autres. On note $X$ le nombre de clients qui se présentent ; on admet que $X$ suit la loi $\\mathcal{B}(40\\,;\\,0{,}85)$. Pour savoir combien de chambres prévoir, on dispose des fonctions Python ci-dessous, celles du cours ; coef_binomial(n, k) calcule $\\binom{n}{k}$ sans module, donc le programme marche aussi sur calculatrice.",
     "code": {
       "langage": "python",
-      "source": "from math import comb\n\ndef p_egal(n, p, k):\n    # P(X = k) pour X de loi B(n ; p)\n    return comb(n, k) * p**k * (1 - p)**(n - k)\n\ndef plus_petit_k(n, p, alpha):\n    k = 0\n    cumul = p_egal(n, p, 0)          # P(X <= 0)\n    while 1 - cumul > alpha:         # tant que P(X > k) > alpha\n        k = k + 1\n        cumul = cumul + p_egal(n, p, k)\n    return k"
+      "source": "def coef_binomial(n, k):\n    # (n-k+1)(n-k+2)...n / (1*2*...*k), facteur par facteur\n    c = 1\n    for i in range(1, k + 1):\n        c = c * (n - k + i) / i\n    return c\n\ndef p_egal(n, p, k):\n    # P(X = k) pour X de loi B(n ; p)\n    return coef_binomial(n, k) * p**k * (1 - p)**(n - k)\n\ndef plus_petit_k(n, p, alpha):\n    k = 0\n    cumul = p_egal(n, p, 0)          # P(X <= 0)\n    while 1 - cumul > alpha:         # tant que P(X > k) > alpha\n        k = k + 1\n        cumul = cumul + p_egal(n, p, k)\n    return k"
     },
     "questions": [
       {
@@ -2380,10 +2380,10 @@
       {
         "id": "q3",
         "label": "3.",
-        "enonce": "Pour $n \\geqslant 51$, on considère la fonction Python ci-dessous ; comb(n, k) calcule $\\binom{n}{k}$. Que renvoie risque(n) ?",
+        "enonce": "Pour $n \\geqslant 51$, on considère le programme Python ci-dessous ; coef_binomial(n, k) est la fonction du cours qui calcule $\\binom{n}{k}$ sans module. Que renvoie risque(n) ?",
         "code": {
           "langage": "python",
-          "source": "from math import comb\n\ndef risque(n):\n    cumul = 0\n    for k in range(51):\n        cumul = cumul + comb(n, k) * 0.9**k * 0.1**(n - k)\n    return 1 - cumul"
+          "source": "def coef_binomial(n, k):\n    # (n-k+1)(n-k+2)...n / (1*2*...*k), facteur par facteur\n    c = 1\n    for i in range(1, k + 1):\n        c = c * (n - k + i) / i\n    return c\n\ndef risque(n):\n    cumul = 0\n    for k in range(51):\n        cumul = cumul + coef_binomial(n, k) * 0.9**k * 0.1**(n - k)\n    return 1 - cumul"
         },
         "reponse": {
           "type": "qcm",
