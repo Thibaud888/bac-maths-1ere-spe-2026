@@ -212,4 +212,14 @@ describe('SourceDeLExercice', () => {
     expect(container.querySelector('.katex')).not.toBeNull();
     expect(container.textContent).not.toContain('$');
   });
+
+  it('sans lien quand elle est dans une carte cliquable (pas de lien dans un lien)', async () => {
+    const { SourceDeLExercice } = await import('../FicheExercice');
+    const source = { url: 'https://example.org', adaptation: 'questions retirées' };
+    const avec = render(<SourceDeLExercice source={source} matiere="maths" />);
+    expect(avec.container.querySelector('a')).not.toBeNull();
+    const sans = render(<SourceDeLExercice source={source} matiere="maths" lien={false} />);
+    expect(sans.container.querySelector('a')).toBeNull();
+    expect(sans.container.textContent).toContain('un sujet de bac');
+  });
 });
