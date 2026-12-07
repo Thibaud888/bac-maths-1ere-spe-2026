@@ -2681,5 +2681,129 @@
         "solution": "$C(4) = 16e^{-2}$ et $C'(4) = -4e^{-2}$. La tangente au point d'abscisse $4$ a pour équation $y = -4e^{-2}(t - 4) + 16e^{-2} = e^{-2}(32 - 4t)$. Elle s'annule pour $32 - 4t = 0$, soit $t = 8$. À la vitesse de l'instant $t = 4$, la concentration serait nulle $8$ heures après l'injection. En réalité, la baisse ralentit après $t = 4$ : $C$ est convexe sur $[4\\,;\\,10]$, et sa courbe reste au-dessus de cette tangente."
       }
     ]
+  },
+  {
+    "id": "x-derivation-convexite-038",
+    "chapitre": "derivation-convexite",
+    "niveau": 2,
+    "notions": ["n-derivation-convexite-inflexion", "n-derivation-convexite-convexe"],
+    "capacites": ["bo-m-derivation-09", "bo-m-derivation-03", "bo-m-derivation-04"],
+    "titre": "Lire la convexité sur la courbe de $f'$",
+    "duree": 10,
+    "calculatrice": false,
+    "ordre": 612,
+    "preambule": "La figure représente, dans un repère quadrillé, la courbe de la **dérivée** $f'$ d'une fonction $f$ deux fois dérivable sur $[-2\\,;\\,3]$ ; on note $\\mathcal{C}_f$ la courbe représentative de $f$. La courbe de $f'$ monte jusqu'à son maximum local, le point $(-1\\,;\\,3)$, puis descend jusqu'à son minimum local, le point $(2\\,;\\,-3)$, et remonte ensuite jusqu'en $3$. Elle ne coupe l'axe des abscisses qu'en $0{,}5$ : elle est au-dessus de cet axe avant $0{,}5$, en dessous après.",
+    "figure": {
+      "type": "image",
+      "data": {
+        "src": "terminale/maths/derivation-convexite/exercice-courbe-derivee-convexite.svg",
+        "alt": "Courbe de la dérivée f′ dans un repère quadrillé, sur l'intervalle de −2 à 3. Elle part d'un point situé juste au-dessus de l'axe des abscisses en −2, monte jusqu'à son maximum local, le point (−1 ; 3), puis descend en coupant l'axe des abscisses en 0,5, jusqu'à son minimum local, le point (2 ; −3). Elle remonte ensuite jusqu'en 3, en restant sous l'axe des abscisses.",
+        "width": 360,
+        "height": 290
+      },
+      "caption": "Attention : c'est la courbe de la dérivée f′, pas celle de f. Son maximum local est le point (−1 ; 3), son minimum local le point (2 ; −3) ; elle coupe l'axe des abscisses en 0,5."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Sur quels intervalles $f$ est-elle convexe, concave ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Convexe sur $[-2\\,;\\,0{,}5]$, concave sur $[0{,}5\\,;\\,3]$.",
+            "Convexe sur $[-2\\,;\\,-1]$ et sur $[2\\,;\\,3]$, concave sur $[-1\\,;\\,2]$.",
+            "Convexe sur $[-2\\,;\\,-1]$, concave sur $[-1\\,;\\,3]$.",
+            "Concave sur $[-2\\,;\\,-1]$ et sur $[2\\,;\\,3]$, convexe sur $[-1\\,;\\,2]$."
+          ],
+          "bonne": 1,
+          "pourquoiFaux": [
+            "Tu as lu le **signe** de $f'$ : il donne les variations de $f$ (croissante, puis décroissante), pas sa convexité. Sur la courbe de $f'$, la convexité se lit sur les variations de $f'$.",
+            null,
+            "Après son minimum en $2$, $f'$ remonte : elle est croissante sur $[2\\,;\\,3]$, et $f$ y redevient convexe, même si la courbe de $f'$ reste sous l'axe.",
+            "C'est l'inverse : $f$ est convexe là où $f'$ est croissante. Sur $[-2\\,;\\,-1]$, $f'$ monte, donc $f$ y est convexe."
+          ]
+        },
+        "indices": [
+          "Sur la courbe de $f'$, la convexité de $f$ se lit sur les **variations** de $f'$ : $f$ est convexe là où $f'$ est croissante, concave là où $f'$ est décroissante.",
+          "Repère les deux réels où la courbe de $f'$ change de sens : son maximum local en $-1$ et son minimum local en $2$. Ils découpent $[-2\\,;\\,3]$ en trois intervalles.",
+          "Sur chacun des trois intervalles, dis si $f'$ monte ou descend, puis traduis en « convexe » ou « concave ». Que la courbe soit au-dessus ou en dessous de l'axe ne joue aucun rôle ici."
+        ],
+        "revoir": "l-derivation-convexite-064",
+        "solution": "On lit les variations de $f'$ : elle est croissante sur $[-2\\,;\\,-1]$, décroissante sur $[-1\\,;\\,2]$, puis croissante sur $[2\\,;\\,3]$. Or $f$ est deux fois dérivable : elle est convexe sur un intervalle où $f'$ est croissante, concave sur un intervalle où $f'$ est décroissante. Donc $f$ est convexe sur $[-2\\,;\\,-1]$ et sur $[2\\,;\\,3]$, concave sur $[-1\\,;\\,2]$.",
+        "erreurFrequente": "Lire le signe de $f'$ (au-dessus ou en dessous de l'axe des abscisses) au lieu de ses variations : le signe de $f'$ donne les variations de $f$, pas sa convexité."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "En quelles abscisses la courbe $\\mathcal{C}_f$ a-t-elle un point d'inflexion ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "En $0{,}5$ seulement.",
+            "En $-1$ et en $2$.",
+            "En $-1$, en $0{,}5$ et en $2$.",
+            "En $-1$ seulement."
+          ],
+          "bonne": 1,
+          "pourquoiFaux": [
+            "En $0{,}5$, $f'$ s'annule en changeant de signe : $f$ y atteint un maximum. Un point d'inflexion se lit sur les variations de $f'$, pas sur ses zéros.",
+            null,
+            "En $0{,}5$, $f'$ change de signe mais pas de sens de variation : $f$ y a un maximum, sans changer de convexité.",
+            "En $2$ aussi, $f'$ change de sens de variation (minimum local) : $f$ passe de concave à convexe. Peu importe que la courbe de $f'$ soit sous l'axe."
+          ]
+        },
+        "indices": [
+          "Un point d'inflexion se lit sur la courbe de $f'$ là où $f'$ change de sens de variation, c'est-à-dire en un maximum ou un minimum local de $f'$ à l'intérieur de l'intervalle.",
+          "Reprends la question 1 : en quels réels $f$ passe-t-elle de convexe à concave, ou de concave à convexe ?",
+          "Le réel $0{,}5$, où la courbe de $f'$ coupe l'axe, n'est pas un extremum de $f'$ : écarte-le, et garde seulement les changements de sens de variation de $f'$."
+        ],
+        "revoir": "l-derivation-convexite-066",
+        "solution": "D'après la question 1, $f$ est convexe sur $[-2\\,;\\,-1]$, concave sur $[-1\\,;\\,2]$ et convexe sur $[2\\,;\\,3]$ : elle change de convexité en $-1$ et en $2$, réels intérieurs à l'intervalle où $f'$ atteint un maximum local et un minimum local. En $0{,}5$, $f'$ change de signe mais reste décroissante : $f$ y atteint un maximum, sans changer de convexité. $\\mathcal{C}_f$ a donc deux points d'inflexion, d'abscisses $-1$ et $2$.",
+        "erreurFrequente": "Placer un point d'inflexion là où la courbe de $f'$ coupe l'axe des abscisses : c'est un extremum de $f$, pas un changement de convexité."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Sur quel intervalle $f$ est-elle à la fois croissante et concave ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "$[-2\\,;\\,-1]$",
+            "$[-1\\,;\\,0{,}5]$",
+            "$[0{,}5\\,;\\,2]$",
+            "$[-1\\,;\\,2]$"
+          ],
+          "bonne": 1,
+          "pourquoiFaux": [
+            "Sur $[-2\\,;\\,-1]$, $f$ est bien croissante, car $f' > 0$. Mais $f'$ y monte : $f$ est convexe, pas concave.",
+            null,
+            "Sur $[0{,}5\\,;\\,2]$, $f$ est bien concave, mais $f' \\leqslant 0$ : elle y est décroissante.",
+            "$f$ est concave sur tout $[-1\\,;\\,2]$, mais elle n'est croissante que tant que $f' \\geqslant 0$, c'est-à-dire jusqu'en $0{,}5$."
+          ]
+        },
+        "indices": [
+          "Deux lectures différentes sur la même courbe : le **signe** de $f'$ donne les variations de $f$, les **variations** de $f'$ donnent sa convexité.",
+          "Signe : la courbe de $f'$ est au-dessus de l'axe des abscisses avant $0{,}5$ et en dessous après. Déduis-en l'intervalle où $f$ est croissante.",
+          "$f$ est croissante sur $[-2\\,;\\,0{,}5]$ et concave sur $[-1\\,;\\,2]$ (question 1) : cherche la partie commune de ces deux intervalles."
+        ],
+        "revoir": "l-derivation-convexite-066",
+        "solution": "Sur $[-2\\,;\\,0{,}5]$, $f' \\geqslant 0$ : $f$ est croissante. Sur $[0{,}5\\,;\\,3]$, $f' \\leqslant 0$ : $f$ est décroissante. D'après la question 1, $f$ est concave sur $[-1\\,;\\,2]$. Les deux propriétés sont vraies ensemble sur la partie commune de $[-2\\,;\\,0{,}5]$ et de $[-1\\,;\\,2]$ : $f$ est croissante et concave sur $[-1\\,;\\,0{,}5]$. Sa courbe y monte de moins en moins vite, jusqu'au maximum de $f$ en $0{,}5$."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Quel est le coefficient directeur de la tangente à $\\mathcal{C}_f$ au point d'inflexion où $f$ passe de concave à convexe ?",
+        "reponse": { "type": "numerique", "valeur": -3, "tolerance": 0 },
+        "indices": [
+          "Le coefficient directeur de la tangente à $\\mathcal{C}_f$ au point d'abscisse $a$ est le nombre dérivé $f'(a)$ : sur la courbe de $f'$, il se lit comme une **ordonnée**.",
+          "D'après la question 1, $f$ est concave sur $[-1\\,;\\,2]$ puis convexe sur $[2\\,;\\,3]$ : le point d'inflexion cherché a pour abscisse $2$.",
+          "Le coefficient directeur cherché est donc $f'(2)$ : lis l'ordonnée du point de la courbe de $f'$ d'abscisse $2$, son minimum local."
+        ],
+        "revoir": "l-derivation-convexite-066",
+        "solution": "D'après la question 1, $f$ passe de concave à convexe en $2$. Le coefficient directeur de la tangente à $\\mathcal{C}_f$ au point d'abscisse $2$ est le nombre dérivé $f'(2)$. Sur la courbe de $f'$, le point d'abscisse $2$ est le minimum local $(2\\,;\\,-3)$ : $f'(2) = -3$. Le coefficient directeur cherché vaut $-3$ : c'est en ce point que $f$ décroît le plus vite sur $[-2\\,;\\,3]$.",
+        "erreurFrequente": "Croire que la tangente en un point d'inflexion est horizontale : son coefficient directeur est $f'(a)$, qui n'a aucune raison d'être nul. Sur la courbe de $f'$, c'est simplement l'ordonnée du point d'abscisse $a$."
+      }
+    ]
   }
 ]
