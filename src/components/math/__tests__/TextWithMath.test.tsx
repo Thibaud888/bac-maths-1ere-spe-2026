@@ -39,4 +39,19 @@ describe('TextWithMath', () => {
     render(<TextWithMath text={`Sur $]-\\infty ; 0[$ on a $${longue}$`} />);
     expect(formules()).toEqual(['{]-\\infty ; 0[}', longue]);
   });
+
+  it('sort une équation chimique de son \\mathrm unique pour qu’elle puisse passer à la ligne', () => {
+    render(
+      <TextWithMath text="L'équation est $\mathrm{CH_3COOH(aq) + HO^-(aq) \rightarrow CH_3COO^-(aq) + H_2O(\ell)}$." />
+    );
+    expect(formules()[0]).toBe(
+      '\\mathrm{CH_3COOH(aq)} + \\mathrm{HO^-(aq)} \\rightarrow \\mathrm{CH_3COO^-(aq)} + \\mathrm{H_2O(\\ell)}\\text{.}'
+    );
+  });
+
+  it('ne coupe ni une charge ni un signe entre accolades', () => {
+    render(<TextWithMath text="Le couple $\mathrm{CH_3{-}CH_2{-}COOH/CH_3{-}CH_2{-}COO^+}$ et" />);
+    expect(formules()[0]).toBe('\\mathrm{CH_3{-}CH_2{-}COOH/CH_3{-}CH_2{-}COO^+}');
+  });
 });
+
