@@ -484,29 +484,32 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
   dans un fichier hors dépôt et ne rendent qu'un résumé ; `scripts/controle-rendu.mjs` (testé)
   remplace les 20 captures (charte §§ 12 et 9.4). Reste : l'essayer sur le prochain chapitre
   et comparer le coût. PR : #109.
-- [ ] (P2) Les formules longues font déborder la page sur téléphone en physique-chimie —
+- [x] (P2) Les formules longues font déborder la page sur téléphone en physique-chimie —
   `controle-rendu.mjs physique-chimie acides-bases` : défilement horizontal à 390 px sur les
   notions `reaction` (page de 536 px) et `couples-usuels` (635 px), causé par des équations
   chimiques et des « Conclusion : … » en formule en ligne dans les étapes d'exemple, qui ne
   se coupent pas. Trancher : couper les formules côté contenu (formule centrée `$$…$$`) ou
   permettre la coupure / un cadre défilant côté composant. DoD : `controle-rendu.mjs` sans
   écart sur les deux chapitres.
-- [ ] (P3) Un lien dans un lien sur la liste des sujets type bac — avertissement React
+  Fait le 2026-12-07 (PR des corrections d'affichage) : côté composant — une équation écrite dans un seul `\mathrm{…}` est sortie en morceaux (`couperMathrm`, `TextWithMath`) et passe à la ligne après + et → ; `controle-rendu.mjs physique-chimie acides-bases` sans écart.
+- [x] (P3) Un lien dans un lien sur la liste des sujets type bac — avertissement React
   `validateDOMNesting` (`<a>` dans `<a>`) relevé par `controle-rendu.mjs maths denombrement` :
   `SourceDeLExercice` (`src/components/terminale/FicheExercice.tsx`) met le lien de la source
   dans la carte cliquable (revu sur Limites de fonctions le 2026-10-12). DoD : plus
   d'avertissement, `verify.mjs` OK.
+  Fait le 2026-12-07 (PR des corrections d'affichage) : `SourceDeLExercice` prend `lien={false}` dans la carte cliquable de la liste ; le lien vers le sujet reste sur la page de l'exercice ; test ajouté.
 - [x] (P2) Les formules s'affichent en code brut ($…$) dans la note « D'après … » des sujets
   type bac — vu au rendu de Limites de suites, et sur Récurrence et Dénombrement. La note
   d'adaptation passe par `TextWithMath` (`SourceDeLExercice`,
   `src/components/terminale/FicheExercice.tsx`) ; test ajouté (`Entrainement.test.tsx`).
   PR : #118.
-- [ ] (P2) Une page de cours peut se figer si une question contient du code avec « ** » —
+- [x] (P2) Une page de cours peut se figer si une question contient du code avec « ** » —
   relevé par la relecture de Limites de suites (bloc 068, corrigé côté contenu) : un `**` sans
   pendant dans un texte (puissance Python hors du champ `code`) fait boucler sans fin
   `tokenize` (`src/components/math/TextWithMath.tsx`, l. 40-62). DoD : `tokenize` traite un
   `**` isolé comme du texte ; `controles-mecaniques.mjs` signale un texte au nombre impair de
   `**` ; test ajouté ; `verify.mjs` OK.
+  Fait le 2026-12-07 (PR des corrections d'affichage) : `tokenize` affiche tel quel un `**` ou un `$` sans pendant (il bouclait sans fin) ; `controles-mecaniques.mjs` bloque un texte au nombre impair de `**` (règle `gras`) ; tests ajoutés.
 - [x] (P1) Une fiche de lecture par chapitre, pour ne plus relire tout le programme à chaque
   étape — `scripts/contexte-chapitre.mjs <matiere> <slug> [--role …]` : lignes du programme
   du chapitre (+ celles qu'il peut citer) et ordre des chapitres, formulations d'annales
@@ -649,23 +652,26 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     « exposant ax » reprend la lettre a déjà prise par le réel de l'étape 2 : écrire kx) ;
     `l-limites-fonctions-003` (f définie sur [m ; +∞[ puis x qui tend vers −∞).
     Fait le 2026-12-07 (PR des petites retouches) : trois formulations polies, nouvel exemple 061 ; relu PASS.
-  - [ ] Repérer automatiquement une figure qui ne s'affiche pas — une figure du cours de
+  - [x] Repérer automatiquement une figure qui ne s'affiche pas — une figure du cours de
     Limites de fonctions était cassée (une espace manquante dans le fichier) et aucun contrôle
     ne l'a vue : seuls l'élève-testeur et le relecteur l'ont trouvée. Ajouter à
     `controles-mecaniques.mjs` la lecture de chaque SVG cité par un bloc `figure` (XML bien
     formé), et à `controle-rendu.mjs` un contrôle des images non chargées (`naturalWidth`
     nul). **Deuxième cas** le 2026-10-15 (Vecteurs de l'espace, `cube-plans-bde-cfh.svg`,
     même espace manquante) : à faire en priorité, la troisième fois serait de trop.
-  - [ ] Écrire le mot-clé des cartes du mémo en clair — l'interface affiche « Mot-clé :
+    Fait le 2026-12-07 (PR des corrections d'affichage) : `couverture-terminale.mjs` (donc `controles-mecaniques.mjs`) refuse un SVG mal formé (`figure-illisible`, analyse XML par jsdom) ; `controle-rendu.mjs` signale une image chargée sans contenu ; les deux essayés sur une figure cassée exprès ; test ajouté.
+  - [x] Écrire le mot-clé des cartes du mémo en clair — l'interface affiche « Mot-clé :
     fonctions-reference » (identifiant brut, avec tirets et sans accent) sous chaque carte
     (`CarteMemo`), vu sur Limites de fonctions en sombre à 1280 px.
-  - [ ] Ne plus rejeter un point en début de ligne après une formule — sur téléphone, une
+    Fait le 2026-12-07 (PR des corrections d'affichage) : les 128 mots-clés réécrits en clair (« probabilités totales »), charte § 3.9 mise à jour, `controles-mecaniques.mjs` bloque un mot-clé écrit comme un identifiant (règle `mot-cle`).
+  - [x] Ne plus rejeter un point en début de ligne après une formule — sur téléphone, une
     phrase qui finit par une formule voit son point passer seul à la ligne suivante (« vers
     +∞ » puis « . Mais… », idée de la notion « croissances comparées » de Limites de
     fonctions, 390 px) : lier la ponctuation à la formule qui la précède (rendu KaTeX en ligne,
     `lib/typographie`). Même famille : un intervalle coupé après son crochet (« ]− » en fin de
     ligne, « ∞ ; 0[ » sur la suivante), vu dans le rappel `l-primitives-equations-differentielles-002`
     à 1280 px.
+    Fait le 2026-12-07 (PR des corrections d'affichage) : la ponctuation qui suit une formule (. , ) …) passe dans la formule (`\text{…}`, même boîte que le dernier symbole) ; une formule courte (≤ 20 caractères, ex. un intervalle) est mise entre accolades et ne se coupe plus ; tests ajoutés.
   - [x] Continuité et théorème des valeurs intermédiaires : le cours — 4 notions (priorités
     mesurées sur 103 sujets : théorème des valeurs intermédiaires et limite d'une suite
     uₙ₊₁ = f(uₙ) incontournables, 73 % et 53 % ; fonction continue fréquent, relevée d'un cran
@@ -793,11 +799,12 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     (x-012 q1) n'est pas montré dans le cours ; pas de « vérifie » après la concavité
     (`l-logarithme-051`, plafond de la notion atteint).
     Fait le 2026-12-07 (PR des petites retouches) : cours 083, 007, 066 (passage à l'inverse), attendusBac de f et h avec leur définition (annales alignées), x-007 q2, renvois x-002/x-012/x-015, figures (ln droit, pointillé, tangentes, étiquette P) ; relu PASS au 3e tour. Non bloquants : 066 à 128 mots et ne redit plus « limite de ln en b = ln b » (posé en 059/068) ; chiffres en italique dans deux figures ; l'attendusBac de Nouvelle-Calédonie 2025 J2 cite f sans la définir (PDF APMEP introuvable).
-  - [ ] Les QCM des cours de Continuité, Dérivation et convexité ont toujours la bonne
+  - [x] Les QCM des cours de Continuité, Dérivation et convexité ont toujours la bonne
     réponse en premier — le composant ne mélange pas les choix ; relevé par le relecteur du
     logarithme (dont les auteurs ont réparti les positions à la main). Mélanger les choix à
     l'affichage, avec une graine stable par question (session d'interface), ou réordonner
     les choix de ces deux chapitres.
+    Fait le 2026-12-07 (PR des corrections d'affichage) : mélange à l'affichage avec une graine stable par question, pour tous les QCM de terminale (voir l'item « La bonne réponse des QCM… »).
   - [x] Orthogonalité et distances dans l'espace : le cours — fait le 2026-10-16 (PR #129) : 5 notions
     (priorités mesurées sur 103 sujets : repère orthonormé 95 %, vecteur normal 91 %,
     projeté et distance 69 %, longueurs, aires et volumes 53 % → ★★★ ; produit scalaire 10 %
@@ -1072,10 +1079,11 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
   - [ ] Deux animations pour Sommes de variables aléatoires — souhait de l'auteur du cours :
     une marche aléatoire qui avance pas à pas, et l'histogramme des moyennes simulées qui
     se resserre quand n grandit ; quand les figures animées existeront.
-  - [ ] La bonne réponse des QCM est le plus souvent le premier choix, sur tout le site —
+  - [x] La bonne réponse des QCM est le plus souvent le premier choix, sur tout le site —
     relevé par le relecteur : 26 QCM sur 35 dans Sommes de variables aléatoires (Continuité
     100 %, Calcul intégral 86 %) ; l'interface ne mélange pas les choix. Mélanger à
     l'affichage (session d'interface), voir aussi l'item des QCM de Continuité ci-dessus.
+    Fait le 2026-12-07 (PR des corrections d'affichage) : les QCM de terminale mélangent leurs choix à l'affichage (`ordreDesChoix`, stable par question ; la correction suit la lettre affichée) ; ordre d'origine gardé quand la correction cite une lettre (« la proposition B ») ou qu'un choix renvoie aux autres. Les QCM de première mélangeaient déjà (`QcmRunner`).
 - [x] (P2) Compter ce qui tombe vraiment au bac de maths — `annales-indexeur` sur les sujets
   2021-2026 **de tous les lieux d'examen** (métropole, centres étrangers, Amérique du Nord et
   du Sud, Asie, Polynésie, Nouvelle-Calédonie, Antilles-Guyane, La Réunion, sujets de secours
