@@ -11,6 +11,8 @@ export type ImageFigure = {
     alt: string;
     width?: number;
     height?: number;
+    /** Couleurs porteuses de sens : pas d'inversion en thème sombre, fond blanc. */
+    couleurs?: boolean;
   };
   caption?: string;
 };
