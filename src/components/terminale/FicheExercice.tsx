@@ -37,14 +37,27 @@ export function NotionsTravaillees({ notions }: { notions: readonly string[] }) 
 }
 
 /** « D'après : … » quand l'exercice adapte un vrai sujet (charte § 3.7). */
-export function SourceDeLExercice({ source, matiere }: { source: SourceExercice; matiere: Matiere }) {
+/**
+ * « D'après <sujet> (adaptation) ». `lien` à faux quand la note est déjà dans une
+ * carte cliquable (liste des sujets type bac) : un lien ne va pas dans un lien ;
+ * le lien vers le sujet reste sur la page de l'exercice.
+ */
+export function SourceDeLExercice({
+  source,
+  matiere,
+  lien = true,
+}: {
+  source: SourceExercice;
+  matiere: Matiere;
+  lien?: boolean;
+}) {
   const sujet = source.annale ? getAnnales(matiere)?.sujets.find((s) => s.id === source.annale) : undefined;
   const url = sujet?.url ?? source.url;
   const libelle = sujet ? `${sujet.lieu}, ${sujet.annee}` : 'un sujet de bac';
   return (
     <p className="text-xs text-slate-500 dark:text-slate-400">
       D’après{' '}
-      {url ? (
+      {url && lien ? (
         <a href={url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-200">
           {libelle}
         </a>

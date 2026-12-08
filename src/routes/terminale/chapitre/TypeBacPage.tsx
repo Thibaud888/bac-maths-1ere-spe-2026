@@ -51,7 +51,7 @@ export default function TypeBacPage() {
               </span>
               <Reperes duree={x.duree} calculatrice={x.calculatrice} points={x.points} />
               <NotionsTravaillees notions={x.notions} />
-              {x.source && <SourceDeLExercice source={x.source} matiere={matiere.id} />}
+              {x.source && <SourceDeLExercice source={x.source} matiere={matiere.id} lien={false} />}
             </Link>
           </li>
         ))}

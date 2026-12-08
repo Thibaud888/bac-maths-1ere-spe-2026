@@ -54,6 +54,14 @@ function tokenize(input: string): Token[] {
       }
     }
     const next = nextSpecialPos(input, i);
+    if (next === i) {
+      // Marqueur sans pendant (« ** » d'une puissance Python, « $ » isolé) :
+      // il s'affiche tel quel. Sans cette avance, la boucle ne finirait pas.
+      const len = input.startsWith('**', i) || input.startsWith('$$', i) ? 2 : 1;
+      tokens.push({ kind: 'text', value: input.slice(i, i + len) });
+      i += len;
+      continue;
+    }
     if (next === -1) {
       tokens.push({ kind: 'text', value: input.slice(i) });
       break;
@@ -64,7 +72,100 @@ function tokenize(input: string): Token[] {
   return tokens;
 }
 
+// Une formule courte ne se coupe pas : KaTeX ne coupe une formule en ligne
+// qu'après un opérateur ou une relation au premier niveau, et un groupe {…} n'en
+// a pas. Sans cela, un intervalle « ]−∞ ; 0[ » se casse après son « − ».
+const FORMULE_COURTE = 20;
+
+// Opérateurs où une équation chimique peut passer à la ligne.
+const COUPURES_MATHRM = /\s*(\+|=|\\(?:long)?rightarrow|\\rightleftarrows|\\rightleftharpoons)\s*/y;
+
+/**
+ * Une équation écrite tout entière dans un seul \mathrm{…} (chimie) ne se coupe
+ * jamais : KaTeX n'y voit qu'un bloc. On la sort en morceaux, \mathrm{A} + \mathrm{B}
+ * \rightarrow \mathrm{C} : même rendu, et des coupures possibles après + et →.
+ * Une charge (^+, _+) ou un signe entre accolades ({-}) ne coupe pas.
+ */
+function couperMathrm(expr: string): string {
+  const m = /^\s*\\mathrm\{([\s\S]*)\}\s*$/.exec(expr);
+  const contenu = m?.[1];
+  if (contenu === undefined) return expr;
+  const morceaux: string[] = [];
+  const operateurs: string[] = [];
+  let profondeur = 0;
+  let debut = 0;
+  for (let i = 0; i < contenu.length; i++) {
+    const c = contenu[i];
+    if (c === '\\' && profondeur === 0) {
+      COUPURES_MATHRM.lastIndex = i;
+      const op = COUPURES_MATHRM.exec(contenu);
+      if (op && op[0].trim().startsWith('\\')) {
+        morceaux.push(contenu.slice(debut, i));
+        operateurs.push(op[1] ?? '');
+        debut = i + op[0].length;
+        i = debut - 1;
+        continue;
+      }
+      i++;
+      continue;
+    }
+    if (c === '{') profondeur++;
+    else if (c === '}') {
+      profondeur--;
+      if (profondeur < 0) return expr; // accolades déséquilibrées : on n'y touche pas
+    } else if ((c === '+' || c === '=') && profondeur === 0) {
+      const avant = contenu.slice(0, i).trimEnd();
+      if (avant.endsWith('^') || avant.endsWith('_') || avant === '') continue;
+      morceaux.push(contenu.slice(debut, i));
+      operateurs.push(c);
+      debut = i + 1;
+    }
+  }
+  if (profondeur !== 0 || operateurs.length === 0) return expr;
+  morceaux.push(contenu.slice(debut));
+  if (morceaux.some((x) => x.trim() === '')) return expr;
+  return morceaux
+    .map((x, k) => `\\mathrm{${x.trim()}}${k < operateurs.length ? ` ${operateurs[k]} ` : ''}`)
+    .join('');
+}
+
+// Ponctuation collée à la formule qui la précède : elle passe dans la formule
+// (\text{…}, même boîte que le dernier symbole) et ne peut plus partir seule en
+// début de ligne.
+const PONCTUATION_COLLEE = /^[.,)…]+/;
+
+function preparerFormules(tokens: Token[]): Token[] {
+  const out: Token[] = [];
+  for (let idx = 0; idx < tokens.length; idx++) {
+    const token = tokens[idx];
+    if (token === undefined) continue;
+    if (token.kind === 'bold') {
+      out.push({ kind: 'bold', children: preparerFormules(token.children) });
+      continue;
+    }
+    if (token.kind !== 'inline') {
+      out.push(token);
+      continue;
+    }
+    let expr = token.value.trim().length <= FORMULE_COURTE ? `{${token.value}}` : couperMathrm(token.value);
+    const next = tokens[idx + 1];
+    if (next !== undefined && next.kind === 'text') {
+      const m = PONCTUATION_COLLEE.exec(next.value);
+      if (m) {
+        expr = `${expr}\\text{${m[0]}}`;
+        tokens[idx + 1] = { kind: 'text', value: next.value.slice(m[0].length) };
+      }
+    }
+    out.push({ kind: 'inline', value: expr });
+  }
+  return out;
+}
+
 function renderTokens(tokens: Token[], keyPrefix: string): ReactNode[] {
+  return renderPrepared(preparerFormules([...tokens]), keyPrefix);
+}
+
+function renderPrepared(tokens: Token[], keyPrefix: string): ReactNode[] {
   const out: ReactNode[] = [];
   tokens.forEach((token, idx) => {
     const key = `${keyPrefix}-${idx}`;
@@ -75,7 +176,7 @@ function renderTokens(tokens: Token[], keyPrefix: string): ReactNode[] {
     } else if (token.kind === 'block') {
       out.push(<MathBlock key={key} expr={token.value} />);
     } else {
-      out.push(<strong key={key}>{renderTokens(token.children, key)}</strong>);
+      out.push(<strong key={key}>{renderPrepared(token.children, key)}</strong>);
     }
   });
   return out;

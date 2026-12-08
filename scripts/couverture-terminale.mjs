@@ -26,7 +26,8 @@
  * Code de sortie : 0 rapport vide, 1 écarts, 2 usage ou chapitre introuvable.
  */
 
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { basename, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -360,9 +361,29 @@ export function couverture({ matiere, slug, partie, racine }) {
     if (!dansLaPartie(fichier) || figure.type !== 'image') continue;
     const chemin = join(RACINE_DEPOT, 'public', 'figures', figure.data?.src ?? '');
     if (!existsSync(chemin)) ecart('figure-absente', id, `public/figures/${figure.data?.src} introuvable.`);
+    else if (chemin.endsWith('.svg')) {
+      const erreur = erreurXml(readFileSync(chemin, 'utf8'));
+      if (erreur) ecart('figure-illisible', id, `public/figures/${figure.data?.src} ne s'affichera pas, le fichier est mal formé : ${erreur}`);
+    }
   }
 
   return { ecarts, avertissements, quotas };
+}
+
+let analyseurXml;
+/**
+ * Erreur de syntaxe XML d'une figure SVG, ou `null`. Un SVG mal formé (une
+ * espace manquante entre deux attributs suffit) ne s'affiche pas du tout dans
+ * le navigateur, sans aucun message.
+ */
+export function erreurXml(texte) {
+  if (!analyseurXml) {
+    const { JSDOM } = createRequire(import.meta.url)('jsdom');
+    analyseurXml = new new JSDOM('').window.DOMParser();
+  }
+  const doc = analyseurXml.parseFromString(texte, 'image/svg+xml');
+  const erreur = doc.getElementsByTagName('parsererror')[0];
+  return erreur ? (erreur.textContent ?? '').trim().split('\n')[0].slice(0, 120) : null;
 }
 
 function afficher({ matiere, slug, partie, racine }, rapport) {

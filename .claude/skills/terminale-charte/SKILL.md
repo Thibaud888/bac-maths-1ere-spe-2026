@@ -296,7 +296,8 @@ des sous-questions) sont vérifiés par `validate-content.mjs`.
 
 Carte du mémo : `id`, `chapitre`, `notion`, `genre` (`definition | propriete | formule |
 methode`), `titre`, `enonce`, `conditions?`, `exemple?`, `simplifie` (`coeur`,
-`moyenMemo?`, `motCle?` unique dans le chapitre, `image?`) — même esprit que le mode
+`moyenMemo?`, `motCle?` unique dans le chapitre et écrit en clair — mots français accentués,
+espaces, pas de tirets d'identifiant —, `image?`) — même esprit que le mode
 « simplifié » des formules de première. Hérite des `capacites` de sa notion.
 
 Question éclair : `id`, `chapitre`, `notion`, `capacites`, `enonce`, `reponse` (§ 3.6, jamais
@@ -471,7 +472,8 @@ Chapitres pilotes : ces planchers ont été tenus sans redite par `denombrement`
 ## 8. Mémo et questions éclair
 
 - **Mémo** : cartes rangées par priorité ; `coeur` = la formule ou la règle nue ;
-  `motCle` unique dans le chapitre. Pas de carte pour une notion `★` sauf formule à
+  `motCle` unique dans le chapitre, en clair (« probabilités totales », pas
+  « probabilites-totales » : il s'affiche sous la carte). Pas de carte pour une notion `★` sauf formule à
   connaître par cœur. Affichage (Thibaud, 2026-09-29) : une couleur par genre
   (définition, propriété, formule, méthode) ; **simplifié** à la première visite, puis le
   dernier affichage choisi.
