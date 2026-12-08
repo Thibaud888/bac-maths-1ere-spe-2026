@@ -207,11 +207,17 @@ export function controlesTexte(chapitre, { matiere, fichiers }) {
             ecart('katex', ou, `${String(e.message).replace(/^KaTeX parse error: /, '').slice(0, 140)} — « ${formule.slice(0, 60)} »`);
           }
           if (!CLES_CITEES.has(cle)) {
-            const decimal = formule.replace(/\{,\}/g, '').match(/(?<![\w\\{])\d+[.,]\d+(?![\w])/);
+            const decimal = formule.replace(/\{,\}/g, '').replace(/\\texttt\{[^}]*\}/g, ' ').match(/(?<![\w\\{])\d+[.,]\d+(?![\w])/);
             if (decimal && !/\\[{(]|;/.test(formule.slice(Math.max(0, decimal.index - 3), decimal.index))) {
               ecart('virgule', ou, `« ${decimal[0]} » dans une formule : écrire ${decimal[0].replace(/[.,]/, '{,}')} (charte § 10).`);
             }
           }
+        }
+        if (cle !== 'code' && ((horsFormules(texte).match(/\*\*/g) ?? []).length % 2 === 1)) {
+          ecart('gras', ou, '« ** » sans pendant : le texte s\'affiche avec des astérisques (une puissance Python va dans le champ `code`).');
+        }
+        if (cle === 'motCle' && /^[a-z0-9]+(-[a-z0-9]+)+$/.test(texte)) {
+          ecart('mot-cle', ou, `« ${texte} » : le mot-clé s'affiche sous la carte, l'écrire en clair (« ${texte.replace(/-/g, ' ')} », accents compris ; charte § 3.9).`);
         }
         if (CLES_CITEES.has(cle)) return;
         const texteSeul = horsFormules(texte).replace(/`[^`]*`|\b\w+\([^)]*\)/g, ' ');

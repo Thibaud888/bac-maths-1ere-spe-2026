@@ -198,6 +198,23 @@ describe('couverture-terminale.mjs — garde-fous du chapitre', () => {
   });
 });
 
+describe('couverture-terminale.mjs — figure SVG mal formée', () => {
+  it('trouve l\'espace manquante entre deux attributs, accepte un SVG correct', () => {
+    const code = [
+      "import { erreurXml } from './scripts/couverture-terminale.mjs';",
+      "const ns = 'xmlns=\"http://www.w3.org/2000/svg\"';",
+      "console.log(JSON.stringify([",
+      "  erreurXml(`<svg ${ns}><text x=\"1\"y=\"2\">D</text></svg>`),",
+      "  erreurXml(`<svg ${ns}><text x=\"1\" y=\"2\">D</text></svg>`),",
+      "]));",
+    ].join('\n');
+    const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { cwd: DEPOT, encoding: 'utf8' });
+    const [casse, juste] = JSON.parse(r.stdout) as [string | null, string | null];
+    expect(casse).toMatch(/whitespace/);
+    expect(juste).toBeNull();
+  });
+});
+
 describe('sans-reponses.mjs', () => {
   const r = lancer('sans-reponses.mjs', ['maths', 'temoin-maths', '--racine', TEMOIN]);
   const version = JSON.parse(r.sortie);
@@ -403,6 +420,22 @@ describe('controles-mecaniques.mjs — avant la relecture', () => {
     expect(r.has('tutoiement')).toBe(true);
     expect(resultat.ecarts.filter((e) => e.regle === 'tutoiement').length).toBeGreaterThanOrEqual(2);
     expect(r.has('couverture/marche')).toBe(true);
+  });
+
+  it('trouve un « ** » sans pendant et un mot-clé de mémo écrit comme un identifiant', () => {
+    const c = copieDuTemoin();
+    const cours = c.lire('maths/chapitres/temoin-maths/cours.json');
+    const bloc = cours.sections[0].blocs.find((b: { texte?: string }) => typeof b.texte === 'string');
+    bloc.texte = `${bloc.texte} En Python, 2**10 vaut 1024 ; le code $\\texttt{u = 0.75 * u}$ reste du code.`;
+    c.ecrire('maths/chapitres/temoin-maths/cours.json', cours);
+    const memo = c.lire('maths/chapitres/temoin-maths/memo.json');
+    memo[0].simplifie.motCle = 'probabilites-totales';
+    c.ecrire('maths/chapitres/temoin-maths/memo.json', memo);
+    const { resultat } = controler('maths', 'temoin-maths', c.racine);
+    const r = reglesDe(resultat);
+    expect(r.has('gras')).toBe(true);
+    expect(r.has('mot-cle')).toBe(true);
+    expect(r.has('virgule')).toBe(false);
   });
 
   it('trouve une somme de points fausse dans un type bac', () => {

@@ -8,6 +8,14 @@ import ExerciceRunner from '../ExerciceRunner';
 import QuestionVerifiable from '../QuestionVerifiable';
 import TypeBacRunner from '../TypeBacRunner';
 
+/** Le bouton d'un choix de QCM, par son texte (les choix sont mélangés à l'affichage). */
+function boutonChoix(texte: string): HTMLElement {
+  const motif = new RegExp(`^[A-H]\\.\\s*${texte}$`);
+  const bouton = screen.getAllByRole('button').find((b) => motif.test(b.textContent ?? ''));
+  if (!bouton) throw new Error(`choix « ${texte} » introuvable`);
+  return bouton;
+}
+
 const liste = exercices as Exercice[];
 
 function exercice(id: string): Exercice {
@@ -47,7 +55,7 @@ describe('ExerciceRunner', () => {
         <ExerciceRunner exercice={exercice('x-temoin-maths-001')} matiere="maths" onTermine={onTermine} />
       </MemoryRouter>
     );
-    fireEvent.click(screen.getByRole('button', { name: /^B\./ }));
+    fireEvent.click(boutonChoix('3'));
     fireEvent.click(screen.getByRole('button', { name: 'Valider' }));
     expect(onTermine).toHaveBeenLastCalledWith('reussi');
   });
@@ -140,10 +148,13 @@ describe('Voir la réponse', () => {
       />
     );
     fireEvent.click(screen.getByRole('button', { name: 'Voir la réponse' }));
-    expect(screen.getByText('Bonne réponse : B.')).toBeInTheDocument();
+    // Choix mélangés à l'affichage : la bonne réponse (4) passe en A, et la
+    // correction suit la lettre affichée.
+    expect(boutonChoix('4')).toBeInTheDocument();
+    expect(screen.getByText('Bonne réponse : A.')).toBeInTheDocument();
     expect(onRepondre).toHaveBeenCalledWith(false);
     fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }));
-    fireEvent.click(screen.getByRole('button', { name: /^B\./ }));
+    fireEvent.click(boutonChoix('4'));
     fireEvent.click(screen.getByRole('button', { name: 'Valider' }));
     expect(onRepondre).toHaveBeenLastCalledWith(true);
   });
@@ -200,5 +211,15 @@ describe('SourceDeLExercice', () => {
     );
     expect(container.querySelector('.katex')).not.toBeNull();
     expect(container.textContent).not.toContain('$');
+  });
+
+  it('sans lien quand elle est dans une carte cliquable (pas de lien dans un lien)', async () => {
+    const { SourceDeLExercice } = await import('../FicheExercice');
+    const source = { url: 'https://example.org', adaptation: 'questions retirées' };
+    const avec = render(<SourceDeLExercice source={source} matiere="maths" />);
+    expect(avec.container.querySelector('a')).not.toBeNull();
+    const sans = render(<SourceDeLExercice source={source} matiere="maths" lien={false} />);
+    expect(sans.container.querySelector('a')).toBeNull();
+    expect(sans.container.textContent).toContain('un sujet de bac');
   });
 });

@@ -5,6 +5,7 @@ import {
   lireNombre,
   melanger,
   numeriqueJuste,
+  ordreDesChoix,
   ordreJuste,
   puissanceDeLUnite,
   valeurAttendue,
@@ -134,5 +135,26 @@ describe('unité « × 10^n »', () => {
     expect(numeriqueJuste(reponse, '2,5e-7')).toBe(true);
     expect(numeriqueJuste(reponse, '0,00000025')).toBe(true);
     expect(numeriqueJuste(reponse, '2,5×10^-6')).toBe(false);
+  });
+});
+
+describe('ordreDesChoix', () => {
+  const choix = ['$1$', '$2$', '$3$', '$4$'];
+
+  it('mélange, de façon stable pour une même graine', () => {
+    const ordre = ordreDesChoix(choix, 'q-1', '');
+    expect([...ordre].sort()).toEqual([0, 1, 2, 3]);
+    expect(ordre).not.toEqual([0, 1, 2, 3]);
+    expect(ordreDesChoix(choix, 'q-1', '')).toEqual(ordre);
+  });
+
+  it('la bonne réponse écrite en tête ne reste pas toujours en tête', () => {
+    const enTete = Array.from({ length: 200 }, (_, i) => ordreDesChoix(choix, `q-${i}`, '')[0] === 0);
+    expect(enTete.filter(Boolean).length).toBeLessThan(100);
+  });
+
+  it('garde l\'ordre quand la correction cite une lettre ou qu\'un choix renvoie aux autres', () => {
+    expect(ordreDesChoix(choix, 'q-1', 'C\'est la proposition B.')).toEqual([0, 1, 2, 3]);
+    expect(ordreDesChoix([...choix, 'Aucune des réponses ci-dessus'], 'q-1', '')).toEqual([0, 1, 2, 3, 4]);
   });
 });

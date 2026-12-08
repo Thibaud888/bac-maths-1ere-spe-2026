@@ -13,7 +13,7 @@
           "id": "l-limites-suites-002",
           "type": "rappel",
           "titre": "Rappel : suite croissante, suite majorée",
-          "texte": "Une suite $(u_n)$ est **croissante** si $u_n \\leqslant u_{n+1}$ pour tout entier naturel $n$, **décroissante** si $u_n \\geqslant u_{n+1}$ pour tout $n$.\n\nElle est **majorée** s'il existe un réel $M$ tel que $u_n \\leqslant M$ pour tout $n$ ; $M$ est alors **un majorant** de la suite. Elle est **minorée** s'il existe un réel $m$ tel que $u_n \\geqslant m$ pour tout $n$ ; $m$ est alors **un minorant** de la suite.\n\nDire que $(u_n)$ n'est **pas majorée**, c'est dire qu'aucun réel ne convient comme majorant : pour tout réel $A$, il existe au moins un entier $N$ tel que $u_N > A$.",
+          "texte": "Une suite $(u_n)$ est **croissante** si $u_n \\leqslant u_{n+1}$ pour tout entier naturel $n$, **décroissante** si $u_n \\geqslant u_{n+1}$ pour tout $n$.\n\nElle est **majorée** s'il existe un réel $M$ tel que $u_n \\leqslant M$ pour tout $n$ ; $M$ est alors **un majorant** de la suite. Elle est **minorée** s'il existe un réel $m$ tel que $u_n \\geqslant m$ pour tout $n$ ; $m$ est alors **un minorant** de la suite.\n\nDire que $(u_n)$ n'est **pas majorée**, c'est dire qu'aucun réel ne convient comme majorant. Autrement dit, pour tout réel $A$, il existe au moins un entier $N$ tel que $u_N > A$.",
           "lien": "n-recurrence-suites-encadrement-variation"
         },
         {
@@ -118,15 +118,6 @@
           ]
         },
         {
-          "id": "l-limites-suites-074",
-          "type": "propriete",
-          "titre": "Une suite qui tend vers $+\\infty$ n'est pas majorée",
-          "capacites": ["bo-m-suites-01"],
-          "texte": "- Toute suite qui tend vers $+\\infty$ n'est pas majorée.\n- Toute suite qui tend vers $-\\infty$ n'est pas minorée.\n\nEn effet, si $(u_n)$ tend vers $+\\infty$, soit $M$ un réel. L'intervalle $[M + 1\\,;\\,+\\infty[$ contient tous les termes à partir d'un certain rang $N$, donc $u_N \\geqslant M + 1 > M$ : $M$ n'est pas un majorant. De même pour $-\\infty$. Par exemple, $\\left(n^2\\right)$ tend vers $+\\infty$ : aucun réel ne la majore.\n\nLa réciproque est fausse : une suite non majorée ne tend pas forcément vers $+\\infty$. Si $u_n = n\\left(1 + (-1)^n\\right)$, alors $u_n = 2n$ pour $n$ pair : ces termes finissent par dépasser tout réel, donc la suite n'est pas majorée. Mais $u_n = 0$ pour $n$ impair : $[1\\,;\\,+\\infty[$ ne contient aucun de ces termes, donc la suite ne tend pas vers $+\\infty$.",
-          "conditions": ["La limite de $(u_n)$ est déjà connue : $+\\infty$ pour le premier point, $-\\infty$ pour le second."],
-          "admise": false
-        },
-        {
           "id": "l-limites-suites-008",
           "type": "piege",
           "titre": "Croissante ne veut pas dire « tend vers $+\\infty$ »",
@@ -134,6 +125,24 @@
           "faux": "La suite définie par $u_n = 2 - \\dfrac{1}{n+1}$ est croissante, donc elle tend vers $+\\infty$.",
           "juste": "Pour tout entier naturel $n$, $u_n < 2$ : l'intervalle $[2\\,;\\,+\\infty[$ ne contient aucun terme. La suite ne tend donc pas vers $+\\infty$. Ses termes $1$ ; $1{,}5$ ; $\\dfrac{5}{3}$ ; … montent, mais restent sous $2$.",
           "explication": "Pour tendre vers $+\\infty$, une suite croissante doit aussi être **non majorée**. Celle-ci est croissante, mais majorée par $2$. Vérifie toujours les deux hypothèses de la propriété."
+        },
+        {
+          "id": "l-limites-suites-074",
+          "type": "propriete",
+          "titre": "Une suite qui tend vers $+\\infty$ n'est pas majorée",
+          "capacites": ["bo-m-suites-01"],
+          "texte": "- Toute suite qui tend vers $+\\infty$ n'est pas majorée.\n- Toute suite qui tend vers $-\\infty$ n'est pas minorée.\n\nEn effet, si $(u_n)$ tend vers $+\\infty$, soit $M$ un réel. L'intervalle $[M + 1\\,;\\,+\\infty[$ contient tous les termes à partir d'un certain rang $N$, donc $u_N \\geqslant M + 1 > M$ : $M$ n'est pas un majorant. De même pour $-\\infty$. Par exemple, $\\left(n^2\\right)$ tend vers $+\\infty$ : aucun réel ne la majore.\n\nLa réciproque est fausse : une suite non majorée ne tend pas forcément vers $+\\infty$.",
+          "conditions": ["La limite de $(u_n)$ est déjà connue : $+\\infty$ pour le premier point, $-\\infty$ pour le second."],
+          "admise": false
+        },
+        {
+          "id": "l-limites-suites-075",
+          "type": "piege",
+          "titre": "Non majorée ne veut pas dire « tend vers $+\\infty$ »",
+          "capacites": ["bo-m-suites-01", "bo-m-logique-09"],
+          "faux": "La suite définie par $u_n = n\\left(1 + (-1)^n\\right)$ n'est pas majorée, donc elle tend vers $+\\infty$.",
+          "juste": "Pour $n$ pair, $(-1)^n = 1$, donc $u_n = 2n$ : ces termes finissent par dépasser n'importe quel réel, et la suite n'est pas majorée. Pour $n$ impair, $(-1)^n = -1$, donc $u_n = 0$. Quel que soit le rang $N$, le terme $u_{2N+1}$, de rang au moins $N$, est nul : il n'est pas dans $[1\\,;\\,+\\infty[$. La suite ne tend donc pas vers $+\\infty$.",
+          "explication": "La réciproque de la propriété « toute suite qui tend vers $+\\infty$ n'est pas majorée » est fausse. Pour conclure à $+\\infty$ à partir de « non majorée », vérifie aussi que la suite est croissante : c'est la propriété des suites croissantes non majorées."
         },
         {
           "id": "l-limites-suites-009",
@@ -214,7 +223,7 @@
         {
           "id": "l-limites-suites-014",
           "type": "retenir",
-          "texte": "Tendre vers $+\\infty$ : tout intervalle $[A\\,;\\,+\\infty[$ contient tous les termes à partir d'un certain rang. Converger vers $\\ell$ : tout intervalle ouvert contenant $\\ell$ contient tous les termes à partir d'un certain rang. Une suite croissante non majorée tend vers $+\\infty$."
+          "texte": "Tendre vers $+\\infty$ : tout intervalle $[A\\,;\\,+\\infty[$ contient tous les termes à partir d'un certain rang. Converger vers $\\ell$ : tout intervalle ouvert contenant $\\ell$ contient tous les termes à partir d'un certain rang. Une suite croissante non majorée tend vers $+\\infty$ ; une suite qui tend vers $+\\infty$ n'est pas majorée."
         }
       ]
     },
@@ -316,11 +325,11 @@
           "capacites": ["bo-m-suites-04"],
           "etapes": [
             "Écris la limite de chaque morceau et repère la forme : $+\\infty - \\infty$, $0 \\times \\infty$, $\\dfrac{\\infty}{\\infty}$ ou $\\dfrac{0}{0}$.",
-            "Pour une somme de puissances de $n$, comme $n^2 - 5n$, mets en facteur le **terme dominant**, c'est-à-dire celui de plus haut degré : $n^2 - 5n = n^2\\left(1 - \\dfrac{5}{n}\\right)$.",
-            "Pour un quotient, mets en facteur le terme de plus haut degré au numérateur **et** au dénominateur, puis simplifie la fraction. Si les degrés diffèrent, il reste une puissance de $n$, en haut ou en bas : elle tend vers $+\\infty$.",
-            "Si $n$ et $\\sqrt{n}$ apparaissent ensemble, mets $n$ en facteur : $\\sqrt{n}$ grandit moins vite que $n$, car $\\dfrac{\\sqrt{n}}{n} = \\dfrac{\\sqrt{n}}{\\sqrt{n} \\times \\sqrt{n}} = \\dfrac{1}{\\sqrt{n}}$, qui tend vers $0$. Par exemple, pour $n \\geqslant 1$, $\\dfrac{2n}{n + \\sqrt{n}} = \\dfrac{2n}{n\\left(1 + \\frac{1}{\\sqrt{n}}\\right)} = \\dfrac{2}{1 + \\frac{1}{\\sqrt{n}}}$, qui tend vers $\\dfrac{2}{1} = 2$.",
-            "Vérifie que chaque morceau restant a une limite connue, comme $\\dfrac{5}{n}$ qui tend vers $0$, puis conclus avec les tableaux : la forme n'est plus indéterminée.",
-            "Contrôle ton résultat en calculant un terme pour un grand $n$, par exemple $n = 1\\,000$. À degrés égaux en haut et en bas, la limite est le quotient des coefficients des termes de plus haut degré : $\\dfrac{3n}{n + 2}$ tend vers $\\dfrac{3}{1} = 3$. Ce raccourci n'est pas une justification : sur une copie, factorise quand même."
+            "Pour une somme de puissances de $n$, mets en facteur le **terme dominant**, c'est-à-dire celui de plus haut degré : $n^2 - 5n = n^2\\left(1 - \\dfrac{5}{n}\\right)$.",
+            "Pour un quotient, mets en facteur le terme de plus haut degré au numérateur **et** au dénominateur, puis simplifie. À degrés égaux, la limite est le quotient de leurs coefficients. Sinon, il reste une puissance de $n$, en haut ou en bas.",
+            "Si $n$ et $\\sqrt{n}$ apparaissent ensemble, mets $n$ en facteur : $n + \\sqrt{n} = n\\left(1 + \\dfrac{1}{\\sqrt{n}}\\right)$, car $\\dfrac{\\sqrt{n}}{n} = \\dfrac{\\sqrt{n}}{\\sqrt{n} \\times \\sqrt{n}} = \\dfrac{1}{\\sqrt{n}}$, qui tend vers $0$.",
+            "Vérifie que chaque morceau restant a une limite connue, puis conclus avec les tableaux.",
+            "Contrôle ton résultat en calculant le terme de rang $1\\,000$."
           ],
           "exemple": "l-limites-suites-022"
         },
@@ -824,7 +833,7 @@
           "type": "propriete",
           "titre": "Suite croissante majorée, suite décroissante minorée",
           "capacites": ["bo-m-suites-06"],
-          "texte": "- Toute suite croissante et majorée converge.\n- Toute suite décroissante et minorée converge.\n\nC'est le **théorème de convergence monotone** : une suite **monotone** est une suite croissante, ou décroissante. Il affirme qu'une limite $\\ell$ existe, mais il ne donne pas sa valeur. Si $u_n \\leqslant M$ pour tout $n$, le passage à la limite donne $\\ell \\leqslant M$ ; mais $\\ell$ n'est pas forcément égale à $M$.\n\nLa réciproque, « toute suite convergente est monotone », est fausse : $\\dfrac{(-1)^n}{n}$ converge vers $0$, mais ses termes $-1$ ; $\\dfrac{1}{2}$ ; $-\\dfrac{1}{3}$… montent puis descendent.\n\nAvec la propriété des suites croissantes non majorées, vue au début du chapitre, on en déduit : une suite croissante a toujours une limite. Cette limite est finie si la suite est majorée, et vaut $+\\infty$ sinon.",
+          "texte": "- Toute suite croissante et majorée converge.\n- Toute suite décroissante et minorée converge.\n\nC'est le **théorème de convergence monotone** : une suite **monotone** est une suite croissante, ou décroissante. Il affirme qu'une limite $\\ell$ existe, sans donner sa valeur. Si $u_n \\leqslant M$ pour tout $n$, le passage à la limite donne $\\ell \\leqslant M$ ; mais $\\ell$ n'est pas forcément égale à $M$.\n\nLa réciproque, « toute suite convergente est monotone », est fausse. Pour $n \\geqslant 1$, $-\\dfrac{1}{n} \\leqslant \\dfrac{(-1)^n}{n} \\leqslant \\dfrac{1}{n}$ et ces bornes tendent vers $0$ : par le théorème des gendarmes, la suite $\\left(\\dfrac{(-1)^n}{n}\\right)$ converge vers $0$. Pourtant, ses termes $-1$ ; $\\dfrac{1}{2}$ ; $-\\dfrac{1}{3}$… montent puis descendent.\n\nAvec la propriété des suites croissantes non majorées, une suite croissante a toujours une limite : finie si elle est majorée, $+\\infty$ sinon.",
           "conditions": [
             "Croissante **et** majorée, ou décroissante **et** minorée : les deux hypothèses sont nécessaires.",
             "Le majorant (ou le minorant) est un réel fixé, qui ne dépend pas de $n$."

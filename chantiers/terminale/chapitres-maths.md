@@ -178,7 +178,7 @@ Briggs ★ (12 %). Proposition de départ :
 Écrit le 2026-10-16 en 5 notions, priorités mesurées sur 103 sujets : produit scalaire dans
 l'espace ★★ (10 %, relevé d'un cran : tout le chapitre en dépend) ; vecteurs orthogonaux,
 calculs en repère orthonormé ★★★ (95 %) ; droites et plans orthogonaux, vecteur normal ★★★
-(91 %) ; projeté orthogonal, distance ★★★ (69 %) ; longueurs, angles, aires et volumes ★★★
+(91 %) ; projeté orthogonal, distance ★★★ (69 %) ; aires et volumes ★★★
 (53 %, à part : le volume d'un tétraèdre est un geste distinct au bac). Le produit scalaire
 en coordonnées est séparé de sa définition (87 % contre 10 %). Les coordonnées d'un projeté
 par un système restent au chapitre 9. Proposition de départ :
