@@ -491,13 +491,13 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
   se coupent pas. Trancher : couper les formules côté contenu (formule centrée `$$…$$`) ou
   permettre la coupure / un cadre défilant côté composant. DoD : `controle-rendu.mjs` sans
   écart sur les deux chapitres.
-  Fait le 2026-12-07 (PR des corrections d'affichage) : côté composant — une équation écrite dans un seul `\mathrm{…}` est sortie en morceaux (`couperMathrm`, `TextWithMath`) et passe à la ligne après + et → ; `controle-rendu.mjs physique-chimie acides-bases` sans écart.
+  Fait le 2026-12-07 (PR des corrections d'affichage, #142) : côté composant — une équation écrite dans un seul `\mathrm{…}` est sortie en morceaux (`couperMathrm`, `TextWithMath`) et passe à la ligne après + et → ; `controle-rendu.mjs physique-chimie acides-bases` sans écart.
 - [x] (P3) Un lien dans un lien sur la liste des sujets type bac — avertissement React
   `validateDOMNesting` (`<a>` dans `<a>`) relevé par `controle-rendu.mjs maths denombrement` :
   `SourceDeLExercice` (`src/components/terminale/FicheExercice.tsx`) met le lien de la source
   dans la carte cliquable (revu sur Limites de fonctions le 2026-10-12). DoD : plus
   d'avertissement, `verify.mjs` OK.
-  Fait le 2026-12-07 (PR des corrections d'affichage) : `SourceDeLExercice` prend `lien={false}` dans la carte cliquable de la liste ; le lien vers le sujet reste sur la page de l'exercice ; test ajouté.
+  Fait le 2026-12-07 (PR des corrections d'affichage, #142) : `SourceDeLExercice` prend `lien={false}` dans la carte cliquable de la liste ; le lien vers le sujet reste sur la page de l'exercice ; test ajouté.
 - [x] (P2) Les formules s'affichent en code brut ($…$) dans la note « D'après … » des sujets
   type bac — vu au rendu de Limites de suites, et sur Récurrence et Dénombrement. La note
   d'adaptation passe par `TextWithMath` (`SourceDeLExercice`,
@@ -509,7 +509,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
   `tokenize` (`src/components/math/TextWithMath.tsx`, l. 40-62). DoD : `tokenize` traite un
   `**` isolé comme du texte ; `controles-mecaniques.mjs` signale un texte au nombre impair de
   `**` ; test ajouté ; `verify.mjs` OK.
-  Fait le 2026-12-07 (PR des corrections d'affichage) : `tokenize` affiche tel quel un `**` ou un `$` sans pendant (il bouclait sans fin) ; `controles-mecaniques.mjs` bloque un texte au nombre impair de `**` (règle `gras`) ; tests ajoutés.
+  Fait le 2026-12-07 (PR des corrections d'affichage, #142) : `tokenize` affiche tel quel un `**` ou un `$` sans pendant (il bouclait sans fin) ; `controles-mecaniques.mjs` bloque un texte au nombre impair de `**` (règle `gras`) ; tests ajoutés.
 - [x] (P1) Une fiche de lecture par chapitre, pour ne plus relire tout le programme à chaque
   étape — `scripts/contexte-chapitre.mjs <matiere> <slug> [--role …]` : lignes du programme
   du chapitre (+ celles qu'il peut citer) et ordre des chapitres, formulations d'annales
@@ -611,7 +611,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     `l-074` (suit directement la démonstration 007 : deux blocs formels d'affilée, 117 mots) ;
     `l-002` (une phrase de 28 mots, au-delà des 25 de la charte) ; `l-014` (le « retenir » de
     la section 1 ne cite pas la propriété 074). Rapport : relecture « gênes », tour 3.
-    Fait le 2026-12-07 (PR des petites retouches) : les cinq formulations polies, nouveau piège 075 ; relu PASS.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : les cinq formulations polies, nouveau piège 075 ; relu PASS.
   - [ ] Une animation pour voir une suite entrer dans une bande autour de sa limite — souhait de
     l'auteur du cours (notion « définitions », bloc `l-limites-suites-010`) : un curseur pour
     la largeur de la bande, qui affiche le rang à partir duquel tous les termes y restent.
@@ -640,18 +640,18 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     quotient de degrés différents en l'infini (les indices le montrent) ; dans la marche
     Comprendre, les croissances comparées (x-004 à x-006) passent avant les opérations
     dont elles se servent. Rapports : relecture tour 2 et élève-testeur, session du 2026-10-12.
-    Fait le 2026-12-07 (PR des petites retouches) : exercices polis, renvois de x-011 q2 et x-022 q2/q3 vers le nouvel exemple 061 ; relu PASS. Restent : l'ordre de la marche Comprendre (sans effet à l'écran : décision d'interface) ; plafond type bac « opérations » 3/2 accepté.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : exercices polis, renvois de x-011 q2 et x-022 q2/q3 vers le nouvel exemple 061 ; relu PASS. Restent : l'ordre de la marche Comprendre (sans effet à l'écran : décision d'interface) ; plafond type bac « opérations » 3/2 accepté.
   - [x] Vérifier l'année d'un sujet de septembre dans l'index des annales — l'entrée
     `an-2026-metropole-septembre-j2` de `content/terminale/maths/annales.json` (citée par
     tb-limites-fonctions-002) pointe vers un PDF de l'APMEP daté du 9 septembre 2025 : la
     source affichée sous l'exercice porterait la mauvaise année. À confier à `annales-indexeur`.
-    Fait le 2026-12-07 (PR des petites retouches) : année et adresse du sujet de septembre 2026 corrigées dans annales.json.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : année et adresse du sujet de septembre 2026 corrigées dans annales.json.
   - [x] Polir trois formulations du cours de Limites de fonctions — non bloquants du
     relecteur au 3e tour, laissés ouverts : `l-limites-fonctions-029` (étape 6, phrase de
     36 mots, à couper après le nom de la figure) ; `l-limites-fonctions-052` (étape 4,
     « exposant ax » reprend la lettre a déjà prise par le réel de l'étape 2 : écrire kx) ;
     `l-limites-fonctions-003` (f définie sur [m ; +∞[ puis x qui tend vers −∞).
-    Fait le 2026-12-07 (PR des petites retouches) : trois formulations polies, nouvel exemple 061 ; relu PASS.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : trois formulations polies, nouvel exemple 061 ; relu PASS.
   - [x] Repérer automatiquement une figure qui ne s'affiche pas — une figure du cours de
     Limites de fonctions était cassée (une espace manquante dans le fichier) et aucun contrôle
     ne l'a vue : seuls l'élève-testeur et le relecteur l'ont trouvée. Ajouter à
@@ -659,11 +659,11 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     formé), et à `controle-rendu.mjs` un contrôle des images non chargées (`naturalWidth`
     nul). **Deuxième cas** le 2026-10-15 (Vecteurs de l'espace, `cube-plans-bde-cfh.svg`,
     même espace manquante) : à faire en priorité, la troisième fois serait de trop.
-    Fait le 2026-12-07 (PR des corrections d'affichage) : `couverture-terminale.mjs` (donc `controles-mecaniques.mjs`) refuse un SVG mal formé (`figure-illisible`, analyse XML par jsdom) ; `controle-rendu.mjs` signale une image chargée sans contenu ; les deux essayés sur une figure cassée exprès ; test ajouté.
+    Fait le 2026-12-07 (PR des corrections d'affichage, #142) : `couverture-terminale.mjs` (donc `controles-mecaniques.mjs`) refuse un SVG mal formé (`figure-illisible`, analyse XML par jsdom) ; `controle-rendu.mjs` signale une image chargée sans contenu ; les deux essayés sur une figure cassée exprès ; test ajouté.
   - [x] Écrire le mot-clé des cartes du mémo en clair — l'interface affiche « Mot-clé :
     fonctions-reference » (identifiant brut, avec tirets et sans accent) sous chaque carte
     (`CarteMemo`), vu sur Limites de fonctions en sombre à 1280 px.
-    Fait le 2026-12-07 (PR des corrections d'affichage) : les 128 mots-clés réécrits en clair (« probabilités totales »), charte § 3.9 mise à jour, `controles-mecaniques.mjs` bloque un mot-clé écrit comme un identifiant (règle `mot-cle`).
+    Fait le 2026-12-07 (PR des corrections d'affichage, #142) : les 128 mots-clés réécrits en clair (« probabilités totales »), charte § 3.9 mise à jour, `controles-mecaniques.mjs` bloque un mot-clé écrit comme un identifiant (règle `mot-cle`).
   - [x] Ne plus rejeter un point en début de ligne après une formule — sur téléphone, une
     phrase qui finit par une formule voit son point passer seul à la ligne suivante (« vers
     +∞ » puis « . Mais… », idée de la notion « croissances comparées » de Limites de
@@ -671,7 +671,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     `lib/typographie`). Même famille : un intervalle coupé après son crochet (« ]− » en fin de
     ligne, « ∞ ; 0[ » sur la suivante), vu dans le rappel `l-primitives-equations-differentielles-002`
     à 1280 px.
-    Fait le 2026-12-07 (PR des corrections d'affichage) : la ponctuation qui suit une formule (. , ) …) passe dans la formule (`\text{…}`, même boîte que le dernier symbole) ; une formule courte (≤ 20 caractères, ex. un intervalle) est mise entre accolades et ne se coupe plus ; tests ajoutés.
+    Fait le 2026-12-07 (PR des corrections d'affichage, #142) : la ponctuation qui suit une formule (. , ) …) passe dans la formule (`\text{…}`, même boîte que le dernier symbole) ; une formule courte (≤ 20 caractères, ex. un intervalle) est mise entre accolades et ne se coupe plus ; tests ajoutés.
   - [x] Continuité et théorème des valeurs intermédiaires : le cours — 4 notions (priorités
     mesurées sur 103 sujets : théorème des valeurs intermédiaires et limite d'une suite
     uₙ₊₁ = f(uₙ) incontournables, 73 % et 53 % ; fonction continue fréquent, relevée d'un cran
@@ -700,14 +700,14 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     la justification habituelle… » (déjà dans le « retenir » 013) ; `l-continuite-061`
     (méthode réciproque et contraposée) s'intercale entre la propriété 007 et son exemple
     008 : la déplacer entre 010 et 011, et mettre sa dernière étape à l'impératif.
-    Fait le 2026-12-07 (PR des petites retouches) : six détails du cours polis, figure de la méthode de Newton ; relu PASS.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : six détails du cours polis, figure de la méthode de Newton ; relu PASS.
   - [x] Polir les exercices de Continuité — non bloquants laissés ouverts : dans tb-003 q6 et
     tb-002 q8b, « rang », « a » et « n » restent en texte simple (« dépasse a » se lit
     d'abord comme le verbe avoir) ; dans la marche Comprendre, les exercices de la notion
     « fonction continue » (x-007, x-008) viennent après ceux des notions ★★★ (ordre gardé :
     la charte met la priorité d'abord). Rapports : relecture tour 3 et élève-testeur,
     session du 2026-10-13.
-    Fait le 2026-12-07 (PR des petites retouches) : exercices et type bac polis ; relu PASS.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : exercices et type bac polis ; relu PASS.
   - [ ] Une animation « escalier » pour voir une suite uₙ₊₁ = f(uₙ) aller vers le point où la
     courbe coupe la droite y = x — souhait de l'auteur du cours de Continuité (notion
     « limite d'une suite », figure fixe `suite-escalier.svg` en attendant) ; à faire quand les
@@ -729,7 +729,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     la définition de la convexité l-…-033 ; un exemple qui associe f, f' et f'' à leurs
     courbes (attendu du bac, seulement en marche 3 aujourd'hui) ; un exemple de tangente au
     bord de l'intervalle (x-030 q4).
-    Fait le 2026-12-07 (PR des petites retouches) : « réciproque » remplacé par l'hypothèse du tableau de signes (061, 073, 072, carte du mémo), définition 033 au sens large, nouvel exemple « associer f, f', f'' à leurs courbes » (075 figure, 076, vérifie 077), tangente au bord (045, 060) ; relu PASS. Non bloquants : 077 s'appuie sur « g décroît ⇒ g' ≤ 0 » (acquis de première à nommer) ; la vue simplifiée de la carte point-inflexion omet l'hypothèse ; 076 à 123 mots.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : « réciproque » remplacé par l'hypothèse du tableau de signes (061, 073, 072, carte du mémo), définition 033 au sens large, nouvel exemple « associer f, f', f'' à leurs courbes » (075 figure, 076, vérifie 077), tangente au bord (045, 060) ; relu PASS. Non bloquants : 077 s'appuie sur « g décroît ⇒ g' ≤ 0 » (acquis de première à nommer) ; la vue simplifiée de la carte point-inflexion omet l'hypothèse ; 076 à 123 mots.
   - [ ] Une animation « tangente qui glisse » le long d'une courbe : elle reste d'un côté
     tant que la courbe est convexe ou concave, et la traverse au point d'inflexion — souhait
     de l'auteur du cours de Dérivation et convexité ; à faire quand les figures animées
@@ -744,7 +744,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     inflexion-borne ; x-033 q4, l'indice 2 parle d'un tableau de signes alors que la q3 est
     un QCM. Et un exercice de marche S'entraîner où l'on lit la convexité sur la courbe de f'
     (demandé par tb-001 A.2, aucun exercice ne l'entraîne) — il faut une figure.
-    Fait le 2026-12-07 (PR des petites retouches) : tb-001 B.5.c, question éclair inflexion-borne, x-033 q4, nouvel exercice x-038 « lire la convexité sur la courbe de f' » avec figure ; relu PASS. Non bloquant : indices de x-038 q3 et q4 très proches de la réponse.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : tb-001 B.5.c, question éclair inflexion-borne, x-033 q4, nouvel exercice x-038 « lire la convexité sur la courbe de f' » avec figure ; relu PASS. Non bloquant : indices de x-038 q3 et q4 très proches de la réponse.
   - [x] Vecteurs, droites et plans de l'espace : le cours — fait le 2026-10-15 : 6 notions
     (priorités mesurées sur 103 sujets, aucune ★★★ : droites et vecteurs colinéaires 49 %,
     positions relatives 48 %, bases et repères 33 %, démontrer un alignement / parallélisme /
@@ -767,7 +767,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     la figure des plans BDE et CFH (x-029) ; formulation du complément barycentre
     (`l-vecteurs-espace-013`) ; étape 5 de la méthode `l-vecteurs-espace-066` longue ;
     x-008 q2 pourrait se passer de la base (piste du relecteur, à relire si appliquée).
-    Fait le 2026-12-07 (PR des petites retouches) : complément barycentre 013, étape 5 de 066 raccourcie, étiquette P de la figure de x-029, x-008 q2 sans la base ; relu PASS.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : complément barycentre 013, étape 5 de 066 raccourcie, étiquette P de la figure de x-029, x-008 q2 sans la base ; relu PASS.
   - [x] Vecteurs de l'espace : remettre dans le type bac les questions retirées des sujets
     adaptés, quand « Orthogonalité et distances » et « Représentations paramétriques et
     équations cartésiennes » seront écrits (notes `adaptation` de
@@ -798,13 +798,13 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     d'intervalles » à l'étape 5 de la méthode `l-logarithme-007` ; le passage à l'inverse
     (x-012 q1) n'est pas montré dans le cours ; pas de « vérifie » après la concavité
     (`l-logarithme-051`, plafond de la notion atteint).
-    Fait le 2026-12-07 (PR des petites retouches) : cours 083, 007, 066 (passage à l'inverse), attendusBac de f et h avec leur définition (annales alignées), x-007 q2, renvois x-002/x-012/x-015, figures (ln droit, pointillé, tangentes, étiquette P) ; relu PASS au 3e tour. Non bloquants : 066 à 128 mots et ne redit plus « limite de ln en b = ln b » (posé en 059/068) ; chiffres en italique dans deux figures ; l'attendusBac de Nouvelle-Calédonie 2025 J2 cite f sans la définir (PDF APMEP introuvable).
+    Fait le 2026-12-07 (PR des petites retouches, #141) : cours 083, 007, 066 (passage à l'inverse), attendusBac de f et h avec leur définition (annales alignées), x-007 q2, renvois x-002/x-012/x-015, figures (ln droit, pointillé, tangentes, étiquette P) ; relu PASS au 3e tour. Non bloquants : 066 à 128 mots et ne redit plus « limite de ln en b = ln b » (posé en 059/068) ; chiffres en italique dans deux figures ; l'attendusBac de Nouvelle-Calédonie 2025 J2 cite f sans la définir (PDF APMEP introuvable).
   - [x] Les QCM des cours de Continuité, Dérivation et convexité ont toujours la bonne
     réponse en premier — le composant ne mélange pas les choix ; relevé par le relecteur du
     logarithme (dont les auteurs ont réparti les positions à la main). Mélanger les choix à
     l'affichage, avec une graine stable par question (session d'interface), ou réordonner
     les choix de ces deux chapitres.
-    Fait le 2026-12-07 (PR des corrections d'affichage) : mélange à l'affichage avec une graine stable par question, pour tous les QCM de terminale (voir l'item « La bonne réponse des QCM… »).
+    Fait le 2026-12-07 (PR des corrections d'affichage, #142) : mélange à l'affichage avec une graine stable par question, pour tous les QCM de terminale (voir l'item « La bonne réponse des QCM… »).
   - [x] Orthogonalité et distances dans l'espace : le cours — fait le 2026-10-16 (PR #129) : 5 notions
     (priorités mesurées sur 103 sujets : repère orthonormé 95 %, vecteur normal 91 %,
     projeté et distance 69 %, longueurs, aires et volumes 53 % → ★★★ ; produit scalaire 10 %
@@ -836,11 +836,11 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     (`cube-diagonale-ec.svg`) ; marques d'angle droit en O serrées (`tetraedre-oabc.svg`) ;
     le titre de la notion « Longueurs, angles, aires et volumes » annonce des angles traités
     en notion 2 ; quelques phrases de plus de 25 mots (058, 071, 020).
-    Fait le 2026-12-07 (PR des petites retouches) : exemples ajoutés dans des exemples existants (‖k·u⃗‖, polarisation en 1/4, produit 3 × 3, droite contenue dans un plan), conséquence u⃗·n⃗ = 0 (043), légendes 079/080, titre « Aires et volumes », figures cube-diagonale-ec et tetraedre-oabc, phrases coupées ; relu PASS. Non bloquants : 071 reste à 131 mots ; la légende 079 parle d'un point C absent de 044.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : exemples ajoutés dans des exemples existants (‖k·u⃗‖, polarisation en 1/4, produit 3 × 3, droite contenue dans un plan), conséquence u⃗·n⃗ = 0 (043), légendes 079/080, titre « Aires et volumes », figures cube-diagonale-ec et tetraedre-oabc, phrases coupées ; relu PASS. Non bloquants : 071 reste à 131 mots ; la légende 079 parle d'un point C absent de 044.
   - [x] Orthogonalité, petites retouches des exercices — non bloquants du relecteur au
     tour 2 : le 2e indice de x-016 q3 tranche presque le vrai-faux (faire calculer 𝓑 × h
     avec les deux bases) ; le 2e indice de x-011 q1 et q2 désigne le bon choix.
-    Fait le 2026-12-07 (PR des petites retouches) : indices de x-016 q3 et x-011 q1/q2 rendus neutres ; relu PASS.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : indices de x-016 q3 et x-011 q1/q2 rendus neutres ; relu PASS.
   - [x] Orthogonalité : remettre dans le type bac les questions retirées des sujets adaptés
     (équation cartésienne, représentation paramétrique, intersection), quand « Représentations
     paramétriques et équations cartésiennes » sera écrit (notes `adaptation` de
@@ -873,7 +873,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     « soit t = 2 » ; pas de renvoi en tb-002 q4 (conversion d'unités) ; « tangente » non
     défini en x-032 q4 (marche 3). Gênes de l'élève-testeur : pas de carte de mémo « base et
     coordonnées » (plafond de 2 cartes atteint).
-    Fait le 2026-12-07 (PR des petites retouches) : critère de parallélisme sorti dans un bloc à lui (069), « repère orthonormé », x-013 q2, « tangente » défini en x-032 q4, indice de conversion en tb-002 q4 ; relu PASS après correction de x-032 q4.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : critère de parallélisme sorti dans un bloc à lui (069), « repère orthonormé », x-013 q2, « tangente » défini en x-032 q4, indice de conversion en tb-002 q4 ; relu PASS après correction de x-032 q4.
   - [ ] Une animation pour voir une droite percer un plan selon la valeur du paramètre t —
     souhait de l'auteur du cours d'Équations de l'espace ; à faire quand les figures animées
     existeront.
@@ -913,7 +913,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     probabilités (piège signalé, laissé) ; pas de « vérifie » après l'exemple d'optimisation
     `-067` (plafond de la notion atteint). Écart de quota accepté : 3 exercices Approfondir
     sur la notion « loi binomiale » (plafond indicatif 2).
-    Fait le 2026-12-07 (PR des petites retouches) : x-028 et x-035 q3 avec la fonction coef_binomial du cours (marche sur calculatrice), question éclair « sans remise », -026 limité à [0 ; p[, quatre blocs sous 120 mots ; relu PASS. Laissés : tb-001 et 0,98, pas de vérifie après -067, 3 Approfondir.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : x-028 et x-035 q3 avec la fonction coef_binomial du cours (marche sur calculatrice), question éclair « sans remise », -026 limité à [0 ; p[, quatre blocs sous 120 mots ; relu PASS. Laissés : tb-001 et 0,98, pas de vérifie après -067, 3 Approfondir.
   - [ ] Vérifier sur de vraies calculatrices les touches indiquées pour la loi binomiale —
     chemins TI (binomFdp, binomFRép, table), Casio (BINOMIAL ou BINM, Lower/Upper selon le
     modèle) et NumWorks (application Probabilités) dans `l-loi-binomiale-050`, `-052`,
@@ -954,7 +954,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     « sens » au lieu de « stricte ou large », `revoir` vers `-025` plutôt que `-026` ; les
     touches du mode radian (`-010`) sont écrites de mémoire, jugées plausibles mais jamais
     essayées sur une calculatrice.
-    Fait le 2026-12-07 (PR des petites retouches) : « des bornes », exemple sin(x) < 1/2 dans 025, retenir 029 raccourci, x-004 q2 ; relu PASS. Reste : touches du mode radian jamais essayées sur une calculatrice.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : « des bornes », exemple sin(x) < 1/2 dans 025, retenir 029 raccourci, x-004 q2 ; relu PASS. Reste : touches du mode radian jamais essayées sur une calculatrice.
   - [ ] Une animation « point sur le cercle ↔ point sur la courbe » pour sinus et cosinus —
     souhait de l'auteur du cours ; à faire quand les figures animées existeront.
   - [x] Remettre dans les types bac de Sinus et cosinus les questions retirées des sujets
@@ -992,7 +992,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     son exemple 067 (le placer après 067) ; x-031 q2, le 3e indice désigne presque la bonne
     courbe ; x-031, la lettre F désigne d'abord une primitive quelconque, puis une primitive
     précise.
-    Fait le 2026-12-07 (PR des petites retouches) : cours et exercices polis (indice de x-031) ; relu PASS.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : cours et exercices polis (indice de x-031) ; relu PASS.
   - [x] Recompter ce qui tombe au bac pour l'équation y' = ay + f — dans
     `content/terminale/maths/annales.json`, les sessions 2022-2023 excluent les lignes
     `bo-m-primitives-03`, `-05` et `-08` mais pas `-06`, `-09` ni `-10`, alors qu'aucun sujet
@@ -1000,7 +1000,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     comptées sur 103 sujets au lieu de 63.
     À confier à `annales-indexeur`, puis relancer `frequences-annales.mjs` et recopier les
     chiffres dans `notions.json` (priorités inchangées d'après l'architecte).
-    Fait le 2026-12-07 (PR des petites retouches) : recompté : 22 sujets sur 63 (Euler, bo-m-primitives-10, exclu en 2022-2023 ; s'il était gardé, y' = ay + b tomberait à 17/103).
+    Fait le 2026-12-07 (PR des petites retouches, #141) : recompté : 22 sujets sur 63 (Euler, bo-m-primitives-10, exclu en 2022-2023 ; s'il était gardé, y' = ay + b tomberait à 17/103).
   - [x] Calcul intégral : le cours — fait le 2026-10-29 : 6 notions au lieu des 5
     proposées (« propriétés » coupées en deux : encadrer une intégrale, puis aire entre deux
     courbes et valeur moyenne), priorités mesurées sur 51 sujets (calcul par primitive 84 %,
@@ -1018,7 +1018,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     lit pas sur les formules ; légende de 004 sans la formule du bac « délimité par la
     courbe, l'axe et les droites x = a, x = b » ; aucun « vérifie » sur la règle
     « aire = −∫f » (091) ; deux phrases de plus de 25 mots (005 e, carte de l'aire).
-    Fait le 2026-12-07 (PR des petites retouches) : cours poli (crochet, 094, 005 d, 017, légende 004, nouveau vérifie 095), carte de Chasles coupée en deux phrases ; relu PASS.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : cours poli (crochet, 094, 005 d, 017, légende 004, nouveau vérifie 095), carte de Chasles coupée en deux phrases ; relu PASS.
   - [ ] Deux animations pour le calcul intégral — souhait de l'auteur du cours : un curseur
     sur n qui resserre les rectangles sous la courbe, et un point mobile qui fait grandir
     l'aire F(x) ; à faire quand les figures animées existeront.
@@ -1034,7 +1034,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     (relecture du tour 3, 2026-10-30) : x-027 q3, choix 4, « la méthode » → « la méthode
     d'intégration par parties » ; tb-001 A.3, écrire « strictement croissante » ; tb-001
     C.2 reprend l'exemple `l-integration-072` du cours (question du vrai sujet, gardée).
-    Fait le 2026-12-07 (PR des petites retouches) : x-027 q3 et tb-001 A.3 ; relu PASS.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : x-027 q3 et tb-001 A.3 ; relu PASS.
   - [ ] Une erreur technique sur la page « Type bac » : un lien est placé dans un autre lien
     (avertissement React `validateDOMNesting` : `<a>` dans `<a>`, relevé par
     `controle-rendu.mjs` sur derivation-convexite, premier type bac avec un lien de source
@@ -1060,13 +1060,13 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     d'égalité dans x-036 q3 ; cours 015 « deux dés à quatre faces », 039 dire d'où vient
     le calcul exact, 041 « constater qu'il est proche de σ/√n ». Rapports : relecture
     exercices tour 2, cours tour 3, session du 2026-11-02.
-    Fait le 2026-12-07 (PR des petites retouches) : cours 014, 015, 039, 041, 051, 063, exercices x-026, x-027, x-034, x-036, question éclair loi des grands nombres ; relu PASS après correction.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : cours 014, 015, 039, 041, 051, 063, exercices x-026, x-027, x-034, x-036, question éclair loi des grands nombres ; relu PASS après correction.
   - [x] Montrer dans le cours de Sommes de variables aléatoires trois gestes que seuls les
     indices expliquent — gênes de l'élève-testeur : un événement d'un seul côté
     (X ≥ 191) ramené à un écart (méthode `l-…-051`), la résolution de l'inéquation en δ,
     la variance nulle d'une constante ; et un exercice de marche 2 sur le geste
     « M ≥ 0 donc (M < 5) = (−1 < M < 5) » demandé dans tb-004 q2b.
-    Fait le 2026-12-07 (PR des petites retouches) : les trois gestes montrés dans le cours (051, 039, 063), nouvel exercice x-037 sur le geste « X ≥ 0 », lui aussi montré dans 051 ; relu PASS après correction.
+    Fait le 2026-12-07 (PR des petites retouches, #141) : les trois gestes montrés dans le cours (051, 039, 063), nouvel exercice x-037 sur le geste « X ≥ 0 », lui aussi montré dans 051 ; relu PASS après correction.
   - [ ] (P3) Proposer les sujets de bac complets dans le chapitre où tout a été vu — les
     questions retirées des sujets adaptés (Récurrence, Dénombrement pour la loi binomiale,
     Vecteurs, Orthogonalité, Loi binomiale, Sinus et cosinus) ne peuvent pas revenir dans leur
@@ -1083,7 +1083,7 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     relevé par le relecteur : 26 QCM sur 35 dans Sommes de variables aléatoires (Continuité
     100 %, Calcul intégral 86 %) ; l'interface ne mélange pas les choix. Mélanger à
     l'affichage (session d'interface), voir aussi l'item des QCM de Continuité ci-dessus.
-    Fait le 2026-12-07 (PR des corrections d'affichage) : les QCM de terminale mélangent leurs choix à l'affichage (`ordreDesChoix`, stable par question ; la correction suit la lettre affichée) ; ordre d'origine gardé quand la correction cite une lettre (« la proposition B ») ou qu'un choix renvoie aux autres. Les QCM de première mélangeaient déjà (`QcmRunner`).
+    Fait le 2026-12-07 (PR des corrections d'affichage, #142) : les QCM de terminale mélangent leurs choix à l'affichage (`ordreDesChoix`, stable par question ; la correction suit la lettre affichée) ; ordre d'origine gardé quand la correction cite une lettre (« la proposition B ») ou qu'un choix renvoie aux autres. Les QCM de première mélangeaient déjà (`QcmRunner`).
 - [x] (P2) Compter ce qui tombe vraiment au bac de maths — `annales-indexeur` sur les sujets
   2021-2026 **de tous les lieux d'examen** (métropole, centres étrangers, Amérique du Nord et
   du Sud, Asie, Polynésie, Nouvelle-Calédonie, Antilles-Guyane, La Réunion, sujets de secours
