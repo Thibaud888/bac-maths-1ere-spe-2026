@@ -120,7 +120,7 @@
       {
         "id": "q4",
         "label": "4.",
-        "enonce": "Le constructeur avait d'abord envisagé une boucle parfaitement circulaire, de rayon $10\\ \\mathrm{m}$ en tous points. Cette boucle respecterait-elle l'exigence du document 2 pendant le lancement, sur la portion rectiligne, au sommet $S$ et au point $B$ ? Si ce n'est pas le cas, déterminer la valeur minimale du rayon $R_B$ à donner à l'arc du bas de la boucle.\n\nLe candidat est invité à prendre des initiatives et à présenter la démarche suivie, même si elle n'a pas abouti.",
+        "enonce": "Le constructeur avait d'abord envisagé une boucle parfaitement circulaire, de rayon $10\\ \\mathrm{m}$ en tous points. En supposant que les vitesses en $B$ et en $S$ restent celles du document 1, cette boucle respecterait-elle l'exigence du document 2 pendant le lancement, sur la portion rectiligne, au sommet $S$ et au point $B$ ? Si ce n'est pas le cas, déterminer la valeur minimale du rayon $R_B$ à donner à l'arc du bas de la boucle.\n\nLe candidat est invité à prendre des initiatives et à présenter la démarche suivie, même si elle n'a pas abouti.",
         "points": 1.25,
         "revoir": "l-mouvement-034",
         "indices": [
@@ -244,7 +244,7 @@
             "revoir": "l-mouvement-049",
             "indices": [
               "Compare les lignes A et B aux expressions du cours : par quelle durée faut-il diviser quand on utilise les positions, ou les vitesses, d'indices $i - 1$ et $i + 1$ ?",
-              "Une division par $\\tau$ au lieu de $2\\tau$ double le résultat. Compte combien de fois cette erreur intervient avant que le programme obtienne ax."
+              "Une division par $\\tau$ au lieu de $2\\tau$ double le résultat. Compte combien de fois cette erreur intervient avant que le programme obtienne $\\texttt{ax}$."
             ],
             "attenduCorrecteur": "- Erreur identifiée : les lignes A et B divisent par $\\tau$, alors que les positions (ou les vitesses) d'indices $i - 1$ et $i + 1$ sont séparées de $2\\tau$ : 0,25 pt.\n- Ligne A : vitesses deux fois trop grandes : 0,25 pt.\n- Ligne B : différence de vitesses déjà doublée, divisée par une durée deux fois trop petite ; facteur $2 \\times 2 = 4$ : 0,25 pt.",
             "solution": "Les positions $M_{i-1}$ et $M_{i+1}$ sont séparées de deux intervalles, soit $2\\tau$. Or la ligne A divise $x_{i+1} - x_{i-1}$ par $\\tau$ : chaque vitesse calculée est deux fois trop grande, par exemple $4{,}60\\ \\mathrm{m \\cdot s^{-1}}$ au lieu de $2{,}30\\ \\mathrm{m \\cdot s^{-1}}$ en $M_1$.\n\nLa ligne B commet la même erreur : elle divise par $\\tau$ la différence de deux vitesses séparées de $2\\tau$. Cette différence, déjà deux fois trop grande, est divisée par une durée deux fois trop petite : le résultat est multiplié par $2 \\times 2 = 4$.\n\nOn obtient ainsi $4 \\times (-0{,}10) = -0{,}40\\ \\mathrm{m \\cdot s^{-2}}$ : c'est le $-0{,}4$ affiché par le programme."
@@ -259,8 +259,8 @@
               "Dans le programme du cours « Représenter les vecteurs accélération avec Python », regarde par quoi sont divisées les différences.",
               "Une flèche part du point $(x_i\\,;\\,0)$ et ses deux coordonnées valent $10 \\times a_x$ et $0$, en mètres sur le graphique."
             ],
-            "attenduCorrecteur": "- Correction : diviser par $2\\tau$ aux lignes A et B, en écrivant (2 * tau) entre parenthèses : 0,25 pt.\n- Flèches en $M_2$ et en $M_3$ : horizontales, vers les $x$ décroissants (sens opposé au mouvement), longues de $10 \\times 0{,}10 = 1{,}0\\ \\mathrm{m}$ sur le graphique, identiques, donc vecteur accélération constant : 0,25 pt.",
-            "solution": "Aux lignes A et B, il faut diviser par $2\\tau$, c'est-à-dire écrire (2 * tau) à la place de tau. Les parenthèses sont indispensables : sans elles, Python diviserait par 2, puis multiplierait par tau.\n\nLe programme corrigé affiche $a_x = -0{,}1\\ \\mathrm{m \\cdot s^{-2}}$ en $M_2$ et en $M_3$. Il trace en chacun de ces points une flèche :\n\n- qui part de la position de la pierre, $x_2 = 4{,}60\\ \\mathrm{m}$ ou $x_3 = 6{,}75\\ \\mathrm{m}$ ;\n- horizontale, car sa seconde coordonnée est nulle ;\n- orientée vers les $x$ décroissants, c'est-à-dire dans le sens opposé au mouvement, car $a_x < 0$ ;\n- longue de $10 \\times 0{,}10 = 1{,}0\\ \\mathrm{m}$ sur le graphique.\n\nLes deux flèches sont identiques : elles représentent un vecteur accélération constant, opposé au mouvement."
+            "attenduCorrecteur": "- Correction : diviser par $2\\tau$ aux lignes A et B, en écrivant $\\texttt{(2 * tau)}$ entre parenthèses : 0,25 pt.\n- Flèches en $M_2$ et en $M_3$ : horizontales, vers les $x$ décroissants (sens opposé au mouvement), longues de $10 \\times 0{,}10 = 1{,}0\\ \\mathrm{m}$ sur le graphique, identiques, donc vecteur accélération constant : 0,25 pt.",
+            "solution": "Aux lignes A et B, il faut diviser par $2\\tau$, c'est-à-dire écrire $\\texttt{(2 * tau)}$ à la place de $\\texttt{tau}$. Les parenthèses sont indispensables : sans elles, Python diviserait par 2, puis multiplierait par $\\texttt{tau}$.\n\nLe programme corrigé affiche $a_x = -0{,}1\\ \\mathrm{m \\cdot s^{-2}}$ en $M_2$ et en $M_3$. Il trace en chacun de ces points une flèche :\n\n- qui part de la position de la pierre, $x_2 = 4{,}60\\ \\mathrm{m}$ ou $x_3 = 6{,}75\\ \\mathrm{m}$ ;\n- horizontale, car sa seconde coordonnée est nulle ;\n- orientée vers les $x$ décroissants, c'est-à-dire dans le sens opposé au mouvement, car $a_x < 0$ ;\n- longue de $10 \\times 0{,}10 = 1{,}0\\ \\mathrm{m}$ sur le graphique.\n\nLes deux flèches sont identiques : elles représentent un vecteur accélération constant, opposé au mouvement."
           }
         ]
       },
@@ -375,7 +375,7 @@
           {
             "id": "q2a",
             "label": "a)",
-            "enonce": "Établir les expressions des coordonnées $a_t(t)$ et $a_n(t)$ du vecteur accélération de $M$ dans le repère de Frenet pendant le dernier tour.",
+            "enonce": "Établir les expressions des coordonnées $a_t(t)$ et $a_n(t)$ du vecteur accélération de $M$ dans le repère de Frenet pendant le dernier tour, puis interpréter le signe de $a_t$ et l'évolution de $a_n$ au cours du tour.",
             "points": 0.75,
             "revoir": "l-mouvement-031",
             "indices": [
@@ -388,7 +388,7 @@
           {
             "id": "q2b",
             "label": "b)",
-            "enonce": "Calculer la valeur de la vitesse de $M$ à l'instant du lâcher, puis montrer qu'à cet instant $a_n \\approx 3{,}9 \\times 10^2\\ \\mathrm{m \\cdot s^{-2}}$. Calculer la valeur $a$ de l'accélération, comparer $a_t$ et $a_n$, puis décrire l'orientation du vecteur accélération au lâcher.",
+            "enonce": "Calculer la valeur de la vitesse de $M$ à l'instant du lâcher, puis montrer qu'à cet instant $a_n \\approx 3{,}9 \\times 10^2\\ \\mathrm{m \\cdot s^{-2}}$. Calculer la valeur $a$ de l'accélération et la comparer à celle de l'accélération d'un objet en chute libre. Comparer enfin $a_t$ et $a_n$, puis décrire l'orientation du vecteur accélération au lâcher.",
             "points": 1,
             "revoir": "l-mouvement-036",
             "indices": [
@@ -403,21 +403,21 @@
       {
         "id": "q3",
         "label": "3.",
-        "enonce": "On étudie le lâcher. On admet qu'à l'instant du lâcher, la valeur de la vitesse de $M$ est $v = 28{,}0\\ \\mathrm{m \\cdot s^{-1}}$.",
+        "enonce": "On étudie le lâcher. On admet qu'à l'instant du lâcher, la valeur de la vitesse de $M$ est $v = 28{,}0\\ \\mathrm{m \\cdot s^{-1}}$ et que, dans le repère de Frenet, $a_t = 12{,}0\\ \\mathrm{m \\cdot s^{-2}}$ et $a_n \\approx 3{,}9 \\times 10^2\\ \\mathrm{m \\cdot s^{-2}}$.",
         "points": 1.75,
         "sousQuestions": [
           {
             "id": "q3a",
             "label": "a)",
-            "enonce": "Au point $L$, exprimer les vecteurs $\\vec{u}_t$ et $\\vec{u}_n$ du repère de Frenet en fonction de $\\vec{i}$ et de $\\vec{j}$. En déduire les coordonnées des vecteurs vitesse et accélération de $M$ dans le repère $(O\\,;\\,\\vec{i},\\,\\vec{j})$ à l'instant du lâcher. Le marteau part-il vers le secteur de chute ?",
+            "enonce": "Représenter sur un schéma vu de dessus le cercle, son centre $O$, le point $L$, le sens de rotation et les vecteurs $\\vec{u}_t$ et $\\vec{u}_n$ du repère de Frenet en $L$. Y représenter, sans souci d'échelle, le vecteur vitesse et le vecteur accélération de $M$ à l'instant du lâcher, puis donner leur direction et leur sens. Le marteau part-il vers le secteur de chute ?",
             "points": 1.25,
             "revoir": "l-mouvement-030",
             "indices": [
-              "Fais un schéma vu de dessus : le cercle, le point $L$ et le sens de rotation. En $L$, $\\vec{u}_n$ pointe vers le centre, et $\\vec{u}_t$ est tangent au cercle, dans le sens du mouvement.",
-              "En $L$, le rayon $LO$ est parallèle à l'un des axes : cherche lequel, et dans quel sens on va de $L$ vers $O$. Pour $\\vec{u}_t$, imagine une aiguille qui tourne à l'envers : de quel côté part le point le plus bas du cercle ?"
+              "Inspire-toi de la figure « Le repère de Frenet » du cours : en $L$, $\\vec{u}_n$ pointe vers le centre $O$, et $\\vec{u}_t$ est tangent au cercle, dans le sens du mouvement. Dans le sens inverse des aiguilles d'une montre, de quel côté part le point le plus bas du cercle ?",
+              "Le vecteur vitesse est porté par $\\vec{u}_t$. Le vecteur accélération est la somme des composantes $a_t\\,\\vec{u}_t$ et $a_n\\,\\vec{u}_n$ : compare leurs valeurs pour savoir vers où il penche."
             ],
-            "attenduCorrecteur": "- $\\vec{u}_n = \\vec{j}$ (de $L$ vers $O$) et $\\vec{u}_t = \\vec{i}$ (tangent, dans le sens inverse des aiguilles d'une montre), justifiés par un schéma ou une phrase : 0,5 pt.\n- $\\vec{v} = v\\,\\vec{u}_t$ : $v_x = 28{,}0\\ \\mathrm{m \\cdot s^{-1}}$ et $v_y = 0$ : 0,25 pt.\n- $\\vec{a} = a_t\\,\\vec{u}_t + a_n\\,\\vec{u}_n$ : $a_x = 12{,}0\\ \\mathrm{m \\cdot s^{-2}}$ et $a_y \\approx 3{,}9 \\times 10^2\\ \\mathrm{m \\cdot s^{-2}}$ : 0,25 pt.\n- Conclusion : $\\vec{v}$, tangent à la trajectoire, a la direction et le sens de $\\vec{i}$ ; le marteau part vers le secteur de chute : 0,25 pt.",
-            "solution": "Vu de dessus, $L(0\\,;\\,-R)$ est le point le plus bas du cercle.\n\n- $\\vec{u}_n$ est dirigé de $L$ vers le centre $O$, c'est-à-dire vers le haut de la vue : $\\vec{u}_n = \\vec{j}$.\n- $\\vec{u}_t$ est tangent au cercle en $L$, donc perpendiculaire au rayon $OL$ : il est parallèle à $\\vec{i}$. Dans le sens inverse des aiguilles d'une montre, le point le plus bas du cercle se déplace vers la droite : $\\vec{u}_t = \\vec{i}$.\n\nÀ l'instant du lâcher :\n\n$$\\vec{v} = v\\,\\vec{u}_t = 28{,}0\\,\\vec{i} \\quad \\text{soit} \\quad v_x = 28{,}0\\ \\mathrm{m \\cdot s^{-1}} \\ \\text{et} \\ v_y = 0$$\n\n$$\\vec{a} = a_t\\,\\vec{u}_t + a_n\\,\\vec{u}_n = 12{,}0\\,\\vec{i} + 392\\,\\vec{j} \\quad \\text{soit} \\quad a_x = 12{,}0\\ \\mathrm{m \\cdot s^{-2}} \\ \\text{et} \\ a_y \\approx 3{,}9 \\times 10^2\\ \\mathrm{m \\cdot s^{-2}}$$\n\nAu lâcher, le vecteur vitesse est tangent à la trajectoire, dans la direction et le sens de $\\vec{i}$ : le marteau part vers le secteur de chute."
+            "attenduCorrecteur": "- Schéma : cercle, $O$, $L$ au point le plus bas de la vue, sens de rotation ; en $L$, $\\vec{u}_t$ tangent au cercle vers la droite de la vue (sens du mouvement) et $\\vec{u}_n$ vers $O$, vers le haut de la vue : 0,5 pt.\n- Vecteur vitesse : $\\vec{v} = v\\,\\vec{u}_t$, tangent au cercle, horizontal sur la vue, orienté vers la droite, c'est-à-dire dans le sens de $\\vec{i}$ : 0,25 pt.\n- Vecteur accélération : $\\vec{a} = a_t\\,\\vec{u}_t + a_n\\,\\vec{u}_n$ avec $a_n$ bien plus grande que $a_t$ ; dirigé presque vers $O$ (vers le haut de la vue), très légèrement incliné vers l'avant : 0,25 pt.\n- Conclusion : le vecteur vitesse au lâcher a la direction et le sens de $\\vec{i}$ ; le marteau part vers le secteur de chute : 0,25 pt.",
+            "solution": "**Schéma.** Vu de dessus, on trace le cercle de centre $O$ et on place $L(0\\,;\\,-R)$, le point le plus bas de la vue. Le sens de rotation est le sens inverse des aiguilles d'une montre : au point le plus bas, le point $M$ se déplace vers la droite de la vue.\n\n- $\\vec{u}_n$ part de $L$ et pointe vers le centre $O$ : vers le haut de la vue.\n- $\\vec{u}_t$ est tangent au cercle en $L$, donc perpendiculaire au rayon $OL$, et orienté dans le sens du mouvement : vers la droite de la vue.\n\n**Vecteur vitesse.** $\\vec{v} = v\\,\\vec{u}_t$ avec $v = 28{,}0\\ \\mathrm{m \\cdot s^{-1}}$ : on le trace à partir de $L$, porté par $\\vec{u}_t$. Il est horizontal sur la vue, orienté vers la droite : il a la direction et le sens de $\\vec{i}$.\n\n**Vecteur accélération.** $\\vec{a} = a_t\\,\\vec{u}_t + a_n\\,\\vec{u}_n$, avec $a_n \\approx 3{,}9 \\times 10^2\\ \\mathrm{m \\cdot s^{-2}}$, environ $30$ fois plus grande que $a_t = 12{,}0\\ \\mathrm{m \\cdot s^{-2}}$. On le trace à partir de $L$ : il pointe presque exactement vers $O$, vers le haut de la vue, très légèrement incliné vers la droite, c'est-à-dire vers l'avant, car $a_t > 0$.\n\n**Conclusion.** Au lâcher, le vecteur vitesse est tangent à la trajectoire, dans la direction et le sens de $\\vec{i}$ : le marteau part vers le secteur de chute."
           },
           {
             "id": "q3b",
