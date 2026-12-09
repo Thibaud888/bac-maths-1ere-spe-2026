@@ -875,13 +875,13 @@
           "pourquoiFaux": [
             "La boucle commence à $i = 1$ et s'arrête avant $n - 1 = 5$ : les positions $M_0$ et $M_5$ sont exclues, car il leur manque une voisine.",
             null,
-            "Une boucle for s'arrête avant sa borne de fin : $i$ ne prend pas la valeur $5$. Pour $M_5$, il faudrait $M_6$, qui n'existe pas.",
+            "Une boucle $\\texttt{for}$ s'arrête avant sa borne de fin : $i$ ne prend pas la valeur $5$. Pour $M_5$, il faudrait $M_6$, qui n'existe pas.",
             "C'est la seconde boucle, celle des accélérations."
           ]
         },
         "indices": [
-          "Ici $n = 6$ : la liste x contient les positions $M_0$ à $M_5$. Une boucle for i in range(a, b) donne à i les valeurs entières de a jusqu'à b − 1.",
-          "La première boucle est for i in range(1, n − 1), c'est-à-dire range(1, 5) ici. Écris les valeurs prises par i, en t'arrêtant avant 5."
+          "Ici $n = 6$ : la liste $\\texttt{x}$ contient les positions $M_0$ à $M_5$. Une boucle $\\texttt{for i in range(a, b)}$ donne à $\\texttt{i}$ les valeurs entières de $\\texttt{a}$ jusqu'à $\\texttt{b - 1}$.",
+          "La première boucle est $\\texttt{for i in range(1, n - 1)}$, c'est-à-dire $\\texttt{range(1, 5)}$ ici. Écris les valeurs prises par $\\texttt{i}$, en t'arrêtant avant $5$."
         ],
         "revoir": "l-mouvement-046",
         "solution": "Avec $n = 6$, la boucle donne à $i$ les valeurs $1$, $2$, $3$ et $4$ : le programme calcule les vitesses en $M_1$, $M_2$, $M_3$ et $M_4$. En $M_0$ et en $M_5$, l'une des deux positions voisines manque."
@@ -1067,8 +1067,8 @@
     "id": "x-mouvement-016",
     "chapitre": "mouvement",
     "niveau": 2,
-    "notions": ["n-mouvement-vecteurs"],
-    "capacites": ["bo-pc-mouvement-05", "bo-pc-mouvement-06", "bo-pc-mouvement-01", "bo-pc-mouvement-11"],
+    "notions": ["n-mouvement-vecteurs", "n-mouvement-rectiligne"],
+    "capacites": ["bo-pc-mouvement-05", "bo-pc-mouvement-06", "bo-pc-mouvement-01", "bo-pc-mouvement-03", "bo-pc-mouvement-11"],
     "titre": "Le départ d'un sprinter",
     "duree": 10,
     "calculatrice": false,
@@ -1138,8 +1138,9 @@
           "chiffresSignificatifs": 2
         },
         "indices": [
-          "Avant cette date, $a_x > 0$ et $v_x > 0$ : la vitesse augmente. Elle est donc maximale quand $a_x$ s'annule. Remplace $t$ par cette date dans $v_x(t)$.",
-          "$v_x(6{,}0) = -0{,}25 \\times 6{,}0^2 + 3{,}0 \\times 6{,}0$, avec $6{,}0^2 = 36$.",
+          "Pour savoir si la vitesse augmente avant cette date, compare les sens de $\\vec{a}$ et de $\\vec{v}$ : relis le piège sur les signes des coordonnées.",
+          "Pour $0 < t < 6{,}0\\ \\mathrm{s}$, $a_x > 0$ et $v_x > 0$ : $\\vec{a}$ et $\\vec{v}$ ont le même sens. Que fait la vitesse jusqu'à cette date ? Où atteint-elle donc sa plus grande valeur ?",
+          "Calcule $v_x(6{,}0) = -0{,}25 \\times 6{,}0^2 + 3{,}0 \\times 6{,}0$, avec $6{,}0^2 = 36$.",
           "$-0{,}25 \\times 36$, c'est le quart de $36$ avec un signe moins ; ajoute ensuite $3{,}0 \\times 6{,}0$."
         ],
         "revoir": "l-mouvement-026",
@@ -1740,7 +1741,7 @@
           "valeur": 9.8,
           "tolerance": 0.1,
           "unite": "\\mathrm{m \\cdot s^{-2}}",
-          "chiffresSignificatifs": 3
+          "chiffresSignificatifs": 2
         },
         "indices": [
           "En $M_3$, utilise les vitesses en $M_2$ et en $M_4$ : $a_{z,3} \\approx \\dfrac{v_{z,4} - v_{z,2}}{2\\tau}$.",
@@ -1748,12 +1749,12 @@
           "$2\\tau = 0{,}100\\ \\mathrm{s}$ : diviser par $0{,}100$ revient à multiplier par dix."
         ],
         "revoir": "l-mouvement-041",
-        "solution": "$a_{z,3} \\approx \\dfrac{v_{z,4} - v_{z,2}}{2\\tau} = \\dfrac{2{,}94 - 1{,}96}{0{,}100} = \\dfrac{0{,}98}{0{,}100} = 9{,}80\\ \\mathrm{m \\cdot s^{-2}}$."
+        "solution": "$a_{z,3} \\approx \\dfrac{v_{z,4} - v_{z,2}}{2\\tau} = \\dfrac{2{,}94 - 1{,}96}{0{,}100} = \\dfrac{0{,}98}{0{,}100} = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$. La différence $0{,}98$ n'a que deux chiffres significatifs : le résultat aussi."
       },
       {
         "id": "q5",
         "label": "5.",
-        "enonce": "On admet que l'accélération approchée a la même valeur en $M_2$, $M_3$, $M_4$ et $M_5$. Quelle est la nature du mouvement de la bille ? Décris son vecteur accélération.",
+        "enonce": "On admet que l'accélération approchée a la même valeur en $M_2$, $M_3$ et $M_4$, les seuls points où elle se calcule. Quelle est la nature du mouvement de la bille ? Décris son vecteur accélération.",
         "reponse": { "type": "redaction" },
         "indices": [
           "Deux questions à te poser : la trajectoire est-elle une droite ? L'accélération est-elle constante ?",
@@ -1761,7 +1762,7 @@
           "Le signe de $a_{z,3}$ et le sens de $\\vec{k}$ donnent le sens de $\\vec{a}$."
         ],
         "revoir": "l-mouvement-019",
-        "solution": "La trajectoire est verticale, donc rectiligne, et l'accélération approchée garde la même valeur : $\\vec{a}$ est constant et non nul. Le mouvement de la bille est rectiligne uniformément accéléré.\n\n$a_z > 0$ avec $\\vec{k}$ orienté vers le bas : le vecteur accélération est vertical, vers le bas, de valeur $9{,}80\\ \\mathrm{m \\cdot s^{-2}}$, celle d'un objet en chute libre. Il a le sens de $\\vec{v}$ : la bille va de plus en plus vite."
+        "solution": "La trajectoire est verticale, donc rectiligne, et l'accélération approchée garde la même valeur : $\\vec{a}$ est constant et non nul. Le mouvement de la bille est rectiligne uniformément accéléré.\n\n$a_z > 0$ avec $\\vec{k}$ orienté vers le bas : le vecteur accélération est vertical, vers le bas, de valeur $9{,}8\\ \\mathrm{m \\cdot s^{-2}}$, celle d'un objet en chute libre. Il a le sens de $\\vec{v}$ : la bille va de plus en plus vite."
       }
     ]
   },
@@ -1802,12 +1803,12 @@
           ]
         },
         "indices": [
-          "Regarde la ligne juste au-dessus, qui calcule vx[i] : la ligne à compléter fait le même calcul pour l'autre coordonnée.",
-          "vx[i] utilise les abscisses des positions voisines $M_{i-1}$ et $M_{i+1}$. Pour vy[i], il faut les ordonnées.",
+          "Regarde la ligne juste au-dessus, qui calcule $\\texttt{vx[i]}$ : la ligne à compléter fait le même calcul pour l'autre coordonnée.",
+          "$\\texttt{vx[i]}$ utilise les abscisses des positions voisines $M_{i-1}$ et $M_{i+1}$. Pour $\\texttt{vy[i]}$, il faut les ordonnées.",
           "Divise par la durée qui sépare $M_{i-1}$ de $M_{i+1}$ : combien d'intervalles $\\tau$ ?"
         ],
         "revoir": "l-mouvement-046",
-        "solution": "La vitesse approchée en $M_i$ utilise les deux positions qui l'encadrent, séparées de $2\\tau$ : $v_{y,i} \\approx \\dfrac{y_{i+1} - y_{i-1}}{2\\tau}$. La ligne complète s'écrit comme celle de vx[i], avec y à la place de x."
+        "solution": "La vitesse approchée en $M_i$ utilise les deux positions qui l'encadrent, séparées de $2\\tau$ : $v_{y,i} \\approx \\dfrac{y_{i+1} - y_{i-1}}{2\\tau}$. La ligne complète s'écrit comme celle de $\\texttt{vx[i]}$, avec $\\texttt{y}$ à la place de $\\texttt{x}$ : $\\texttt{vy[i] = (y[i + 1] - y[i - 1]) / (2 * tau)}$."
       },
       {
         "id": "q2",
@@ -1831,7 +1832,7 @@
         },
         "indices": [
           "Relis la fin de la définition « Vitesse et accélération approchées » : que se passe-t-il aux extrémités ?",
-          "La première boucle remplit vx et vy pour $i$ de $1$ à $n - 2$ ; aux indices $0$ et $n - 1$, il reste des zéros.",
+          "La première boucle remplit $\\texttt{vx}$ et $\\texttt{vy}$ pour $i$ de $1$ à $n - 2$ ; aux indices $0$ et $n - 1$, il reste des zéros.",
           "Pour $i = 1$, l'accélération utiliserait la vitesse d'indice $0$ : a-t-elle été calculée ?"
         ],
         "revoir": "l-mouvement-040",
@@ -1882,7 +1883,7 @@
     "duree": 15,
     "calculatrice": false,
     "ordre": 250,
-    "preambule": "Une bille roule sur un plan incliné, filmée de dessus. L'axe $(Ox)$ de l'image n'est pas parallèle à la pente. Les positions pointées toutes les $\\tau = 0{,}100\\ \\mathrm{s}$ sont :\n\n| point | $M_0$ | $M_1$ | $M_2$ | $M_3$ | $M_4$ |\n|---|---|---|---|---|---|\n| $x$ en $\\mathrm{cm}$ | $0{,}0$ | $8{,}6$ | $18{,}4$ | $29{,}4$ | $41{,}6$ |\n| $y$ en $\\mathrm{cm}$ | $0{,}0$ | $8{,}2$ | $14{,}8$ | $19{,}8$ | $23{,}2$ |",
+    "preambule": "Une bille est lancée de biais sur un plan incliné ; elle roule en suivant une trajectoire courbe, filmée de dessus. Sur l'image, l'axe $(Ox)$ est orienté vers la droite et l'axe $(Oy)$ vers le haut ; l'axe $(Ox)$ n'est pas parallèle à la pente. Les positions pointées toutes les $\\tau = 0{,}100\\ \\mathrm{s}$ sont :\n\n| point | $M_0$ | $M_1$ | $M_2$ | $M_3$ | $M_4$ |\n|---|---|---|---|---|---|\n| $x$ en $\\mathrm{cm}$ | $0{,}0$ | $8{,}6$ | $18{,}4$ | $29{,}4$ | $41{,}6$ |\n| $y$ en $\\mathrm{cm}$ | $0{,}0$ | $8{,}2$ | $14{,}8$ | $19{,}8$ | $23{,}2$ |",
     "questions": [
       {
         "id": "q1",
@@ -1973,7 +1974,7 @@
     "duree": 25,
     "calculatrice": true,
     "ordre": 260,
-    "preambule": "Un dragster est une voiture de course qui parcourt, départ arrêté, une piste rectiligne de $400\\ \\mathrm{m}$. Sur un axe $(O\\,;\\,\\vec{i})$ orienté dans le sens de la course, avec $O$ au départ et $t = 0$ au démarrage, une vidéo filmée depuis les tribunes donne ses positions, relevées grâce aux repères le long de la piste :\n\n| $t$ en $\\mathrm{s}$ | $0$ | $1{,}0$ | $2{,}0$ | $3{,}0$ | $4{,}0$ | $5{,}0$ |\n|---|---|---|---|---|---|---|\n| $x$ en $\\mathrm{m}$ | $0$ | $23{,}8$ | $85{,}3$ | $173{,}4$ | $280{,}2$ | $400{,}1$ |\n\nUn radar mesure sa vitesse sur la ligne d'arrivée : $450\\ \\mathrm{km \\cdot h^{-1}}$.\n\nUn spectateur propose un modèle simple : le mouvement serait rectiligne uniformément accéléré du départ à l'arrivée, atteinte en $5{,}0\\ \\mathrm{s}$. On veut tester ce modèle.",
+    "preambule": "Un dragster est une voiture de course qui parcourt, départ arrêté, une piste rectiligne de $400\\ \\mathrm{m}$. Sur un axe $(O\\,;\\,\\vec{i})$ orienté dans le sens de la course, avec $O$ au départ et $t = 0$ au démarrage, une vidéo filmée depuis les tribunes donne ses positions, relevées grâce aux repères le long de la piste. Les dates sont fixées par la cadence de la vidéo : on les considère comme connues exactement.\n\n| $t$ en $\\mathrm{s}$ | $0$ | $1{,}0$ | $2{,}0$ | $3{,}0$ | $4{,}0$ | $5{,}0$ |\n|---|---|---|---|---|---|---|\n| $x$ en $\\mathrm{m}$ | $0$ | $23{,}8$ | $85{,}3$ | $173{,}4$ | $280{,}2$ | $400{,}1$ |\n\nUn radar mesure sa vitesse sur la ligne d'arrivée : $450\\ \\mathrm{km \\cdot h^{-1}}$.\n\nUn spectateur propose un modèle simple : le mouvement serait rectiligne uniformément accéléré du départ à l'arrivée, atteinte en $5{,}0\\ \\mathrm{s}$. On veut tester ce modèle.",
     "questions": [
       {
         "id": "q1",
@@ -2177,7 +2178,7 @@
     "niveau": 3,
     "notions": ["n-mouvement-circulaire", "n-mouvement-rectiligne"],
     "capacites": ["bo-pc-mouvement-04", "bo-pc-mouvement-07", "bo-pc-mouvement-08", "bo-pc-mouvement-03"],
-    "titre": "Résolution de problème : freiner avant le rond-point",
+    "titre": "Problème : freiner avant le rond-point",
     "duree": 25,
     "calculatrice": false,
     "ordre": 280,
