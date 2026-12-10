@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" role="img" aria-label="Profil du grand huit, sans échelle. Une voie horizontale part du point de départ O, à gauche : d'abord la voie de lancement, longue de 25 m, puis la portion rectiligne parcourue à vitesse constante. La voie arrive au point B, le point le plus bas de la boucle verticale, puis se prolonge à droite après la boucle. La boucle a une forme de larme : large en bas, plus serrée en haut. Le train y monte par le côté droit, comme l'indique une flèche. Son sommet S est en haut ; le centre de l'arc du sommet est marqué sur la verticale de S, 10 m sous S, relié à S par un rayon en tirets.">
+  <!-- Fond transparent : en thème sombre, l'image est inversée par ImageFigure. -->
+  <!-- Voie : y = 290, de x = 30 (départ O) à x = 585. Lancement : 30 → 200 ; vitesse constante : 200 → 470 (B). -->
+  <!-- Boucle : arc du sommet de centre (470 ; 130), rayon 45 px, S en (470 ; 85). Côtés en courbes de Bézier symétriques, plus écartés en bas (larme), tangentes horizontales en B. -->
+  <defs>
+    <marker id="pointe-sombre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Voie horizontale (avant et après la boucle) -->
+  <line x1="30" y1="290" x2="585" y2="290" stroke="#334155" stroke-width="3"/>
+  <!-- Boucle en forme de larme -->
+  <path d="M 470 290 C 590 290, 515 210, 515 130 A 45 45 0 0 0 470 85 A 45 45 0 0 0 425 130 C 425 210, 350 290, 470 290" stroke="#334155" stroke-width="3" fill="none"/>
+
+  <!-- Centre de l'arc du sommet et rayon -->
+  <line x1="470" y1="130" x2="470" y2="85" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <circle cx="470" cy="130" r="3.5" fill="#334155"/>
+
+  <!-- Points O, B, S -->
+  <g fill="#334155">
+    <circle cx="30" cy="290" r="4.5"/>
+    <circle cx="470" cy="290" r="4.5"/>
+    <circle cx="470" cy="85" r="4.5"/>
+  </g>
+
+  <!-- Sens du mouvement : sur la voie de lancement, puis en montant par le côté droit de la boucle -->
+  <line x1="45" y1="272" x2="125" y2="272" stroke="#334155" stroke-width="1.8" marker-end="url(#pointe-sombre)"/>
+  <line x1="553" y1="266" x2="550" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#pointe-sombre)"/>
+
+  <!-- Cotes des deux portions de voie -->
+  <g stroke="#64748b" stroke-width="1.2">
+    <line x1="30" y1="304" x2="200" y2="304"/>
+    <line x1="30" y1="298" x2="30" y2="310"/>
+    <line x1="200" y1="298" x2="200" y2="310"/>
+    <line x1="200" y1="304" x2="450" y2="304" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- Étiquettes -->
+  <g font-family="Georgia,serif" font-size="15" fill="#334155">
+    <text x="22" y="285" text-anchor="end">O</text>
+    <text x="470" y="314" text-anchor="middle" font-style="italic">B</text>
+    <text x="470" y="74" text-anchor="middle" font-style="italic">S</text>
+    <text x="475" y="113" text-anchor="start" fill="#64748b" font-size="12">10 m</text>
+  </g>
+  <g font-family="Georgia,serif" font-size="12" fill="#475569">
+    <text x="85" y="262" text-anchor="middle">sens du mouvement</text>
+    <text x="115" y="324" text-anchor="middle">voie de lancement (25 m)</text>
+    <text x="325" y="324" text-anchor="middle">portion à vitesse constante</text>
+    <text x="535" y="104" text-anchor="start">boucle</text>
+  </g>
+  <g font-family="Georgia,serif" font-size="11" fill="#475569">
+    <text x="470" y="148" text-anchor="middle">centre de l'arc</text>
+    <text x="470" y="161" text-anchor="middle">du sommet</text>
+  </g>
+</svg>
