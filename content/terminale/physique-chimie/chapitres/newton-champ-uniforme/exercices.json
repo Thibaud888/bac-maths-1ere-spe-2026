@@ -780,7 +780,7 @@
             "vertical, vers le bas",
             "vertical, vers le haut",
             "horizontal, parallèle aux armatures",
-            "nul, car les deux armatures se compensent"
+            "nul, car les armatures se compensent"
           ],
           "bonne": 0,
           "pourquoiFaux": [
@@ -1026,7 +1026,7 @@
           "choix": [
             "$E_c$ augmente, $E_{pp}$ diminue, $E_m$ reste constante",
             "$E_c$ augmente, $E_{pp}$ diminue, $E_m$ augmente",
-            "$E_c$ et $E_{pp}$ augmentent toutes les deux",
+            "$E_c$ et $E_{pp}$ augmentent",
             "$E_c$ diminue, $E_{pp}$ augmente, $E_m$ reste constante"
           ],
           "bonne": 0,
@@ -1260,84 +1260,102 @@
     "niveau": 2,
     "notions": ["n-newton-champ-uniforme-deuxieme-loi"],
     "capacites": ["bo-pc-newton-07", "bo-pc-newton-03", "bo-pc-newton-04", "bo-pc-mouvement-06"],
-    "titre": "Un drone qui monte, puis ralentit",
+    "titre": "Une grue soulève une palette, puis freine",
     "duree": 12,
     "calculatrice": false,
     "ordre": 170,
-    "preambule": "Un drone de masse $m = 1{,}5\\ \\mathrm{kg}$ s'élève verticalement. Ses hélices lui permettent de subir une force verticale, vers le haut, appelée poussée, de valeur $F$ réglable. On néglige les frottements de l'air sur le drone. Le référentiel terrestre est considéré comme galiléen ; $g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$. On utilise un axe $(Oz)$ vertical, orienté vers le haut. Le vol comporte trois phases :\n\n- phase 1 : décollage, avec une poussée $F_1 = 18\\ \\mathrm{N}$ ;\n- phase 2 : montée à vitesse constante, avec une poussée $F_2$ ;\n- phase 3 : ralentissement avant l'arrêt en vol, avec une poussée $F_3$ ; la coordonnée verticale de la vitesse est alors $v_z(t) = 4{,}5 - 1{,}8\\,t$ ($v_z$ en $\\mathrm{m \\cdot s^{-1}}$, $t$ en secondes, compté depuis le début de la phase 3).",
+    "preambule": "Sur un chantier, une grue soulève verticalement une palette de parpaings de masse $m = 500\\ \\mathrm{kg}$, suspendue à son câble. Le câble exerce sur la palette une force verticale, vers le haut, appelée tension du câble et notée $\\vec{T}$ ; sa valeur $T$ est réglée par le moteur de la grue. On néglige les actions de l'air sur la palette. Le référentiel terrestre est considéré comme galiléen ; $g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$. On utilise un axe $(Oz)$ vertical, orienté vers le haut. La montée comporte trois phases :\n\n- phase 1 : démarrage, avec une tension $T_1 = 5{,}20 \\times 10^3\\ \\mathrm{N}$ ;\n- phase 2 : montée à vitesse constante, avec une tension $T_2$ ;\n- phase 3 : freinage avant l'arrêt, avec une tension $T_3$ ; la coordonnée verticale de la vitesse est alors $v_z(t) = 1{,}2 - 0{,}40\\,t$ ($v_z$ en $\\mathrm{m \\cdot s^{-1}}$, $t$ en secondes, compté depuis le début de la phase 3).",
     "questions": [
       {
         "id": "q1",
         "label": "1.",
-        "enonce": "Pendant la phase 1, fais le bilan des forces qui s'exercent sur le drone, puis écris la deuxième loi de Newton projetée sur l'axe $(Oz)$.",
+        "enonce": "Pendant la phase 1, fais le bilan des forces qui s'exercent sur la palette, puis écris la deuxième loi de Newton projetée sur l'axe $(Oz)$.",
         "reponse": { "type": "redaction" },
         "indices": [
           "Suis la méthode « Comment appliquer la deuxième loi de Newton ? » : liste les forces extérieures, avec leur direction, leur sens et leur valeur.",
-          "Deux forces : le poids $\\vec{P}$, vertical vers le bas, de valeur $P = m\\,g$, et la poussée $\\vec{F}_1$, verticale vers le haut. Calcule $P$.",
+          "Deux forces : le poids $\\vec{P}$, vertical vers le bas, de valeur $P = m\\,g$, et la tension $\\vec{T}_1$ du câble, verticale vers le haut. Calcule $P$.",
           "Sur $(Oz)$, orienté vers le haut, une force vers le haut compte positivement, une force vers le bas négativement : écris $\\sum F_z = m\\,a_z$."
         ],
         "revoir": "l-newton-champ-uniforme-017",
-        "solution": "Système : le drone, de centre de masse $G$ ; référentiel terrestre, considéré comme galiléen. Forces extérieures : le poids $\\vec{P}$, vertical, vers le bas, de valeur $P = m\\,g = 1{,}5 \\times 9{,}8 = 14{,}7\\ \\mathrm{N}$ ; la poussée $\\vec{F}_1$, verticale, vers le haut, de valeur $F_1 = 18\\ \\mathrm{N}$.\n\nDeuxième loi de Newton : $\\vec{P} + \\vec{F}_1 = m\\,\\vec{a}_G$. Projetée sur $(Oz)$ : $-P + F_1 = m\\,a_z$."
+        "solution": "Système : la palette, de centre de masse $G$ ; référentiel terrestre, considéré comme galiléen. Forces extérieures : le poids $\\vec{P}$, vertical, vers le bas, de valeur $P = m\\,g = 500 \\times 9{,}8 = 4{,}90 \\times 10^3\\ \\mathrm{N}$ ; la tension $\\vec{T}_1$ du câble, verticale, vers le haut, de valeur $T_1 = 5{,}20 \\times 10^3\\ \\mathrm{N}$.\n\nDeuxième loi de Newton : $\\vec{P} + \\vec{T}_1 = m\\,\\vec{a}_G$. Projetée sur $(Oz)$ : $-P + T_1 = m\\,a_z$."
       },
       {
         "id": "q2",
         "label": "2.",
-        "enonce": "Calcule la coordonnée $a_z$ de l'accélération du drone pendant la phase 1.",
+        "enonce": "Calcule la coordonnée $a_z$ de l'accélération de la palette pendant la phase 1.",
         "reponse": {
           "type": "numerique",
-          "valeur": 2.2,
-          "tolerance": 0.05,
+          "valeur": 0.6,
+          "tolerance": 0.02,
           "unite": "\\mathrm{m \\cdot s^{-2}}",
           "chiffresSignificatifs": 2
         },
         "indices": [
           "Isole $a_z$ dans la relation obtenue à la question 1.",
-          "$a_z = \\dfrac{F_1 - P}{m}$ : commence par le numérateur, $18 - 14{,}7$.",
-          "Le numérateur vaut $3{,}3\\ \\mathrm{N}$ : divise-le par la masse du drone."
+          "$a_z = \\dfrac{T_1 - P}{m}$ : commence par le numérateur, $5{,}20 \\times 10^3 - 4{,}90 \\times 10^3$.",
+          "Le numérateur vaut $3{,}0 \\times 10^2\\ \\mathrm{N}$ : divise-le par la masse de la palette."
         ],
         "revoir": "l-newton-champ-uniforme-015",
-        "solution": "$a_z = \\dfrac{F_1 - P}{m} = \\dfrac{18 - 14{,}7}{1{,}5} = \\dfrac{3{,}3}{1{,}5} = 2{,}2\\ \\mathrm{m \\cdot s^{-2}}$. Comme $a_z > 0$, l'accélération est vers le haut : le drone accélère en montant."
+        "solution": "$a_z = \\dfrac{T_1 - P}{m} = \\dfrac{5{,}20 \\times 10^3 - 4{,}90 \\times 10^3}{500} = \\dfrac{3{,}0 \\times 10^2}{500} = 0{,}60\\ \\mathrm{m \\cdot s^{-2}}$. Comme $a_z > 0$, l'accélération est vers le haut : la palette accélère en montant."
       },
       {
         "id": "q3",
         "label": "3.",
-        "enonce": "Quelle est la valeur $F_2$ de la poussée pendant la phase 2 ?",
+        "enonce": "Quelle est la valeur $T_2$ de la tension du câble pendant la phase 2 ?",
         "reponse": {
           "type": "numerique",
-          "valeur": 14.7,
-          "tolerance": 0.3,
+          "valeur": 4900,
+          "tolerance": 20,
           "unite": "\\mathrm{N}",
           "chiffresSignificatifs": 2
         },
         "indices": [
           "La montée se fait en ligne droite, à vitesse constante : que vaut $\\vec{a}_G$ ? Relis la définition « Équilibre d'un système ».",
-          "$\\vec{a}_G = \\vec{0}$, donc $\\vec{P} + \\vec{F}_2 = \\vec{0}$ : les deux forces se compensent.",
-          "Sur $(Oz)$ : $-P + F_2 = 0$. La valeur de $P$ a été calculée à la question 1."
+          "$\\vec{a}_G = \\vec{0}$, donc $\\vec{P} + \\vec{T}_2 = \\vec{0}$ : les deux forces se compensent.",
+          "Sur $(Oz)$ : $-P + T_2 = 0$. La valeur de $P$ a été calculée à la question 1."
         ],
         "revoir": "l-newton-champ-uniforme-020",
-        "solution": "Pendant la phase 2, le drone monte en ligne droite à vitesse constante : $\\vec{a}_G = \\vec{0}$, donc $\\vec{P} + \\vec{F}_2 = \\vec{0}$. Sur $(Oz)$ : $F_2 = P = 14{,}7\\ \\mathrm{N}$, soit $F_2 \\approx 15\\ \\mathrm{N}$.",
-        "erreurFrequente": "Croire qu'il faut une poussée plus grande que le poids pour monter : à vitesse constante, les forces se compensent, que le drone monte, descende ou reste immobile."
+        "solution": "Pendant la phase 2, la palette monte en ligne droite à vitesse constante : $\\vec{a}_G = \\vec{0}$, donc $\\vec{P} + \\vec{T}_2 = \\vec{0}$. Sur $(Oz)$ : $T_2 = P = 4{,}90 \\times 10^3\\ \\mathrm{N}$, soit $T_2 \\approx 4{,}9 \\times 10^3\\ \\mathrm{N}$.",
+        "erreurFrequente": "Croire qu'il faut une tension plus grande que le poids pour monter : à vitesse constante, les forces se compensent, que la palette monte, descende ou reste immobile."
       },
       {
         "id": "q4",
         "label": "4.",
-        "enonce": "Pendant la phase 3, détermine $a_z$, puis la valeur $F_3$ de la poussée.",
+        "enonce": "Pendant la phase 3, détermine la coordonnée $a_z$ de l'accélération de la palette.",
         "reponse": {
           "type": "numerique",
-          "valeur": 12,
-          "tolerance": 0.1,
+          "valeur": -0.4,
+          "tolerance": 0.01,
+          "unite": "\\mathrm{m \\cdot s^{-2}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Relis l'exemple « Du mouvement aux forces » : le mouvement est connu, et l'accélération s'obtient en dérivant la vitesse par rapport au temps.",
+          "$a_z = \\dfrac{\\mathrm{d}v_z}{\\mathrm{d}t}$, avec $v_z(t) = 1{,}2 - 0{,}40\\,t$ : la dérivée du terme constant, $1{,}2$, est nulle.",
+          "La dérivée de $k\\,t$ est $k$ : garde le signe du coefficient de $t$, puis interprète ce signe sur l'axe orienté vers le haut."
+        ],
+        "revoir": "l-newton-champ-uniforme-018",
+        "solution": "$a_z = \\dfrac{\\mathrm{d}v_z}{\\mathrm{d}t} = -0{,}40\\ \\mathrm{m \\cdot s^{-2}}$. L'axe étant orienté vers le haut, l'accélération est vers le bas, alors que la vitesse est vers le haut ($v_z > 0$ pendant le freinage) : la palette ralentit en montant."
+      },
+      {
+        "id": "q5",
+        "label": "5.",
+        "enonce": "Calcule la valeur $T_3$ de la tension du câble pendant la phase 3.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 4700,
+          "tolerance": 20,
           "unite": "\\mathrm{N}",
           "chiffresSignificatifs": 2
         },
         "indices": [
-          "Le mouvement est connu : dérive $v_z(t)$ par rapport au temps pour obtenir $a_z$.",
-          "$a_z = \\dfrac{\\mathrm{d}v_z}{\\mathrm{d}t} = -1{,}8\\ \\mathrm{m \\cdot s^{-2}}$ : le drone ralentit. Reprends la relation $-P + F_3 = m\\,a_z$.",
-          "$F_3 = P + m\\,a_z = m\\,(g + a_z)$ : calcule d'abord $g + a_z$.",
-          "$g + a_z = 9{,}8 - 1{,}8 = 8{,}0\\ \\mathrm{m \\cdot s^{-2}}$ : il reste à multiplier par la masse du drone."
+          "Reprends la deuxième loi de Newton projetée sur $(Oz)$, comme à la question 1, avec $\\vec{T}_3$ : $-P + T_3 = m\\,a_z$.",
+          "$T_3 = P + m\\,a_z = m\\,(g + a_z)$ : calcule d'abord $g + a_z$, avec le signe de $a_z$ trouvé à la question 4.",
+          "$g + a_z = 9{,}8 - 0{,}40 = 9{,}4\\ \\mathrm{m \\cdot s^{-2}}$ : il reste à multiplier par la masse de la palette."
         ],
-        "revoir": "l-newton-champ-uniforme-018",
-        "solution": "$a_z = \\dfrac{\\mathrm{d}v_z}{\\mathrm{d}t} = -1{,}8\\ \\mathrm{m \\cdot s^{-2}}$ : l'accélération est vers le bas, le drone ralentit en montant. Deuxième loi de Newton sur $(Oz)$ : $-P + F_3 = m\\,a_z$, donc $F_3 = m\\,(g + a_z) = 1{,}5 \\times (9{,}8 - 1{,}8) = 1{,}5 \\times 8{,}0 = 12\\ \\mathrm{N}$. La poussée est inférieure au poids : la somme des forces est vers le bas, alors que le drone monte encore.",
-        "erreurFrequente": "Croire que la poussée doit rester supérieure au poids tant que le drone monte : c'est l'accélération, pas la vitesse, qui donne le sens de la somme des forces."
+        "revoir": "l-newton-champ-uniforme-017",
+        "solution": "Deuxième loi de Newton sur $(Oz)$ : $-P + T_3 = m\\,a_z$, donc $T_3 = m\\,(g + a_z) = 500 \\times (9{,}8 - 0{,}40) = 500 \\times 9{,}4 = 4{,}7 \\times 10^3\\ \\mathrm{N}$. La tension est inférieure au poids : la somme des forces est vers le bas, alors que la palette monte encore.",
+        "erreurFrequente": "Croire que la tension du câble doit rester supérieure au poids tant que la palette monte : c'est l'accélération, pas la vitesse, qui donne le sens de la somme des forces."
       }
     ]
   },
@@ -1483,12 +1501,12 @@
         "enonce": "Fais le bilan des forces qui s'exercent sur la voiture, l'air étant négligé. Quelle force lui permet de tourner ?",
         "reponse": { "type": "redaction" },
         "indices": [
-          "Liste les actions extérieures : celle de la Terre, celle de la route.",
-          "Le poids est vertical ; la route ne monte ni ne descend, donc la partie verticale de l'action de la route compense le poids.",
-          "Il reste une force horizontale, dirigée vers le centre : elle s'exerce là où les pneus touchent la route. Que se passerait-il sur du verglas, où elle est très faible ?"
+          "Relis le « Rappel : quelques forces usuelles ». Le poids est vertical : laquelle des deux actions extérieures, celle de la Terre ou celle de la route, peut fournir une force horizontale, dirigée vers le centre du virage ?",
+          "La route ne monte ni ne descend : la partie verticale de son action sur les pneus compense le poids. La somme des forces se réduit donc à la partie horizontale de l'action de la route.",
+          "Cette partie horizontale vient des frottements entre les pneus et la route. Un frottement s'oppose au glissement : sans lui, de quel côté les pneus glisseraient-ils ? Que se passerait-il sur du verglas, où il est très faible ?"
         ],
         "revoir": "l-newton-champ-uniforme-013",
-        "solution": "Forces extérieures : le poids $\\vec{P}$, vertical vers le bas, et l'action de la route sur les pneus. La route est horizontale : l'accélération verticale est nulle, donc la partie verticale de l'action de la route compense le poids.\n\nLa somme des forces se réduit donc à la partie horizontale de l'action de la route, l'adhérence des pneus : une force horizontale, dirigée vers le centre du virage, de valeur $5{,}4 \\times 10^3\\ \\mathrm{N}$. C'est elle qui fait tourner la voiture ; sur du verglas, elle devient très faible et la voiture part tout droit."
+        "solution": "Forces extérieures : le poids $\\vec{P}$, vertical vers le bas, et l'action de la route sur les pneus. La route est horizontale : l'accélération verticale est nulle, donc la partie verticale de l'action de la route compense le poids.\n\nLa somme des forces se réduit donc à la partie horizontale de l'action de la route : une force horizontale, dirigée vers le centre du virage, de valeur $5{,}4 \\times 10^3\\ \\mathrm{N}$. C'est une force de frottement entre les pneus et la route, appelée adhérence. Elle n'est pas opposée à la vitesse de la voiture : elle est perpendiculaire à la vitesse, et s'oppose au glissement des pneus vers l'extérieur du virage. C'est elle qui fait tourner la voiture ; sur du verglas, elle devient très faible : les pneus glissent et la voiture part tout droit."
       },
       {
         "id": "q4",
@@ -1521,9 +1539,9 @@
     "capacites": ["bo-pc-champ-uniforme-07", "bo-pc-champ-uniforme-01"],
     "titre": "Un plongeon depuis une falaise",
     "duree": 10,
-    "calculatrice": false,
+    "calculatrice": true,
     "ordre": 200,
-    "preambule": "Un plongeur de haut vol s'élance d'une falaise. Il quitte le bord en $A$ avec une vitesse horizontale de valeur $v_0$, à la hauteur $h = 19{,}6\\ \\mathrm{m}$ au-dessus de la mer. Au pied de la falaise, des rochers affleurent jusqu'à $3{,}0\\ \\mathrm{m}$ du bord, distance mesurée horizontalement. On étudie le mouvement de son centre de masse $G$ en négligeant les actions de l'air ; $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.\n\nRepère : origine $O$ à la surface de l'eau, à la verticale de $A$ ; axe $(Ox)$ horizontal, dans le sens du saut ; axe $(Oy)$ vertical vers le haut ; $t = 0$ au départ.",
+    "preambule": "Un plongeur de haut vol s'élance d'une falaise. Il quitte le bord en $A$ avec une vitesse horizontale de valeur $v_0$, à la hauteur $h = 27{,}0\\ \\mathrm{m}$ au-dessus de la mer. Au pied de la falaise, des rochers affleurent jusqu'à $3{,}0\\ \\mathrm{m}$ du bord, distance mesurée horizontalement. On étudie le mouvement de son centre de masse $G$ en négligeant les actions de l'air ; $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.\n\nRepère : origine $O$ à la surface de l'eau, à la verticale de $A$ ; axe $(Ox)$ horizontal, dans le sens du saut ; axe $(Oy)$ vertical vers le haut ; $t = 0$ au départ.",
     "questions": [
       {
         "id": "q1",
@@ -1536,7 +1554,7 @@
           "Cherche deux primitives successives sur chaque axe ; les constantes sont fixées par $x(0) = 0$ et $y(0) = h$."
         ],
         "revoir": "l-newton-champ-uniforme-030",
-        "solution": "Système : le plongeur, de centre de masse $G$ ; référentiel terrestre, considéré comme galiléen, car le saut dure quelques secondes. Seul le poids agit : la deuxième loi de Newton donne $\\vec{a}_G = \\vec{g}$, soit $a_x = 0$ et $a_y = -g$.\n\nPrimitives, avec $v_{x0} = v_0$ et $v_{y0} = 0$ (départ horizontal) : $v_x(t) = v_0$ et $v_y(t) = -g\\,t$.\n\nPrimitives, avec $x(0) = 0$ et $y(0) = h$ : $x(t) = v_0\\,t$ et $y(t) = -\\frac{1}{2}\\,g\\,t^2 + h = -4{,}9\\,t^2 + 19{,}6$ ($x$ et $y$ en mètres, $t$ en secondes)."
+        "solution": "Système : le plongeur, de centre de masse $G$ ; référentiel terrestre, considéré comme galiléen, car le saut dure quelques secondes. Seul le poids agit : la deuxième loi de Newton donne $\\vec{a}_G = \\vec{g}$, soit $a_x = 0$ et $a_y = -g$.\n\nPrimitives, avec $v_{x0} = v_0$ et $v_{y0} = 0$ (départ horizontal) : $v_x(t) = v_0$ et $v_y(t) = -g\\,t$.\n\nPrimitives, avec $x(0) = 0$ et $y(0) = h$ : $x(t) = v_0\\,t$ et $y(t) = -\\frac{1}{2}\\,g\\,t^2 + h = -4{,}9\\,t^2 + 27{,}0$ ($x$ et $y$ en mètres, $t$ en secondes)."
       },
       {
         "id": "q2",
@@ -1544,18 +1562,18 @@
         "enonce": "Calcule la durée de la chute, jusqu'à l'entrée dans l'eau.",
         "reponse": {
           "type": "numerique",
-          "valeur": 2,
+          "valeur": 2.347,
           "tolerance": 0.05,
           "unite": "\\mathrm{s}",
           "chiffresSignificatifs": 2
         },
         "indices": [
           "Le plongeur entre dans l'eau quand $y = 0$.",
-          "$-4{,}9\\,t^2 + 19{,}6 = 0$ donne $t^2 = \\dfrac{19{,}6}{4{,}9}$.",
-          "Calcule ce quotient, puis garde la solution positive."
+          "$-4{,}9\\,t^2 + 27{,}0 = 0$ donne $t^2 = \\dfrac{27{,}0}{4{,}9}$.",
+          "Calcule ce quotient, puis prends sa racine carrée : des deux solutions, garde la positive."
         ],
         "revoir": "l-newton-champ-uniforme-033",
-        "solution": "Entrée dans l'eau : $y = 0$, soit $4{,}9\\,t^2 = 19{,}6$, donc $t^2 = 4{,}0\\ \\mathrm{s^2}$. Comme $t > 0$, $t = 2{,}0\\ \\mathrm{s}$. Cette durée ne dépend pas de $v_0$."
+        "solution": "Entrée dans l'eau : $y = 0$, soit $4{,}9\\,t^2 = 27{,}0$, donc $t^2 = \\dfrac{27{,}0}{4{,}9} \\approx 5{,}51\\ \\mathrm{s^2}$. Comme $t > 0$, $t = \\sqrt{5{,}51} \\approx 2{,}35\\ \\mathrm{s}$, soit $2{,}3\\ \\mathrm{s}$ avec deux chiffres significatifs (on garde $2{,}35\\ \\mathrm{s}$ pour la suite des calculs). Cette durée ne dépend pas de $v_0$."
       },
       {
         "id": "q3",
@@ -1563,18 +1581,18 @@
         "enonce": "Quelle vitesse minimale $v_0$ le plongeur doit-il avoir pour entrer dans l'eau au-delà des rochers ?",
         "reponse": {
           "type": "numerique",
-          "valeur": 1.5,
-          "tolerance": 0.05,
+          "valeur": 1.28,
+          "tolerance": 0.03,
           "unite": "\\mathrm{m \\cdot s^{-1}}",
           "chiffresSignificatifs": 2
         },
         "indices": [
           "Il doit entrer dans l'eau à plus de $3{,}0\\ \\mathrm{m}$ du bord : écris $x$ à la date de l'entrée dans l'eau.",
-          "À la date trouvée à la question 2, $x = v_0 \\times 2{,}0$. Il faut $x \\geq 3{,}0\\ \\mathrm{m}$.",
-          "Résous l'inéquation $2{,}0\\,v_0 \\geq 3{,}0$."
+          "À la date trouvée à la question 2, $x = v_0 \\times 2{,}35$. Il faut $x \\geq 3{,}0\\ \\mathrm{m}$.",
+          "Résous l'inéquation $2{,}35\\,v_0 \\geq 3{,}0$ : divise les deux membres par un nombre positif."
         ],
         "revoir": "l-newton-champ-uniforme-033",
-        "solution": "À l'entrée dans l'eau, $x = v_0 \\times 2{,}0$. Pour passer les rochers : $2{,}0\\,v_0 \\geq 3{,}0$, donc $v_0 \\geq \\dfrac{3{,}0}{2{,}0} = 1{,}5\\ \\mathrm{m \\cdot s^{-1}}$."
+        "solution": "À l'entrée dans l'eau, $x = v_0 \\times 2{,}35$. Pour passer les rochers : $2{,}35\\,v_0 \\geq 3{,}0$, donc $v_0 \\geq \\dfrac{3{,}0}{2{,}35} \\approx 1{,}3\\ \\mathrm{m \\cdot s^{-1}}$."
       },
       {
         "id": "q4",
@@ -1582,8 +1600,8 @@
         "enonce": "Le plongeur s'élance à $v_0 = 2{,}5\\ \\mathrm{m \\cdot s^{-1}}$. À quelle distance du bord de la falaise, mesurée horizontalement, entre-t-il dans l'eau ?",
         "reponse": {
           "type": "numerique",
-          "valeur": 5,
-          "tolerance": 0.05,
+          "valeur": 5.87,
+          "tolerance": 0.15,
           "unite": "\\mathrm{m}",
           "chiffresSignificatifs": 2
         },
@@ -1593,7 +1611,7 @@
           "Multiplie $2{,}5$ par la durée de la chute, puis compare le résultat à la largeur des rochers."
         ],
         "revoir": "l-newton-champ-uniforme-033",
-        "solution": "La chute dure toujours $2{,}0\\ \\mathrm{s}$ : $x = 2{,}5 \\times 2{,}0 = 5{,}0\\ \\mathrm{m}$. Le plongeur entre dans l'eau à $5{,}0\\ \\mathrm{m}$ du bord, au-delà des rochers."
+        "solution": "La chute dure toujours $2{,}35\\ \\mathrm{s}$ : $x = 2{,}5 \\times 2{,}35 \\approx 5{,}9\\ \\mathrm{m}$. Le plongeur entre dans l'eau à environ $5{,}9\\ \\mathrm{m}$ du bord, au-delà des rochers."
       }
     ]
   },
@@ -1940,7 +1958,7 @@
           "Le plan d'oscillation tourne sans qu'aucune force ne l'explique : le principe d'inertie est-il vérifié dans le référentiel terrestre ?"
         ],
         "revoir": "l-newton-champ-uniforme-007",
-        "solution": "Le référentiel terrestre ne peut être considéré comme galiléen que pour un mouvement bref devant un jour. L'expérience dure plusieurs heures : la rotation de la Terre n'est plus négligeable. Le plan du pendule semble tourner sans cause ; en réalité, c'est le sol qui tourne sous lui. Le référentiel terrestre n'est pas rigoureusement galiléen."
+        "solution": "Le référentiel terrestre ne peut être considéré comme galiléen que pour un mouvement bref devant un jour. L'expérience dure plusieurs heures : la rotation de la Terre n'est plus négligeable. Le plan du pendule semble tourner sans cause : c'est la rotation de la Terre, et du sol avec elle, qui se fait sentir. Le référentiel terrestre n'est pas rigoureusement galiléen."
       },
       {
         "id": "q4",
@@ -2467,7 +2485,7 @@
     "duree": 25,
     "calculatrice": true,
     "ordre": 300,
-    "preambule": "Un parachutiste et son équipement forment un système de masse $m = 80\\ \\mathrm{kg}$. Il saute d'un hélicoptère immobile, sans vitesse initiale, et descend à la verticale. On étudie le mouvement de son centre de masse $G$ dans le référentiel terrestre, considéré comme galiléen, sur un axe $(Oz)$ vertical **orienté vers le bas**, d'origine le point de départ ; $t = 0$ au moment du saut. $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.\n\n- **Phase 1**, de $t = 0$ à $t_1 = 3{,}0\\ \\mathrm{s}$ : parachute fermé ; on admet que les actions de l'air sont négligeables pendant cette phase.\n- **Phase 2** : le parachute s'ouvre à $t_1$. En $2{,}0\\ \\mathrm{s}$, la vitesse passe de $v_1$ à $5{,}0\\ \\mathrm{m \\cdot s^{-1}}$ ; on modélise l'action de l'air par une force verticale, constante pendant cette phase.\n- **Phase 3** : le parachutiste descend ensuite à la vitesse constante de $5{,}0\\ \\mathrm{m \\cdot s^{-1}}$, jusqu'au sol, situé $500\\ \\mathrm{m}$ plus bas.",
+    "preambule": "Un parachutiste et son équipement forment un système de masse $m = 80\\ \\mathrm{kg}$. Il saute d'un hélicoptère immobile, sans vitesse initiale, et descend à la verticale. On étudie le mouvement de son centre de masse $G$ dans le référentiel terrestre, considéré comme galiléen, sur un axe $(Oz)$ vertical **orienté vers le bas**, d'origine le point de départ ; $t = 0$ au moment du saut. $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.\n\n- **Phase 1**, de $t = 0$ à $t_1 = 3{,}0\\ \\mathrm{s}$ : parachute fermé ; on admet que les actions de l'air sont négligeables pendant cette phase.\n- **Phase 2** : le parachute s'ouvre à $t_1$. En $2{,}0\\ \\mathrm{s}$, la vitesse passe de $v_1$ à $5{,}0\\ \\mathrm{m \\cdot s^{-1}}$ ; on modélise l'action de l'air par une force verticale, constante pendant cette phase.\n- **Phase 3** : le parachutiste descend ensuite à la vitesse constante de $5{,}0\\ \\mathrm{m \\cdot s^{-1}}$ sur ses $500$ derniers mètres, jusqu'au sol : au début de cette phase, le sol est $500\\ \\mathrm{m}$ sous lui.",
     "questions": [
       {
         "id": "q1",
@@ -2510,7 +2528,7 @@
       {
         "id": "q3",
         "label": "3.",
-        "enonce": "Pendant la phase 2, calcule l'accélération du parachutiste, puis la valeur $F$ de la force exercée par l'air.",
+        "enonce": "Pendant la phase 2, calcule la valeur $F$ de la force exercée par l'air, après avoir déterminé l'accélération du parachutiste.",
         "reponse": {
           "type": "numerique",
           "valeur": 1760,
@@ -2588,10 +2606,10 @@
         "indices": [
           "Relis la propriété « Théorème de l'énergie cinétique et conservation de l'énergie mécanique » : écris-le pour la phase 3, avec deux forces.",
           "La vitesse est constante : $\\Delta E_c = 0$. Donc $W(\\vec{P}) + W(\\text{air}) = 0$.",
-          "Le parachutiste descend de $500\\ \\mathrm{m}$ : le travail du poids est moteur, $W(\\vec{P}) = m\\,g \\times 500$. Déduis-en $W(\\text{air})$."
+          "Pendant la phase 3, le parachutiste descend de $500\\ \\mathrm{m}$ (préambule) : le travail du poids est moteur, $W(\\vec{P}) = m\\,g \\times 500$. Déduis-en $W(\\text{air})$."
         ],
         "revoir": "l-newton-champ-uniforme-055",
-        "solution": "Théorème de l'énergie cinétique pour la phase 3 : $\\Delta E_c = W(\\vec{P}) + W(\\text{air})$. La vitesse étant constante, $\\Delta E_c = 0$. Le système descend de $h = 500\\ \\mathrm{m}$ : $W(\\vec{P}) = m\\,g\\,h = 80 \\times 9{,}8 \\times 500 = 3{,}92 \\times 10^5\\ \\mathrm{J}$. Donc $W(\\text{air}) = -m\\,g\\,h \\approx -3{,}9 \\times 10^5\\ \\mathrm{J}$.\n\nL'énergie cinétique ne change pas et l'énergie potentielle de pesanteur diminue : l'énergie mécanique diminue de $3{,}9 \\times 10^5\\ \\mathrm{J}$, transférée à l'air par les frottements."
+        "solution": "Théorème de l'énergie cinétique pour la phase 3 : $\\Delta E_c = W(\\vec{P}) + W(\\text{air})$. La vitesse étant constante, $\\Delta E_c = 0$. Pendant cette phase, le système descend de $h = 500\\ \\mathrm{m}$, jusqu'au sol : $W(\\vec{P}) = m\\,g\\,h = 80 \\times 9{,}8 \\times 500 = 3{,}92 \\times 10^5\\ \\mathrm{J}$. Donc $W(\\text{air}) = -m\\,g\\,h \\approx -3{,}9 \\times 10^5\\ \\mathrm{J}$.\n\nL'énergie cinétique ne change pas et l'énergie potentielle de pesanteur diminue : l'énergie mécanique diminue de $3{,}9 \\times 10^5\\ \\mathrm{J}$, transférée à l'air par les frottements."
       }
     ]
   },
@@ -2694,7 +2712,7 @@
     "duree": 30,
     "calculatrice": true,
     "ordre": 320,
-    "preambule": "Dans un tube à électrons, des électrons quittent la cathode avec une vitesse négligeable. Ils sont accélérés en ligne droite par une tension $U_1 = 2{,}0 \\times 10^3\\ \\mathrm{V}$, puis franchissent l'anode avec une vitesse $v_0$. Ils entrent alors au point $O$, à mi-distance des armatures horizontales d'un condensateur plan, avec une vitesse horizontale (voir la figure). Ces armatures ont une longueur $L = 8{,}0\\ \\mathrm{cm}$ et sont distantes de $d = 2{,}0\\ \\mathrm{cm}$ ; la tension entre elles vaut $U_2 = 1{,}5 \\times 10^2\\ \\mathrm{V}$, l'armature du haut étant positive. Repère $(O\\,;\\,\\vec{i},\\,\\vec{j})$ : $\\vec{i}$ horizontal dans le sens de $\\vec{v}_0$, $\\vec{j}$ vertical vers le haut ; $t = 0$ à l'entrée en $O$. Le référentiel terrestre est considéré comme galiléen.\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; masse de l'électron $m = 9{,}1 \\times 10^{-31}\\ \\mathrm{kg}$ ; $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$ ; entre des armatures distantes de $d$, $E = \\dfrac{U}{d}$.",
+    "preambule": "Dans un tube à électrons, des électrons quittent la cathode avec une vitesse négligeable. Ils sont accélérés en ligne droite par une tension $U_1 = 1{,}6 \\times 10^3\\ \\mathrm{V}$, puis franchissent l'anode avec une vitesse $v_0$. Ils entrent alors au point $O$, à mi-distance des armatures horizontales d'un condensateur plan, avec une vitesse horizontale (voir la figure). Ces armatures ont une longueur $L = 8{,}0\\ \\mathrm{cm}$ et sont distantes de $d = 2{,}0\\ \\mathrm{cm}$ ; la tension entre elles vaut $U_2 = 1{,}5 \\times 10^2\\ \\mathrm{V}$, l'armature du haut étant positive. Repère $(O\\,;\\,\\vec{i},\\,\\vec{j})$ : $\\vec{i}$ horizontal dans le sens de $\\vec{v}_0$, $\\vec{j}$ vertical vers le haut ; $t = 0$ à l'entrée en $O$. Le référentiel terrestre est considéré comme galiléen.\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; masse de l'électron $m = 9{,}1 \\times 10^{-31}\\ \\mathrm{kg}$ ; $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$ ; entre des armatures distantes de $d$, $E = \\dfrac{U}{d}$.",
     "figure": {
       "type": "image",
       "data": {
@@ -2712,7 +2730,7 @@
         "enonce": "Calcule la vitesse $v_0$ des électrons à la sortie du canon.",
         "reponse": {
           "type": "numerique",
-          "valeur": 2.65e7,
+          "valeur": 2.37e7,
           "toleranceRelative": 0.03,
           "unite": "\\mathrm{m \\cdot s^{-1}}",
           "chiffresSignificatifs": 2
@@ -2720,10 +2738,10 @@
         "indices": [
           "Relis la propriété « Théorème de l'énergie cinétique pour une particule chargée » : que vaut le travail de la force électrique entre la cathode et l'anode ?",
           "Le poids étant négligeable et la vitesse de départ aussi : $\\frac{1}{2}\\,m\\,v_0^2 = e\\,U_1$.",
-          "Isole $v_0 = \\sqrt{\\dfrac{2\\,e\\,U_1}{m}}$, puis calcule $\\dfrac{2 \\times 1{,}6 \\times 10^{-19} \\times 2{,}0 \\times 10^3}{9{,}1 \\times 10^{-31}}$ avant de prendre la racine."
+          "Isole $v_0 = \\sqrt{\\dfrac{2\\,e\\,U_1}{m}}$, puis calcule $\\dfrac{2 \\times 1{,}6 \\times 10^{-19} \\times 1{,}6 \\times 10^3}{9{,}1 \\times 10^{-31}}$ avant de prendre la racine."
         ],
         "revoir": "l-newton-champ-uniforme-058",
-        "solution": "Théorème de l'énergie cinétique entre la cathode et l'anode, le poids étant négligeable : $\\frac{1}{2}\\,m\\,v_0^2 - 0 = e\\,U_1$. Donc $v_0 = \\sqrt{\\dfrac{2\\,e\\,U_1}{m}} = \\sqrt{\\dfrac{2 \\times 1{,}6 \\times 10^{-19} \\times 2{,}0 \\times 10^3}{9{,}1 \\times 10^{-31}}} \\approx \\sqrt{7{,}0 \\times 10^{14}} \\approx 2{,}7 \\times 10^7\\ \\mathrm{m \\cdot s^{-1}}$."
+        "solution": "Théorème de l'énergie cinétique entre la cathode et l'anode, le poids étant négligeable : $\\frac{1}{2}\\,m\\,v_0^2 - 0 = e\\,U_1$. Donc $v_0 = \\sqrt{\\dfrac{2\\,e\\,U_1}{m}} = \\sqrt{\\dfrac{2 \\times 1{,}6 \\times 10^{-19} \\times 1{,}6 \\times 10^3}{9{,}1 \\times 10^{-31}}} \\approx \\sqrt{5{,}6 \\times 10^{14}} \\approx 2{,}4 \\times 10^7\\ \\mathrm{m \\cdot s^{-1}}$."
       },
       {
         "id": "q2",
