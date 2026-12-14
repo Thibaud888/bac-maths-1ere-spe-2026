@@ -2368,7 +2368,7 @@
     "chapitre": "newton-champ-uniforme",
     "niveau": 2,
     "notions": ["n-newton-champ-uniforme-energie"],
-    "capacites": ["bo-pc-champ-uniforme-13", "bo-pc-champ-uniforme-12", "bo-pc-champ-uniforme-11"],
+    "capacites": ["bo-pc-champ-uniforme-13", "bo-pc-champ-uniforme-12", "bo-pc-champ-uniforme-11", "bo-pc-mouvement-09"],
     "titre": "Compléter un programme qui trace les énergies",
     "duree": 12,
     "calculatrice": true,
@@ -2376,36 +2376,36 @@
     "preambule": "On filme le lancer d'une balle de tennis de masse $m = 0{,}060\\ \\mathrm{kg}$, puis on pointe ses positions toutes les $\\tau = 0{,}050\\ \\mathrm{s}$ ; l'axe $(Oy)$ est vertical vers le haut, d'origine le point de lancer. Le programme ci-dessous doit calculer et tracer les énergies de la balle. Une ligne est à compléter : les trois points de suspension.",
     "code": {
       "langage": "python",
-      "source": "import matplotlib.pyplot as plt\n\nm = 0.060    # masse de la balle (kg)\ng = 9.8      # intensité de la pesanteur (N/kg)\ntau = 0.050  # durée entre deux images (s)\n# Positions pointées sur la vidéo (m), axe (Oy) vertical vers le haut\nx = [0.000, 0.150, 0.300, 0.450, 0.600, 0.750, 0.900]\ny = [0.000, 0.113, 0.201, 0.265, 0.304, 0.319, 0.309]\n\n# Quatre listes vides, remplies par la boucle\nt, Ec, Epp, Em = [], [], [], []\nfor i in range(1, len(x) - 1):\n    # vitesse approchée en M_i, avec les deux positions qui l'encadrent\n    vx = (x[i + 1] - x[i - 1]) / (2 * tau)\n    vy = (y[i + 1] - y[i - 1]) / (2 * tau)\n    ec = 0.5 * m * (vx ** 2 + vy ** 2)  # énergie cinétique (J)\n    ep = ...  # ligne à compléter : énergie potentielle de pesanteur (J)\n    t.append(i * tau)\n    Ec.append(ec)\n    Epp.append(ep)\n    Em.append(ec + ep)\n    print(\"t =\", round(i * tau, 2), \"s : Em =\", round(ec + ep, 2), \"J\")\n\nplt.plot(t, Ec, \"o-\", label=\"Ec\")\nplt.plot(t, Epp, \"s-\", label=\"Epp\")\nplt.plot(t, Em, \"^-\", label=\"Em\")\nplt.xlabel(\"t (s)\")\nplt.ylabel(\"énergie (J)\")\nplt.legend()\nplt.title(\"Énergies de la balle de tennis\")\nplt.show()"
+      "source": "import matplotlib.pyplot as plt\n\nm = 0.060    # masse de la balle (kg)\ng = 9.8      # intensité de la pesanteur (N/kg)\ntau = 0.050  # durée entre deux images (s)\n# Positions pointées sur la vidéo (m), axe (Oy) vertical vers le haut\nx = [0.000, 0.150, 0.300, 0.450, 0.600, 0.750, 0.900]\ny = [0.000, 0.113, 0.201, 0.265, 0.304, 0.319, 0.309]\n\n# Quatre listes vides, remplies par la boucle\nt, Ec, Epp, Em = [], [], [], []\nfor i in range(1, len(x) - 1):\n    # vitesse approchée en M_i, avec les deux positions qui l'encadrent\n    vx = (x[i + 1] - x[i - 1]) / (2 * tau)\n    vy = ...  # ligne à compléter : coordonnée verticale de la vitesse approchée (m/s)\n    ec = 0.5 * m * (vx ** 2 + vy ** 2)  # énergie cinétique (J)\n    ep = m * g * y[i]                    # énergie potentielle de pesanteur (J)\n    t.append(i * tau)\n    Ec.append(ec)\n    Epp.append(ep)\n    Em.append(ec + ep)\n    print(\"t =\", round(i * tau, 2), \"s : Em =\", round(ec + ep, 2), \"J\")\n\nplt.plot(t, Ec, \"o-\", label=\"Ec\")\nplt.plot(t, Epp, \"s-\", label=\"Epp\")\nplt.plot(t, Em, \"^-\", label=\"Em\")\nplt.xlabel(\"t (s)\")\nplt.ylabel(\"énergie (J)\")\nplt.legend()\nplt.title(\"Énergies de la balle de tennis\")\nplt.show()"
     },
     "questions": [
       {
         "id": "q1",
         "label": "1.",
-        "enonce": "Quelle expression faut-il écrire à la place des points de suspension ?",
+        "enonce": "Quelle expression faut-il écrire à la place des points de suspension, pour obtenir la coordonnée $v_y$ de la vitesse approchée au point $M_i$ ?",
         "reponse": {
           "type": "qcm",
           "choix": [
-            "$m\\,g\\,y_i$",
-            "$m\\,g\\,x_i$",
-            "$\\frac{1}{2}\\,m\\,y_i^2$",
-            "$m\\,g\\,(y_{i+1} - y_{i-1})$"
+            "$\\dfrac{y_{i+1} - y_{i-1}}{2\\,\\tau}$",
+            "$\\dfrac{y_{i+1} - y_{i-1}}{\\tau}$",
+            "$\\dfrac{y_{i+1} - y_{i}}{2\\,\\tau}$",
+            "$\\dfrac{y_i}{i\\,\\tau}$"
           ],
           "bonne": 0,
           "pourquoiFaux": [
             null,
-            "L'énergie potentielle de pesanteur dépend de l'altitude, mesurée sur l'axe vertical $(Oy)$, pas de l'abscisse.",
-            "C'est la forme de l'énergie cinétique, avec une position à la place de la vitesse : $E_{pp} = m\\,g\\,z$ est proportionnelle à l'altitude, pas à son carré.",
-            "Cette différence de positions sert à calculer la vitesse approchée ; $E_{pp}$ utilise l'altitude du point $M_i$ lui-même."
+            "Entre $M_{i-1}$ et $M_{i+1}$, il s'écoule deux intervalles $\\tau$ : diviser par $\\tau$ seulement double la vitesse.",
+            "$M_i$ et $M_{i+1}$ ne sont séparés que par une durée $\\tau$ ; et la ligne doit utiliser les deux positions qui encadrent $M_i$, c'est-à-dire $M_{i-1}$ et $M_{i+1}$.",
+            "C'est la vitesse moyenne depuis le lancer, sur toute la durée $i\\,\\tau$ : elle ne donne pas la vitesse à l'instant $t_i$, qui change pendant la montée."
           ]
         },
         "indices": [
-          "Relis le « Rappel : énergies et travail d'une force » : quelle est l'expression de l'énergie potentielle de pesanteur ?",
-          "$E_{pp} = m\\,g\\,z$, où $z$ est l'altitude sur un axe vertical orienté vers le haut. Quelle liste du programme contient les altitudes ?",
-          "Les altitudes sont dans la liste $\\texttt{y}$ ; au point $M_i$, l'altitude est $\\texttt{y[i]}$."
+          "Relis la définition « Vitesse et accélération approchées » du chapitre « Décrire un mouvement » : quelles positions utilise-t-on pour approcher la vitesse au point $M_i$ ?",
+          "On utilise les deux positions qui encadrent $M_i$, c'est-à-dire $M_{i-1}$ et $M_{i+1}$. Quelle durée les sépare ?",
+          "Compare avec la ligne qui calcule $\\texttt{vx}$, juste au-dessus : la coordonnée verticale se calcule de la même façon, avec la liste des altitudes."
         ],
-        "revoir": "l-newton-champ-uniforme-054",
-        "solution": "L'énergie potentielle de pesanteur vaut $E_{pp} = m\\,g\\,z$, où $z$ est l'altitude, ici l'ordonnée sur l'axe vertical $(Oy)$ orienté vers le haut. Au point $M_i$ : $E_{pp} = m\\,g\\,y_i$. La ligne complète s'écrit $\\texttt{ep = m * g * y[i]}$."
+        "revoir": "l-mouvement-040",
+        "solution": "Au point $M_i$, la vitesse approchée utilise les deux positions qui l'encadrent, $M_{i-1}$ et $M_{i+1}$, séparées de deux intervalles, soit $2\\tau$ : $v_{y,i} \\approx \\dfrac{y_{i+1} - y_{i-1}}{2\\tau}$. La ligne complète s'écrit $\\texttt{vy = (y[i + 1] - y[i - 1]) / (2 * tau)}$, sur le modèle de celle qui calcule $\\texttt{vx}$."
       },
       {
         "id": "q2",
@@ -2419,7 +2419,7 @@
           "chiffresSignificatifs": 3
         },
         "indices": [
-          "Regarde la ligne qui calcule $\\texttt{vy}$ : elle utilise les deux positions qui encadrent $M_2$.",
+          "Applique au point $M_2$ l'expression de la question 1 : elle utilise les deux positions qui encadrent $M_2$.",
           "$v_{y,2} \\approx \\dfrac{y_3 - y_1}{2\\tau}$, avec $y_1 = 0{,}113\\ \\mathrm{m}$ et $y_3 = 0{,}265\\ \\mathrm{m}$ (la liste commence à l'indice $0$).",
           "$2\\tau = 0{,}100\\ \\mathrm{s}$ : calcule $y_3 - y_1$, puis divise."
         ],
@@ -2776,18 +2776,18 @@
         "enonce": "Calcule la déviation $y_S$, en millimètres.",
         "reponse": {
           "type": "numerique",
-          "valeur": 6.0,
+          "valeur": 7.5,
           "tolerance": 0.1,
           "unite": "\\mathrm{mm}",
           "chiffresSignificatifs": 2
         },
         "indices": [
           "Utilise l'expression de la question 3, avec toutes les longueurs en mètres.",
-          "$y_S = \\dfrac{1{,}5 \\times 10^2 \\times (8{,}0 \\times 10^{-2})^2}{4 \\times 2{,}0 \\times 10^{-2} \\times 2{,}0 \\times 10^3}$.",
-          "Le numérateur vaut $0{,}96$ et le dénominateur $1{,}6 \\times 10^2$ : divise, puis convertis en millimètres."
+          "$y_S = \\dfrac{1{,}5 \\times 10^2 \\times (8{,}0 \\times 10^{-2})^2}{4 \\times 2{,}0 \\times 10^{-2} \\times 1{,}6 \\times 10^3}$.",
+          "Le numérateur vaut $0{,}96$ et le dénominateur $1{,}28 \\times 10^2$ : divise, puis convertis en millimètres."
         ],
         "revoir": "l-newton-champ-uniforme-044",
-        "solution": "$y_S = \\dfrac{1{,}5 \\times 10^2 \\times (8{,}0 \\times 10^{-2})^2}{4 \\times 2{,}0 \\times 10^{-2} \\times 2{,}0 \\times 10^3} = \\dfrac{0{,}96}{1{,}6 \\times 10^2} = 6{,}0 \\times 10^{-3}\\ \\mathrm{m}$, soit $6{,}0\\ \\mathrm{mm}$, vers le haut. C'est moins que $\\dfrac{d}{2} = 10\\ \\mathrm{mm}$ : les électrons sortent sans toucher l'armature."
+        "solution": "$y_S = \\dfrac{1{,}5 \\times 10^2 \\times (8{,}0 \\times 10^{-2})^2}{4 \\times 2{,}0 \\times 10^{-2} \\times 1{,}6 \\times 10^3} = \\dfrac{0{,}96}{1{,}28 \\times 10^2} = 7{,}5 \\times 10^{-3}\\ \\mathrm{m}$, soit $7{,}5\\ \\mathrm{mm}$, vers le haut. C'est moins que $\\dfrac{d}{2} = 10\\ \\mathrm{mm}$ : les électrons sortent sans toucher l'armature."
       },
       {
         "id": "q5",
@@ -2795,7 +2795,7 @@
         "enonce": "Quelle valeur maximale peut-on donner à $U_2$ pour que les électrons ne heurtent pas l'armature positive ?",
         "reponse": {
           "type": "numerique",
-          "valeur": 250,
+          "valeur": 200,
           "tolerance": 3,
           "unite": "\\mathrm{V}",
           "chiffresSignificatifs": 2
@@ -2806,7 +2806,7 @@
           "$U_2 < \\dfrac{2\\,d^2\\,U_1}{L^2}$ : remplace par les valeurs, en mètres."
         ],
         "revoir": "l-newton-champ-uniforme-044",
-        "solution": "Il faut $y_S < \\dfrac{d}{2}$, soit $\\dfrac{U_2\\,L^2}{4\\,d\\,U_1} < \\dfrac{d}{2}$, d'où $U_2 < \\dfrac{2\\,d^2\\,U_1}{L^2} = \\dfrac{2 \\times (2{,}0 \\times 10^{-2})^2 \\times 2{,}0 \\times 10^3}{(8{,}0 \\times 10^{-2})^2} = 2{,}5 \\times 10^2\\ \\mathrm{V}$. On retrouve que $y_S$ est proportionnelle à $U_2$ : $6{,}0\\ \\mathrm{mm}$ pour $150\\ \\mathrm{V}$, donc $10\\ \\mathrm{mm}$ pour $250\\ \\mathrm{V}$."
+        "solution": "Il faut $y_S < \\dfrac{d}{2}$, soit $\\dfrac{U_2\\,L^2}{4\\,d\\,U_1} < \\dfrac{d}{2}$, d'où $U_2 < \\dfrac{2\\,d^2\\,U_1}{L^2} = \\dfrac{2 \\times (2{,}0 \\times 10^{-2})^2 \\times 1{,}6 \\times 10^3}{(8{,}0 \\times 10^{-2})^2} = 2{,}0 \\times 10^2\\ \\mathrm{V}$. On retrouve que $y_S$ est proportionnelle à $U_2$ : $7{,}5\\ \\mathrm{mm}$ pour $150\\ \\mathrm{V}$, donc $10\\ \\mathrm{mm}$ pour $200\\ \\mathrm{V}$."
       },
       {
         "id": "q6",
