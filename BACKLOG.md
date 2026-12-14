@@ -1105,6 +1105,11 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
   - [ ] Deuxième loi de Newton : un widget « lancer » (régler v₀ et α, voir la parabole) —
     souhait de l'auteur du cours, quand les figures animées existeront.
   - [ ] Décrire un mouvement : vue de dessus facultative pour tb-mouvement-003 (figure).
+  - [ ] Deuxième loi de Newton : petites retouches laissées par le relecteur, non bloquantes —
+    renvoi de x-022 q3 et x-007 q1 vers l-035 (qui montre maintenant le sommet) ; 3e indice de
+    x-029 q1 trop direct ; rappel l-013 « frottements opposés au mouvement » plus étroit que
+    la correction de x-019 ; « canon » non défini dans x-032 q1. Rapport :
+    tour 2 de la relecture des exercices.
 - [x] (P2) Compter ce qui tombe vraiment au bac de maths — `annales-indexeur` sur les sujets
   2021-2026 **de tous les lieux d'examen** (métropole, centres étrangers, Amérique du Nord et
   du Sud, Asie, Polynésie, Nouvelle-Calédonie, Antilles-Guyane, La Réunion, sujets de secours
