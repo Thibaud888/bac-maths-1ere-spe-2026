@@ -1086,15 +1086,15 @@ du ministère, voir `docs/sources-officielles.md` ; textes à coller prêts dans
     Fait le 2026-12-07 (PR des corrections d'affichage, #142) : les QCM de terminale mélangent leurs choix à l'affichage (`ordreDesChoix`, stable par question ; la correction suit la lettre affichée) ; ordre d'origine gardé quand la correction cite une lettre (« la proposition B ») ou qu'un choix renvoie aux autres. Les QCM de première mélangeaient déjà (`QcmRunner`).
   - [x] Physique-chimie, Décrire un mouvement : le cours et les exercices — 4 notions, 50 blocs,
     6 cartes de mémo ; 28 exercices, 16 questions éclair, 3 exercices type bac (16 points) ;
-    relecteur PASS, élève-testeur, couverture sans écart. Fait le 2026-12-14.
+    relecteur PASS, élève-testeur, couverture sans écart. Fait le 2026-12-14. PR : #144.
   - [x] Physique-chimie, Méthodes physiques d'analyse (absorbance, conductivité, spectres) : le
     cours et les exercices — 4 notions, 61 blocs, 8 cartes de mémo ; 26 exercices, 15 questions
     éclair, 4 exercices type bac (23 points) ; spectres tracés en SVG ; relecteur PASS au 3e
-    tour, élève-testeur CLAIR (cours et exercices). Fait le 2026-12-14.
+    tour, élève-testeur CLAIR (cours et exercices). Fait le 2026-12-14. PR : #144.
   - [x] Physique-chimie, Deuxième loi de Newton, champ uniforme : le cours et les exercices —
     5 notions, 64 blocs, 10 cartes de mémo ; 32 exercices, 19 questions éclair, 4 exercices
     type bac (22 points) ; relecteur PASS, élève-testeur CLAIR (cours) puis exercices corrigés.
-    Fait le 2026-12-14.
+    Fait le 2026-12-14. PR : #144.
   - [ ] Cacher aussi les réponses des « vérifie » quand l'élève-testeur lit un cours —
     `scripts/sans-reponses.mjs` ne traite pas `cours.json` (ni les blocs « vérifie ») : le
     testeur du cours de Newton avait la réponse juste en dessous. DoD : option `--partie cours`,
