@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" role="img" aria-label="Positions M0 à M4 d'une balle lancée, sur une trajectoire en arc qui monte puis redescend. En M1, le vecteur vitesse v1, en violet, est tangent à la trajectoire et monte vers la droite. En M3, le vecteur vitesse v3, en violet, descend vers la droite. À droite, dans un encadré, v1 et v3 sont tracés depuis un même point : le vecteur Δv, en orange, va de l'extrémité de v1 à celle de v3 ; il est vertical, vers le bas. En M2, au sommet, le vecteur accélération a2, en orange, est vertical et dirigé vers le bas, comme Δv.">
+  <!-- Fond transparent : en thème sombre, l'image est inversée par ImageFigure. -->
+  <!-- Positions : 6 px par cm, origine (60 ; 250). x = 0 ; 15,0 ; 30,0 ; 45,0 ; 60,0 cm ; y = 0 ; 15,1 ; 20,4 ; 15,9 ; 1,6 cm. -->
+  <!-- M0 (60 ; 250), M1 (150 ; 159,4), M2 (240 ; 127,6), M3 (330 ; 154,6), M4 (420 ; 240,4). -->
+  <!-- Trajectoire exacte : x = 60 + 900 t, y = 250 − 1200 t + 2940 t² (t de 0 à 0,4 s) = Bézier (60 ; 250) (240 ; 10) (420 ; 240,4). -->
+  <!-- Vitesses : 50 px pour 1 m/s. v1 = (1,50 ; 1,02) → (75 ; −51). v3 = (1,50 ; −0,940) → (75 ; +47). Δv = (0 ; −1,96) → 98 px vers le bas. -->
+  <!-- Accélération : 8 px pour 1 m/s². a2 = 9,80 → 78,4 px vers le bas. -->
+  <defs>
+    <marker id="pointe-sombre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="pointe-violette" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="pointe-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- Axes -->
+  <g stroke="#334155" stroke-width="1.3" fill="none">
+    <line x1="40" y1="250" x2="462" y2="250" marker-end="url(#pointe-sombre)"/>
+    <line x1="60" y1="270" x2="60" y2="78" marker-end="url(#pointe-sombre)"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="14" fill="#334155" font-style="italic">
+    <text x="462" y="270" text-anchor="end">x</text>
+    <text x="68" y="88" text-anchor="start">y</text>
+  </g>
+
+  <!-- Trajectoire -->
+  <path d="M 60 250 Q 240 10 420 240.4" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+
+  <!-- Vecteurs vitesse en M1 et M3 -->
+  <g stroke="#7c3aed" stroke-width="2.5">
+    <line x1="150" y1="159.4" x2="225" y2="108.4" marker-end="url(#pointe-violette)"/>
+    <line x1="330" y1="154.6" x2="405" y2="201.6" marker-end="url(#pointe-violette)"/>
+  </g>
+  <!-- Vecteur accélération en M2 -->
+  <line x1="240" y1="127.6" x2="240" y2="206" stroke="#b45309" stroke-width="2.5" marker-end="url(#pointe-orange)"/>
+
+  <!-- Positions -->
+  <g fill="#334155">
+    <circle cx="60" cy="250" r="4"/>
+    <circle cx="150" cy="159.4" r="4"/>
+    <circle cx="240" cy="127.6" r="4"/>
+    <circle cx="330" cy="154.6" r="4"/>
+    <circle cx="420" cy="240.4" r="4"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="14" fill="#334155">
+    <text x="54" y="244" text-anchor="end"><tspan font-style="italic">M</tspan><tspan dy="4" font-size="10">0</tspan></text>
+    <text x="158" y="178" text-anchor="start"><tspan font-style="italic">M</tspan><tspan dy="4" font-size="10">1</tspan></text>
+    <text x="248" y="114" text-anchor="start"><tspan font-style="italic">M</tspan><tspan dy="4" font-size="10">2</tspan></text>
+    <text x="338" y="146" text-anchor="start"><tspan font-style="italic">M</tspan><tspan dy="4" font-size="10">3</tspan></text>
+    <text x="428" y="236" text-anchor="start"><tspan font-style="italic">M</tspan><tspan dy="4" font-size="10">4</tspan></text>
+  </g>
+  <g font-family="Georgia,serif" font-size="16" fill="#7c3aed">
+    <text x="168" y="124" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="4" font-size="11">1</tspan></text>
+    <text x="376" y="174" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="4" font-size="11">3</tspan></text>
+  </g>
+  <text x="248" y="198" font-family="Georgia,serif" font-size="16" fill="#b45309" text-anchor="start"><tspan font-style="italic">a</tspan><tspan dy="4" font-size="11">2</tspan></text>
+  <g stroke="#7c3aed" stroke-width="1.2" fill="none">
+    <path d="M 167 110 L 178 110 M 175 108 L 178 110 L 175 112"/>
+    <path d="M 375 160 L 386 160 M 383 158 L 386 160 L 383 162"/>
+  </g>
+  <path d="M 247 184 L 258 184 M 255 182 L 258 184 L 255 186" stroke="#b45309" stroke-width="1.2" fill="none"/>
+
+  <!-- ===== Encadré : construction de Δv = v3 − v1 ===== -->
+  <rect x="488" y="36" width="144" height="206" rx="8" stroke="#cbd5e1" stroke-width="1.5" fill="none"/>
+  <text x="560" y="58" font-family="Georgia,serif" font-size="13" fill="#334155" text-anchor="middle">Construction de Δ<tspan font-style="italic">v</tspan></text>
+  <g stroke="#7c3aed" stroke-width="2.5">
+    <line x1="520" y1="140" x2="595" y2="89" marker-end="url(#pointe-violette)"/>
+    <line x1="520" y1="140" x2="595" y2="187" marker-end="url(#pointe-violette)"/>
+  </g>
+  <line x1="595" y1="89" x2="595" y2="187" stroke="#b45309" stroke-width="2.5" marker-end="url(#pointe-orange)"/>
+  <circle cx="520" cy="140" r="3" fill="#334155"/>
+  <g font-family="Georgia,serif" font-size="15" fill="#7c3aed">
+    <text x="540" y="104" text-anchor="end"><tspan font-style="italic">v</tspan><tspan dy="4" font-size="10">1</tspan></text>
+    <text x="540" y="188" text-anchor="end"><tspan font-style="italic">v</tspan><tspan dy="4" font-size="10">3</tspan></text>
+  </g>
+  <text x="603" y="144" font-family="Georgia,serif" font-size="15" fill="#b45309" text-anchor="start">Δ<tspan font-style="italic">v</tspan></text>
+  <g stroke="#7c3aed" stroke-width="1.2" fill="none">
+    <path d="M 529 90 L 539 90 M 536 88 L 539 90 L 536 92"/>
+    <path d="M 529 174 L 539 174 M 536 172 L 539 174 L 536 176"/>
+  </g>
+  <path d="M 603 129 L 622 129 M 619 127 L 622 129 L 619 131" stroke="#b45309" stroke-width="1.2" fill="none"/>
+  <text x="560" y="226" font-family="Georgia,serif" font-size="13" fill="#334155" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="4" font-size="9">2</tspan><tspan dy="-4"> ≈ Δ</tspan><tspan font-style="italic">v</tspan> / (2<tspan font-style="italic">τ</tspan>)</text>
+</svg>

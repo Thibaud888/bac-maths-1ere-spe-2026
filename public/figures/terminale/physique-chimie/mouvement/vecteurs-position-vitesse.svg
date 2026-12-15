@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="Repère d'origine O, avec ses vecteurs unitaires i et j. Une trajectoire courbe monte vers la droite. Le vecteur position OM va de l'origine O au point M(t) de la trajectoire. En M(t), le vecteur vitesse v, en violet, est tangent à la trajectoire et orienté dans le sens du mouvement. En tirets, la corde qui relie M(t) à une position un peu plus tardive, M(t + Δt) : sa direction est proche de celle du vecteur vitesse.">
+  <!-- Fond transparent : en thème sombre, l'image est inversée par ImageFigure. -->
+  <!-- Trajectoire : Bézier quadratique (90 ; 240) (250 ; 245) (430 ; 70). M = paramètre 0,5 : (255 ; 200). -->
+  <!-- M(t + Δt) = paramètre 0,8 : (358,8 ; 132,8). Tangente en M : direction (340 ; −170), soit (0,894 ; −0,447) ; v long de 100 px. -->
+  <defs>
+    <marker id="pointe-sombre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="pointe-violette" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <!-- Axes du repère -->
+  <g stroke="#334155" stroke-width="1.3" fill="none">
+    <line x1="40" y1="260" x2="462" y2="260" marker-end="url(#pointe-sombre)"/>
+    <line x1="60" y1="282" x2="60" y2="22" marker-end="url(#pointe-sombre)"/>
+  </g>
+  <!-- Vecteurs unitaires i et j -->
+  <g stroke="#334155" stroke-width="3">
+    <line x1="60" y1="260" x2="98" y2="260" marker-end="url(#pointe-sombre)"/>
+    <line x1="60" y1="260" x2="60" y2="222" marker-end="url(#pointe-sombre)"/>
+  </g>
+
+  <!-- Trajectoire -->
+  <path d="M 90 240 Q 250 245 430 70" stroke="#94a3b8" stroke-width="2.5" fill="none"/>
+  <!-- Corde M(t) M(t + Δt) -->
+  <line x1="255" y1="200" x2="358.8" y2="132.8" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <!-- Vecteur position OM -->
+  <line x1="60" y1="260" x2="253" y2="200.6" stroke="#334155" stroke-width="2" marker-end="url(#pointe-sombre)"/>
+  <!-- Vecteur vitesse v, tangent en M -->
+  <line x1="255" y1="200" x2="344.4" y2="155.3" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#pointe-violette)"/>
+
+  <!-- Points -->
+  <g fill="#334155">
+    <circle cx="255" cy="200" r="4"/>
+    <circle cx="60" cy="260" r="2.5"/>
+  </g>
+  <circle cx="358.8" cy="132.8" r="3.5" fill="#64748b"/>
+
+  <!-- Étiquettes -->
+  <g font-family="Georgia,serif" font-size="15" fill="#334155">
+    <text x="48" y="278" text-anchor="end">O</text>
+    <text x="262" y="223" text-anchor="start"><tspan font-style="italic">M</tspan>(<tspan font-style="italic">t</tspan>)</text>
+    <text x="146" y="222" text-anchor="start" font-style="italic">OM</text>
+    <text x="79" y="281" text-anchor="start" font-style="italic">i</text>
+    <text x="40" y="246" text-anchor="start" font-style="italic">j</text>
+  </g>
+  <text x="367" y="142" font-family="Georgia,serif" font-size="14" fill="#64748b" text-anchor="start"><tspan font-style="italic">M</tspan>(<tspan font-style="italic">t</tspan> + Δ<tspan font-style="italic">t</tspan>)</text>
+  <text x="290" y="166" font-family="Georgia,serif" font-size="17" fill="#7c3aed" font-style="italic">v</text>
+  <!-- Flèches au-dessus des noms de vecteurs -->
+  <g stroke="#334155" stroke-width="1.2" fill="none">
+    <path d="M 146 206 L 170 206 M 166 203.5 L 170 206 L 166 208.5"/>
+    <path d="M 77 266 L 87 266 M 84 264 L 87 266 L 84 268"/>
+    <path d="M 38 231 L 48 231 M 45 229 L 48 231 L 45 233"/>
+  </g>
+  <path d="M 288 150 L 299 150 M 296 148 L 299 150 L 296 152" stroke="#7c3aed" stroke-width="1.2" fill="none"/>
+</svg>

@@ -1,0 +1,684 @@
+[
+  {
+    "id": "tb-newton-champ-uniforme-001",
+    "chapitre": "newton-champ-uniforme",
+    "notions": [
+      "n-newton-champ-uniforme-deuxieme-loi",
+      "n-newton-champ-uniforme-centre-masse-referentiel",
+      "n-newton-champ-uniforme-pesanteur"
+    ],
+    "capacites": [
+      "bo-pc-newton-01",
+      "bo-pc-newton-02",
+      "bo-pc-newton-03",
+      "bo-pc-newton-04",
+      "bo-pc-newton-05",
+      "bo-pc-newton-06",
+      "bo-pc-newton-07",
+      "bo-pc-champ-uniforme-01",
+      "bo-pc-champ-uniforme-07",
+      "bo-pc-mouvement-06",
+      "bo-pc-mouvement-08",
+      "bo-pc-mouvement-11"
+    ],
+    "titre": "Un drone sauveteur lâche une bouée",
+    "points": 5,
+    "duree": 50,
+    "calculatrice": false,
+    "ordre": 10,
+    "preambule": "Sur certaines plages, un drone peut apporter une bouée à un nageur en difficulté avant l'arrivée des sauveteurs. On étudie plusieurs phases de son vol dans le référentiel terrestre.\n\n**Données** : intensité de la pesanteur $g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$, soit $9{,}8\\ \\mathrm{m \\cdot s^{-2}}$ ; masse du drone $m_D = 3{,}0\\ \\mathrm{kg}$ ; masse de la bouée, encore pliée, $m_B = 1{,}0\\ \\mathrm{kg}$.\n\n**Document 1 — Le drone et sa bouée.** Le drone porte quatre hélices identiques, disposées symétriquement autour de son axe vertical. La bouée pend sous le drone, retenue par un crochet, sur ce même axe : son centre est $40\\ \\mathrm{cm}$ sous le centre du drone. Le centre de masse $G$ de l'ensemble {drone + bouée} est sur l'axe vertical du drone, $10\\ \\mathrm{cm}$ sous le centre du drone. L'air exerce sur les hélices une force notée $\\vec{F}$. Pendant les phases 1 et 2, $\\vec{F}$ est verticale et les autres actions de l'air sur l'ensemble sont négligées.\n\n**Document 2 — Les phases du vol.** Toute la mission dure environ deux minutes.\n\n- Phase 1, décollage : le drone s'élève verticalement. Sur un axe $(Oz)$ vertical orienté vers le haut, d'origine le point de décollage, l'altitude de $G$ est $z(t) = 0{,}60\\,t^2$ pendant les quatre premières secondes ($z$ en mètres, $t$ en secondes).\n- Phase 2, vol stationnaire : le drone reste immobile au-dessus de la mer, le temps de repérer le nageur.\n- Phase 3, vol horizontal : le drone se déplace en ligne droite, horizontalement, à la vitesse constante $v = 6{,}0\\ \\mathrm{m \\cdot s^{-1}}$ ; la bouée est alors à la hauteur $H = 19{,}6\\ \\mathrm{m}$ au-dessus de la mer.\n- Phase 4, largage : le crochet s'ouvre et la bouée tombe vers le nageur. Elle ne se gonfle qu'au contact de l'eau ; pendant sa chute, on néglige les actions de l'air sur elle.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Justifier qualitativement la position du centre de masse $G$ de l'ensemble {drone + bouée} donnée dans le document 1.",
+        "points": 0.5,
+        "revoir": "l-newton-champ-uniforme-003",
+        "indices": [
+          "Relis la définition « Centre de masse d'un système » : quel rôle jouent la symétrie du système et la répartition de sa masse ?",
+          "Repère d'abord un axe de symétrie de l'ensemble, puis compare les masses des deux parties placées sur cet axe."
+        ],
+        "attenduCorrecteur": "- $G$ sur l'axe vertical du drone : c'est un axe de symétrie de l'ensemble (hélices disposées symétriquement, bouée sur l'axe) : 0,25 pt.\n- $G$ plus près du centre du drone que de celui de la bouée, car le drone ($3{,}0\\ \\mathrm{kg}$) est la partie la plus lourde : 0,25 pt.",
+        "solution": "Les quatre hélices sont disposées symétriquement autour de l'axe vertical du drone, et la bouée pend sur ce même axe : c'est un axe de symétrie de l'ensemble {drone + bouée}. Le centre de masse $G$ est donc sur cet axe.\n\nLe centre de masse se rapproche des parties les plus lourdes. Le drone, de masse $3{,}0\\ \\mathrm{kg}$, est trois fois plus lourd que la bouée, de masse $1{,}0\\ \\mathrm{kg}$ : $G$ est entre les deux centres, bien plus près de celui du drone ($10\\ \\mathrm{cm}$) que de celui de la bouée ($40 - 10 = 30\\ \\mathrm{cm}$).\n\nLa position donnée par le document 1 est donc cohérente : sur l'axe de symétrie, du côté de la partie la plus lourde."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Justifier que le référentiel terrestre peut être considéré comme galiléen pour étudier cette mission.",
+        "points": 0.5,
+        "revoir": "l-newton-champ-uniforme-007",
+        "indices": [
+          "Relis la définition « Référentiel galiléen » : à quelle durée faut-il comparer celle du mouvement étudié ?",
+          "Le référentiel terrestre tourne avec la Terre : en combien de temps fait-il un tour ? Compare à la durée de la mission (document 2)."
+        ],
+        "attenduCorrecteur": "- Comparaison de deux durées : la mission dure environ deux minutes, très peu devant la durée d'un tour de la Terre sur elle-même, environ un jour : 0,25 pt.\n- Conclusion : la rotation de la Terre a un effet négligeable pendant la mission, le référentiel terrestre peut être considéré comme galiléen : 0,25 pt.",
+        "solution": "Le référentiel terrestre tourne avec la Terre, qui fait un tour sur elle-même en un jour environ. La mission dure environ deux minutes, une durée très courte devant un jour : pendant la mission, la rotation de la Terre a un effet négligeable sur le mouvement étudié.\n\nLe référentiel terrestre peut donc être considéré comme galiléen pour cette étude.",
+        "erreurFrequente": "Écrire « le référentiel terrestre est galiléen car le sol est immobile » : le sol tourne avec la Terre. La justification attendue compare la durée du mouvement étudié à celle de la rotation de la Terre."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Phase 2. Déterminer les caractéristiques (direction, sens et valeur) de la force $\\vec{F}$ exercée par l'air sur les hélices pendant le vol stationnaire.",
+        "points": 0.75,
+        "revoir": "l-newton-champ-uniforme-020",
+        "indices": [
+          "Le drone est immobile : relis la définition « Équilibre d'un système ». Que vaut alors la somme des forces extérieures ?",
+          "Fais le bilan des forces extérieures sur l'ensemble {drone + bouée}, de masse $m_D + m_B$ : son poids et la force $\\vec{F}$. Écris que leur somme est nulle."
+        ],
+        "reponse": {
+          "type": "numerique",
+          "valeur": 39,
+          "tolerance": 0.5,
+          "unite": "\\mathrm{N}",
+          "chiffresSignificatifs": 2
+        },
+        "attenduCorrecteur": "- Système {drone + bouée}, de masse $m = m_D + m_B = 4{,}0\\ \\mathrm{kg}$, immobile dans un référentiel galiléen, donc à l'équilibre : $\\sum \\vec{F}_{\\text{ext}} = \\vec{0}$ : 0,25 pt.\n- Bilan : poids $\\vec{P}$, vertical vers le bas, et $\\vec{F}$ ; $\\vec{P} + \\vec{F} = \\vec{0}$, donc $\\vec{F} = -\\vec{P}$ : verticale, vers le haut : 0,25 pt.\n- Valeur $F = (m_D + m_B)\\,g = 4{,}0 \\times 9{,}8 \\approx 39\\ \\mathrm{N}$, avec l'unité : 0,25 pt.",
+        "solution": "Système : l'ensemble {drone + bouée}, de masse $m = m_D + m_B = 3{,}0 + 1{,}0 = 4{,}0\\ \\mathrm{kg}$ ; référentiel terrestre, considéré comme galiléen (question 2).\n\nBilan des forces extérieures : le poids $\\vec{P}$ de l'ensemble, vertical, vers le bas, de valeur $P = m\\,g$ ; la force $\\vec{F}$ exercée par l'air sur les hélices.\n\nEn vol stationnaire, $G$ est immobile : l'ensemble est à l'équilibre, donc $\\vec{a}_G = \\vec{0}$. D'après la deuxième loi de Newton, $\\vec{P} + \\vec{F} = \\vec{0}$, soit $\\vec{F} = -\\vec{P}$.\n\n$\\vec{F}$ a donc la même direction que le poids et le sens opposé : elle est verticale, vers le haut. Sa valeur est $F = P = m\\,g = 4{,}0 \\times 9{,}8 = 39{,}2\\ \\mathrm{N}$, soit $F \\approx 39\\ \\mathrm{N}$ avec deux chiffres significatifs, comme les données."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Phase 1. En exploitant l'équation horaire $z(t)$, déterminer la valeur de la force $\\vec{F}$ pendant le décollage. Comparer à la valeur trouvée à la question 3.",
+        "points": 1,
+        "revoir": "l-newton-champ-uniforme-018",
+        "indices": [
+          "Le mouvement est connu et on cherche une force : relis l'exemple « Du mouvement aux forces : une voiture freine ». Commence par l'accélération, en dérivant deux fois $z(t)$.",
+          "Projette la deuxième loi de Newton sur l'axe $(Oz)$ orienté vers le haut : $\\vec{F}$ compte positivement, le poids négativement. Isole ensuite $F$."
+        ],
+        "reponse": {
+          "type": "numerique",
+          "valeur": 44,
+          "tolerance": 0.5,
+          "unite": "\\mathrm{N}",
+          "chiffresSignificatifs": 2
+        },
+        "attenduCorrecteur": "- Dérivées : $v_z(t) = 1{,}2\\,t$, puis $a_z = 1{,}2\\ \\mathrm{m \\cdot s^{-2}}$, constante et positive : 0,25 pt.\n- Deuxième loi de Newton projetée sur $(Oz)$ : $F - m\\,g = m\\,a_z$, signes justifiés par l'orientation de l'axe : 0,25 pt.\n- $F = m\\,(g + a_z) = 4{,}0 \\times 11{,}0 = 44\\ \\mathrm{N}$, avec l'unité : 0,25 pt.\n- Comparaison : $F$ est plus grande qu'en vol stationnaire ; l'écart, $4{,}8\\ \\mathrm{N}$, est égal à $m\\,a_z$ et accélère l'ensemble vers le haut : 0,25 pt.",
+        "solution": "On dérive $z(t) = 0{,}60\\,t^2$ pour obtenir les coordonnées de la vitesse, puis de l'accélération de $G$ :\n\n$$v_z(t) = \\frac{\\mathrm{d}z}{\\mathrm{d}t} = 1{,}2\\,t \\qquad a_z = \\frac{\\mathrm{d}v_z}{\\mathrm{d}t} = 1{,}2\\ \\mathrm{m \\cdot s^{-2}}$$\n\nL'accélération est constante, verticale, vers le haut : le mouvement est rectiligne uniformément accéléré.\n\nSystème : {drone + bouée}, de masse $m = 4{,}0\\ \\mathrm{kg}$, dans le référentiel terrestre considéré comme galiléen. Forces : le poids $\\vec{P}$, vertical, vers le bas, et $\\vec{F}$, verticale, vers le haut. Deuxième loi de Newton : $\\vec{P} + \\vec{F} = m\\,\\vec{a}_G$. En projection sur l'axe $(Oz)$ orienté vers le haut :\n\n$$-m\\,g + F = m\\,a_z \\quad \\text{donc} \\quad F = m\\,(g + a_z) = 4{,}0 \\times (9{,}8 + 1{,}2) = 4{,}0 \\times 11{,}0 = 44\\ \\mathrm{N}$$\n\nPendant le décollage, $F = 44\\ \\mathrm{N}$ : c'est plus qu'en vol stationnaire ($39{,}2\\ \\mathrm{N}$). L'écart, $44 - 39{,}2 = 4{,}8\\ \\mathrm{N}$, est égal à $m\\,a_z = 4{,}0 \\times 1{,}2 = 4{,}8\\ \\mathrm{N}$ : c'est ce surplus qui accélère l'ensemble vers le haut.",
+        "erreurFrequente": "Écrire $F = m\\,a_z = 4{,}8\\ \\mathrm{N}$ en oubliant le poids : la deuxième loi de Newton porte sur la somme de toutes les forces extérieures."
+      },
+      {
+        "id": "q5",
+        "label": "5.",
+        "enonce": "Phase 3. Que peut-on dire de la somme des forces extérieures qui s'exercent sur l'ensemble {drone + bouée} pendant le vol horizontal ? Justifier.",
+        "points": 0.5,
+        "revoir": "l-newton-champ-uniforme-020",
+        "indices": [
+          "Caractérise d'abord le mouvement de $G$ pendant cette phase : forme de la trajectoire, et valeur de la vitesse.",
+          "Mouvement rectiligne uniforme : que vaut le vecteur accélération ? Applique ensuite la deuxième loi de Newton."
+        ],
+        "attenduCorrecteur": "- Mouvement rectiligne (ligne droite) et uniforme (vitesse constante), donc $\\vec{a}_G = \\vec{0}$ : 0,25 pt.\n- Deuxième loi de Newton : $\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}_G = \\vec{0}$ ; les forces se compensent, bien que le drone avance : 0,25 pt.",
+        "solution": "Pendant le vol horizontal, $G$ se déplace en ligne droite à vitesse constante : son mouvement est rectiligne uniforme. Son vecteur vitesse ne change pas, donc $\\vec{a}_G = \\vec{0}$.\n\nD'après la deuxième loi de Newton, dans le référentiel terrestre considéré comme galiléen : $\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}_G = \\vec{0}$.\n\nLa somme des forces extérieures est nulle : les forces se compensent, alors que le drone avance. C'est le principe d'inertie.",
+        "erreurFrequente": "Penser qu'il faut une force vers l'avant puisque le drone avance : les forces déterminent la variation du vecteur vitesse, pas la vitesse elle-même. En ligne droite et à vitesse constante, leur somme est nulle."
+      },
+      {
+        "id": "q6",
+        "label": "6.",
+        "enonce": "Phase 4. On prend une nouvelle origine des dates : $t = 0$ à l'instant où le crochet s'ouvre, alors que le drone vole comme dans la phase 3 ; à cet instant, la bouée, qui vient d'être décrochée, a encore la même vitesse que le drone. On étudie le mouvement du centre de masse de la bouée dans un repère $(O\\,;\\,\\vec{i},\\,\\vec{j})$ : $O$ est à la surface de la mer, à la verticale du point de largage ; $\\vec{i}$ est horizontal, dans le sens du vol du drone ; $\\vec{j}$ est vertical, vers le haut.",
+        "points": 1.75,
+        "sousQuestions": [
+          {
+            "id": "q6a",
+            "label": "a)",
+            "enonce": "Montrer que les équations horaires du mouvement de la bouée s'écrivent $x(t) = 6{,}0\\,t$ et $y(t) = -4{,}9\\,t^2 + 19{,}6$ ($x$ et $y$ en mètres, $t$ en secondes).",
+            "points": 0.75,
+            "revoir": "l-newton-champ-uniforme-030",
+            "indices": [
+              "Après le largage, quelle force s'exerce sur la bouée ? Déduis-en son accélération, puis relis la méthode « Comment établir les équations horaires d'un mouvement dans un champ uniforme ? ».",
+              "Au moment du largage, la bouée se déplace encore avec le drone : quelles sont les coordonnées de sa vitesse initiale ? Et celles de sa position initiale ?"
+            ],
+            "attenduCorrecteur": "- Bouée soumise à son seul poids (actions de l'air négligées), donc en chute libre ; deuxième loi de Newton : $\\vec{a} = \\vec{g}$, d'où $a_x = 0$ et $a_y = -g$ : 0,25 pt.\n- Conditions initiales : la bouée a la vitesse du drone (énoncé), horizontale, d'où $v_{x0} = 6{,}0\\ \\mathrm{m \\cdot s^{-1}}$ et $v_{y0} = 0$ ; position initiale $x_0 = 0$ et $y_0 = 19{,}6\\ \\mathrm{m}$ : 0,25 pt.\n- Primitives successives : $v_x = 6{,}0$ et $v_y = -9{,}8\\,t$, puis $x(t) = 6{,}0\\,t$ et $y(t) = -4{,}9\\,t^2 + 19{,}6$ : 0,25 pt.",
+            "solution": "Système : la bouée, dans le référentiel terrestre considéré comme galiléen. Après le largage, elle n'est soumise qu'à son poids, les actions de l'air étant négligées : elle est en chute libre. La deuxième loi de Newton donne $m_B\\,\\vec{g} = m_B\\,\\vec{a}$, donc $\\vec{a} = \\vec{g}$. Comme $\\vec{g}$ est vertical, vers le bas, de sens opposé à $\\vec{j}$ : $a_x = 0$ et $a_y = -g = -9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.\n\nConditions initiales : jusqu'à $t = 0$, la bouée est accrochée au drone et se déplace avec lui. Sa vitesse initiale est donc celle du drone : horizontale, dans le sens de $\\vec{i}$, de valeur $6{,}0\\ \\mathrm{m \\cdot s^{-1}}$, soit $v_{x0} = 6{,}0\\ \\mathrm{m \\cdot s^{-1}}$ et $v_{y0} = 0$. Sa position initiale est $x_0 = 0$ et $y_0 = H = 19{,}6\\ \\mathrm{m}$.\n\nVitesse, en cherchant une primitive de chaque coordonnée de $\\vec{a}$ : $v_x(t) = 6{,}0$ et $v_y(t) = -9{,}8\\,t$.\n\nPosition, en cherchant une primitive de chaque coordonnée de $\\vec{v}$ :\n\n$$x(t) = 6{,}0\\,t \\qquad y(t) = -\\frac{1}{2} \\times 9{,}8\\,t^2 + 19{,}6 = -4{,}9\\,t^2 + 19{,}6$$\n\nVérification à $t = 0$ : $x = 0$ et $y = 19{,}6\\ \\mathrm{m}$, c'est bien le point de largage.",
+            "erreurFrequente": "Prendre une vitesse initiale nulle, comme si la bouée était lâchée par un drone immobile : au départ, elle a la vitesse horizontale du drone."
+          },
+          {
+            "id": "q6b",
+            "label": "b)",
+            "enonce": "Le drone doit lâcher la bouée avant d'arriver à la verticale du nageur. À quelle distance horizontale du nageur doit-il la lâcher pour qu'elle tombe juste à côté de lui ? Toute démarche, même non aboutie, sera valorisée.",
+            "points": 1,
+            "revoir": "l-newton-champ-uniforme-033",
+            "indices": [
+              "Cherche d'abord la date à laquelle la bouée touche l'eau : que vaut alors $y$ ?",
+              "Résous $-4{,}9\\,t^2 + 19{,}6 = 0$ en gardant la solution positive, puis calcule l'abscisse $x$ de la bouée à cette date."
+            ],
+            "reponse": {
+              "type": "numerique",
+              "valeur": 12,
+              "tolerance": 0.5,
+              "unite": "\\mathrm{m}",
+              "chiffresSignificatifs": 2
+            },
+            "attenduCorrecteur": "- Arrivée à la surface de l'eau traduite par $y = 0$ : $t^2 = \\dfrac{19{,}6}{4{,}9} = 4{,}0\\ \\mathrm{s^2}$, donc $t = 2{,}0\\ \\mathrm{s}$ (solution positive) : 0,5 pt.\n- Distance parcourue horizontalement pendant la chute : $x(2{,}0) = 6{,}0 \\times 2{,}0 = 12\\ \\mathrm{m}$ : 0,25 pt.\n- Conclusion rédigée : le drone lâche la bouée $12\\ \\mathrm{m}$ avant d'être à la verticale du nageur : 0,25 pt.",
+            "solution": "La bouée touche l'eau quand $y = 0$ : $-4{,}9\\,t^2 + 19{,}6 = 0$, soit $t^2 = \\dfrac{19{,}6}{4{,}9} = 4{,}0\\ \\mathrm{s^2}$.\n\nCette équation a deux solutions, $2{,}0\\ \\mathrm{s}$ et $-2{,}0\\ \\mathrm{s}$ ; seule la positive a un sens, car la chute commence à $t = 0$. La chute dure donc $2{,}0\\ \\mathrm{s}$.\n\nPendant cette durée, la bouée avance horizontalement de $x(2{,}0) = 6{,}0 \\times 2{,}0 = 12\\ \\mathrm{m}$.\n\nPour que la bouée tombe à côté du nageur, le drone doit la lâcher $12\\ \\mathrm{m}$ avant d'arriver à sa verticale, distance mesurée à l'horizontale. Remarque : le drone, qui garde la même vitesse horizontale, se trouve juste au-dessus de la bouée quand elle touche l'eau.",
+            "erreurFrequente": "Lâcher la bouée à la verticale du nageur : elle tomberait $12\\ \\mathrm{m}$ plus loin, car elle garde la vitesse horizontale du drone pendant toute sa chute."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tb-newton-champ-uniforme-002",
+    "chapitre": "newton-champ-uniforme",
+    "notions": [
+      "n-newton-champ-uniforme-pesanteur",
+      "n-newton-champ-uniforme-deuxieme-loi",
+      "n-newton-champ-uniforme-centre-masse-referentiel"
+    ],
+    "capacites": [
+      "bo-pc-champ-uniforme-01",
+      "bo-pc-champ-uniforme-06",
+      "bo-pc-champ-uniforme-07",
+      "bo-pc-champ-uniforme-08",
+      "bo-pc-newton-02",
+      "bo-pc-newton-03",
+      "bo-pc-newton-06",
+      "bo-pc-newton-07",
+      "bo-pc-champ-uniforme-14"
+    ],
+    "titre": "Un service au volley-ball : bon ou faute ?",
+    "points": 6,
+    "duree": 60,
+    "calculatrice": true,
+    "ordre": 20,
+    "preambule": "Au volley-ball, le service met le ballon en jeu depuis l'arrière de la ligne de fond. Lors d'un service en suspension, le joueur saute et frappe le ballon au-dessus de sa tête. On étudie un tel service.\n\n**Document 1 — Le terrain et la règle.** Le terrain est un rectangle de longueur $18{,}0\\ \\mathrm{m}$, partagé en deux camps égaux par un filet. Le haut du filet est à $2{,}43\\ \\mathrm{m}$ du sol. Le service est bon si le ballon passe au-dessus du filet, puis touche le sol dans le camp adverse, ligne de fond comprise. Un service traverse le terrain en un peu plus d'une seconde.\n\n**Document 2 — Le service étudié (figure ci-dessous).** Le joueur frappe le ballon au point $A$, à la verticale de sa ligne de fond, à la hauteur $h = 3{,}00\\ \\mathrm{m}$. La vitesse initiale $\\vec{v}_0$ a pour valeur $v_0 = 16{,}0\\ \\mathrm{m \\cdot s^{-1}}$ et fait l'angle $\\alpha = 10{,}0^\\circ$ au-dessus de l'horizontale, dans le plan vertical perpendiculaire au filet. On utilise le repère $(O\\,;\\,\\vec{i},\\,\\vec{j},\\,\\vec{k})$ : $O$ est au sol, à la verticale de $A$ ; $\\vec{i}$ est horizontal, vers le filet ; $\\vec{j}$ est vertical, vers le haut ; $\\vec{k}$ est horizontal, perpendiculaire au plan de la figure. L'instant $t = 0$ est celui de la frappe.\n\n**Hypothèses** : le ballon est modélisé par son centre de masse $G$ ; on néglige les actions de l'air sur le ballon, ainsi que ses dimensions devant celles du terrain.\n\n**Données** : $g = 9{,}81\\ \\mathrm{m \\cdot s^{-2}}$ ; masse du ballon $m = 270\\ \\mathrm{g}$ ; $\\cos 10{,}0^\\circ = 0{,}9848$ ; $\\sin 10{,}0^\\circ = 0{,}1736$ ; $\\tan 10{,}0^\\circ = \\dfrac{\\sin 10{,}0^\\circ}{\\cos 10{,}0^\\circ} = 0{,}1763$.",
+    "figure": {
+      "type": "image",
+      "data": {
+        "src": "terminale/physique-chimie/newton-champ-uniforme/tb-volley-service.svg",
+        "alt": "Service au volley-ball vu de côté, sans souci d'échelle. Le repère a pour origine O, au sol, sur la ligne de fond du serveur : l'axe Ox est horizontal, vers le filet, l'axe Oy vertical, vers le haut. Le ballon est frappé au point A, sur l'axe Oy, à la hauteur h au-dessus du sol. En A, le vecteur vitesse initiale v0 est incliné de l'angle alpha au-dessus de l'horizontale, vers le filet. Le filet est à 9,00 m de O ; son haut est à 2,43 m du sol. La ligne de fond adverse est à 18,0 m de O. À droite, le vecteur champ de pesanteur g est vertical, vers le bas. La trajectoire du ballon n'est pas dessinée.",
+        "width": 640,
+        "height": 310
+      },
+      "caption": "Document 2 : le service vu de côté, sans souci d'échelle (l'angle α est agrandi pour la lisibilité). Le filet est à 9,00 m de O, la ligne de fond adverse à 18,0 m."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Accélération du ballon.",
+        "points": 1,
+        "sousQuestions": [
+          {
+            "id": "q1a",
+            "label": "a)",
+            "enonce": "Justifier que le référentiel terrestre peut être considéré comme galiléen pour étudier ce service.",
+            "points": 0.25,
+            "revoir": "l-newton-champ-uniforme-007",
+            "indices": [
+              "Compare la durée du service (document 1) à la durée d'un tour de la Terre sur elle-même."
+            ],
+            "attenduCorrecteur": "- Le service dure un peu plus d'une seconde, très peu devant un jour, durée d'un tour de la Terre sur elle-même : le référentiel terrestre peut être considéré comme galiléen : 0,25 pt.",
+            "solution": "Le ballon traverse le terrain en un peu plus d'une seconde (document 1), une durée très courte devant celle d'un tour de la Terre sur elle-même, environ un jour, soit $8{,}6 \\times 10^4\\ \\mathrm{s}$. Pendant le service, la rotation de la Terre a un effet négligeable : le référentiel terrestre peut être considéré comme galiléen."
+          },
+          {
+            "id": "q1b",
+            "label": "b)",
+            "enonce": "En appliquant la deuxième loi de Newton, montrer que le vecteur accélération du centre de masse du ballon est égal au champ de pesanteur $\\vec{g}$. En déduire ses coordonnées $a_x$, $a_y$ et $a_z$ dans le repère du document 2.",
+            "points": 0.75,
+            "revoir": "l-newton-champ-uniforme-027",
+            "indices": [
+              "Fais le bilan des forces extérieures sur le ballon avec les hypothèses de l'énoncé : combien en reste-t-il ?",
+              "Écris $\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}_G$ avec cette seule force, puis projette $\\vec{g}$ sur les axes : il est vertical, vers le bas, alors que $\\vec{j}$ est orienté vers le haut."
+            ],
+            "attenduCorrecteur": "- Système (le ballon), référentiel terrestre galiléen, bilan des forces : le poids $\\vec{P} = m\\,\\vec{g}$ seul, les actions de l'air étant négligées : 0,25 pt.\n- Deuxième loi de Newton $m\\,\\vec{g} = m\\,\\vec{a}_G$, simplification par $m$ : $\\vec{a}_G = \\vec{g}$ : 0,25 pt.\n- Coordonnées $a_x = 0$, $a_y = -g$ et $a_z = 0$, le signe étant justifié par l'orientation de $\\vec{j}$ : 0,25 pt.",
+            "solution": "Système : le ballon, de masse $m$ et de centre de masse $G$ ; référentiel terrestre, considéré comme galiléen (question 1.a).\n\nBilan des forces extérieures : les actions de l'air étant négligées, le ballon n'est soumis qu'à son poids $\\vec{P} = m\\,\\vec{g}$.\n\nDeuxième loi de Newton : $\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}_G$, soit $m\\,\\vec{g} = m\\,\\vec{a}_G$. On simplifie par $m$ : $\\vec{a}_G = \\vec{g}$.\n\nLe vecteur $\\vec{g}$ est vertical, vers le bas, de sens opposé à $\\vec{j}$ : $\\vec{g} = -g\\,\\vec{j}$. Les coordonnées de l'accélération sont donc $a_x = 0$, $a_y = -g = -9{,}81\\ \\mathrm{m \\cdot s^{-2}}$ et $a_z = 0$. La masse du ballon n'intervient pas."
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Équations horaires.",
+        "points": 1.25,
+        "sousQuestions": [
+          {
+            "id": "q2a",
+            "label": "a)",
+            "enonce": "Établir les équations horaires $x(t)$, $y(t)$ et $z(t)$ du mouvement du centre de masse du ballon, en fonction de $v_0$, $\\alpha$, $g$, $h$ et $t$.",
+            "points": 1,
+            "revoir": "l-newton-champ-uniforme-031",
+            "indices": [
+              "Projette d'abord $\\vec{v}_0$ sur les axes, à l'aide de la figure du document 2 : relis l'exemple « Établir les équations horaires d'un lancer ».",
+              "Sur chaque axe, cherche une primitive de la coordonnée de l'accélération ; la constante est la coordonnée de $\\vec{v}_0$. Recommence pour la position : la constante est alors la coordonnée de $A$."
+            ],
+            "attenduCorrecteur": "- Conditions initiales : $v_{x0} = v_0\\cos\\alpha$, $v_{y0} = v_0\\sin\\alpha$, $v_{z0} = 0$ ; position initiale $(0\\,;\\,h\\,;\\,0)$ : 0,25 pt.\n- Vitesse par primitives : $v_x(t) = v_0\\cos\\alpha$, $v_y(t) = -g\\,t + v_0\\sin\\alpha$, $v_z(t) = 0$ : 0,25 pt.\n- Position par primitives : $x(t) = (v_0\\cos\\alpha)\\,t$, $y(t) = -\\frac{1}{2}\\,g\\,t^2 + (v_0\\sin\\alpha)\\,t + h$, $z(t) = 0$, vérifiées à $t = 0$ : 0,5 pt.",
+            "solution": "Conditions initiales. Le vecteur $\\vec{v}_0$, incliné de $\\alpha$ au-dessus de l'horizontale dans le plan $(O\\,;\\,\\vec{i},\\,\\vec{j})$, a pour coordonnées $v_{x0} = v_0\\cos\\alpha$ (côté adjacent à $\\alpha$), $v_{y0} = v_0\\sin\\alpha$ (côté opposé) et $v_{z0} = 0$. À $t = 0$, le ballon est en $A$, de coordonnées $(0\\,;\\,h\\,;\\,0)$.\n\nVitesse : on cherche une primitive de chaque coordonnée de $\\vec{a}_G$, la constante étant la coordonnée de $\\vec{v}_0$ :\n\n$$v_x(t) = v_0\\cos\\alpha \\qquad v_y(t) = -g\\,t + v_0\\sin\\alpha \\qquad v_z(t) = 0$$\n\nPosition : on cherche une primitive de chaque coordonnée de $\\vec{v}$, la constante étant la coordonnée de $A$ :\n\n$$x(t) = (v_0\\cos\\alpha)\\,t \\qquad y(t) = -\\frac{1}{2}\\,g\\,t^2 + (v_0\\sin\\alpha)\\,t + h \\qquad z(t) = 0$$\n\nVérification à $t = 0$ : $x = 0$, $y = h$ et $z = 0$, c'est bien le point $A$.",
+            "erreurFrequente": "Oublier la constante $h$ dans $y(t)$ : à $t = 0$, on doit retrouver la hauteur de la frappe, $y(0) = h$."
+          },
+          {
+            "id": "q2b",
+            "label": "b)",
+            "enonce": "Montrer que le mouvement du ballon est plan et préciser dans quel plan il a lieu.",
+            "points": 0.25,
+            "revoir": "l-newton-champ-uniforme-027",
+            "indices": [
+              "Regarde l'équation horaire $z(t)$ : que vaut-elle à chaque instant ?"
+            ],
+            "attenduCorrecteur": "- $z(t) = 0$ à chaque instant : le mouvement a lieu dans le plan $(O\\,;\\,\\vec{i},\\,\\vec{j})$, plan vertical qui contient $\\vec{v}_0$ : 0,25 pt.",
+            "solution": "D'après la question 2.a, $z(t) = 0$ à chaque instant : le centre de masse du ballon reste dans le plan $(O\\,;\\,\\vec{i},\\,\\vec{j})$. Le mouvement est plan ; il a lieu dans le plan vertical qui contient $\\vec{v}_0$, perpendiculaire au filet."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Montrer que l'équation de la trajectoire du ballon s'écrit $y = -\\dfrac{g}{2\\,v_0^2\\cos^2\\alpha}\\,x^2 + (\\tan\\alpha)\\,x + h$, puis qu'avec les valeurs du document 2 elle devient $y = -1{,}98 \\times 10^{-2}\\,x^2 + 0{,}176\\,x + 3{,}00$ ($x$ et $y$ en mètres).",
+        "points": 1.25,
+        "revoir": "l-newton-champ-uniforme-034",
+        "indices": [
+          "Relis la méthode « Comment établir l'équation de la trajectoire ? » : quelle équation horaire permet d'exprimer simplement $t$ en fonction de $x$ ?",
+          "Remplace $t$ par cette expression dans $y(t)$ et simplifie : $v_0$ disparaît du terme en $x$. Pour les valeurs numériques, n'arrondis pas les étapes intermédiaires."
+        ],
+        "attenduCorrecteur": "- $t = \\dfrac{x}{v_0\\cos\\alpha}$, tiré de $x(t)$ avec $\\cos\\alpha \\neq 0$, et reporté dans $y(t)$ : 0,25 pt.\n- Simplifications menant à l'expression littérale demandée ($t^2 = \\dfrac{x^2}{v_0^2\\cos^2\\alpha}$, $\\dfrac{\\sin\\alpha}{\\cos\\alpha} = \\tan\\alpha$) : 0,5 pt.\n- Coefficients : $\\dfrac{9{,}81}{2 \\times 16{,}0^2 \\times 0{,}9848^2} \\approx 1{,}98 \\times 10^{-2}\\ \\mathrm{m^{-1}}$ et $\\tan\\alpha \\approx 0{,}176$ ; $h = 3{,}00\\ \\mathrm{m}$ : 0,5 pt.",
+        "solution": "Le lancer n'est pas vertical : $\\cos\\alpha \\neq 0$. De $x(t) = (v_0\\cos\\alpha)\\,t$, on tire $t = \\dfrac{x}{v_0\\cos\\alpha}$, que l'on remplace dans $y(t)$ :\n\n$$y = -\\frac{1}{2}\\,g\\,\\frac{x^2}{v_0^2\\cos^2\\alpha} + v_0\\sin\\alpha \\times \\frac{x}{v_0\\cos\\alpha} + h = -\\frac{g}{2\\,v_0^2\\cos^2\\alpha}\\,x^2 + (\\tan\\alpha)\\,x + h$$\n\ncar $v_0$ se simplifie dans le deuxième terme et $\\dfrac{\\sin\\alpha}{\\cos\\alpha} = \\tan\\alpha$.\n\nValeurs numériques :\n\n- $2\\,v_0^2\\cos^2\\alpha = 2 \\times 16{,}0^2 \\times 0{,}9848^2 \\approx 496{,}6\\ \\mathrm{m^2 \\cdot s^{-2}}$, donc $\\dfrac{g}{2\\,v_0^2\\cos^2\\alpha} = \\dfrac{9{,}81}{496{,}6} \\approx 1{,}98 \\times 10^{-2}\\ \\mathrm{m^{-1}}$ ;\n- $\\tan\\alpha = 0{,}1763 \\approx 0{,}176$ ;\n- $h = 3{,}00\\ \\mathrm{m}$.\n\nL'équation de la trajectoire s'écrit donc $y = -1{,}98 \\times 10^{-2}\\,x^2 + 0{,}176\\,x + 3{,}00$ : c'est une portion de parabole."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Le service est-il bon ? Justifier la réponse à l'aide de l'équation de la trajectoire et des documents. Toute démarche, même non aboutie, sera valorisée.",
+        "points": 1.5,
+        "revoir": "l-newton-champ-uniforme-035",
+        "indices": [
+          "Le document 1 pose deux conditions : traduis chacune par une condition sur la hauteur $y$ du ballon en une abscisse $x$ que tu lis sur la figure.",
+          "Calcule la hauteur du ballon à l'aplomb du filet, en $x = 9{,}00\\ \\mathrm{m}$, puis au-dessus de la ligne de fond adverse, en $x = 18{,}0\\ \\mathrm{m}$. Que signifie une valeur négative ?"
+        ],
+        "attenduCorrecteur": "- Traduction des deux conditions : passer au-dessus du filet, $y(9{,}00) > 2{,}43\\ \\mathrm{m}$ ; toucher le sol au plus tard sur la ligne de fond adverse, $y(18{,}0) \\leq 0$ : 0,5 pt.\n- $y(9{,}00) \\approx 2{,}98\\ \\mathrm{m} > 2{,}43\\ \\mathrm{m}$ : le ballon passe au-dessus du filet : 0,25 pt.\n- $y(18{,}0) \\approx -0{,}25\\ \\mathrm{m} < 0$ (ou $\\approx -0{,}23\\ \\mathrm{m}$ avec les coefficients non arrondis, à accepter aussi) : le ballon a touché le sol avant la ligne de fond ; comme il était encore en l'air au-dessus du filet, il tombe dans le camp adverse : 0,5 pt.\n- Conclusion rédigée : le service est bon : 0,25 pt.",
+        "solution": "D'après le document 1, le service est bon si deux conditions sont remplies.\n\n**Passer au-dessus du filet.** Le filet est à $9{,}00\\ \\mathrm{m}$ de $O$ ; à cette abscisse, le ballon est à la hauteur\n\n$$y(9{,}00) = -1{,}98 \\times 10^{-2} \\times 9{,}00^2 + 0{,}176 \\times 9{,}00 + 3{,}00 = -1{,}60 + 1{,}58 + 3{,}00 \\approx 2{,}98\\ \\mathrm{m}$$\n\nC'est plus que $2{,}43\\ \\mathrm{m}$ : le ballon passe au-dessus du filet, avec une marge d'environ $55\\ \\mathrm{cm}$.\n\n**Retomber dans le camp adverse.** La ligne de fond adverse est à $18{,}0\\ \\mathrm{m}$ de $O$. L'équation donne\n\n$$y(18{,}0) = -1{,}98 \\times 10^{-2} \\times 18{,}0^2 + 0{,}176 \\times 18{,}0 + 3{,}00 = -6{,}42 + 3{,}17 + 3{,}00 \\approx -0{,}25\\ \\mathrm{m}$$\n\nUne hauteur négative n'est pas atteinte : elle signifie que le ballon a déjà touché le sol avant d'arriver à l'aplomb de la ligne de fond. Comme il était encore en l'air au-dessus du filet ($y > 0$ en $x = 9{,}00\\ \\mathrm{m}$), il a touché le sol entre le filet et la ligne de fond adverse, donc dans le camp adverse. (Avec des coefficients non arrondis, on trouve $-0{,}23\\ \\mathrm{m}$ : la conclusion ne change pas.)\n\n**Conclusion** : le ballon passe au-dessus du filet et retombe dans le camp adverse : le service est bon.",
+        "erreurFrequente": "Ne vérifier que le passage au-dessus du filet : un service trop long, qui retombe derrière la ligne de fond adverse, est faute lui aussi."
+      },
+      {
+        "id": "q5",
+        "label": "5.",
+        "enonce": "Le joueur garde le même point de frappe et la même direction de $\\vec{v}_0$, mais frappe plus ou moins fort. Montrer que le ballon retombe dans le camp adverse, et non derrière la ligne de fond, seulement si $v_0$ ne dépasse pas une valeur $v_{\\max}$, que l'on calculera. Commenter le service étudié.",
+        "points": 1,
+        "revoir": "l-newton-champ-uniforme-034",
+        "indices": [
+          "Reprends la condition « le ballon touche le sol avant la ligne de fond adverse », $y(18{,}0) \\leq 0$, avec l'expression littérale de la trajectoire de la question 3, en gardant $v_0$ comme inconnue.",
+          "Isole $v_0^2$ dans l'inégalité : $v_0^2$ et $\\cos^2\\alpha$ sont positifs, on peut donc multiplier par ces quantités sans changer le sens de l'inégalité."
+        ],
+        "reponse": {
+          "type": "numerique",
+          "valeur": 16.3,
+          "tolerance": 0.1,
+          "unite": "\\mathrm{m \\cdot s^{-1}}",
+          "chiffresSignificatifs": 3
+        },
+        "attenduCorrecteur": "- Condition $y(L) \\leq 0$, avec $L = 18{,}0\\ \\mathrm{m}$, écrite avec l'expression littérale de la trajectoire : 0,25 pt.\n- Inégalité résolue : $v_0^2 \\leq \\dfrac{g\\,L^2}{2\\cos^2\\alpha\\,(L\\tan\\alpha + h)}$ : 0,25 pt.\n- $v_{\\max} \\approx 16{,}3\\ \\mathrm{m \\cdot s^{-1}}$, avec l'unité : 0,25 pt.\n- Commentaire : $16{,}0\\ \\mathrm{m \\cdot s^{-1}}$ est à peine inférieure à $v_{\\max}$ ; un service un peu plus fort serait faute, dans le cadre du modèle sans frottement : 0,25 pt.",
+        "solution": "On note $L = 18{,}0\\ \\mathrm{m}$ la distance de $O$ à la ligne de fond adverse. Le ballon touche le sol avant cette ligne si sa hauteur calculée en $x = L$ est négative ou nulle :\n\n$$-\\frac{g\\,L^2}{2\\,v_0^2\\cos^2\\alpha} + L\\tan\\alpha + h \\leq 0 \\quad \\text{soit} \\quad L\\tan\\alpha + h \\leq \\frac{g\\,L^2}{2\\,v_0^2\\cos^2\\alpha}$$\n\nOn multiplie les deux membres par $v_0^2$, qui est positif, puis on divise par $L\\tan\\alpha + h$, positif lui aussi :\n\n$$v_0^2 \\leq \\frac{g\\,L^2}{2\\cos^2\\alpha\\,(L\\tan\\alpha + h)}$$\n\nNumériquement, $L\\tan\\alpha + h = 18{,}0 \\times 0{,}1763 + 3{,}00 \\approx 6{,}17\\ \\mathrm{m}$, et :\n\n$$v_0^2 \\leq \\frac{9{,}81 \\times 18{,}0^2}{2 \\times 0{,}9848^2 \\times 6{,}17} \\approx 265\\ \\mathrm{m^2 \\cdot s^{-2}} \\quad \\text{donc} \\quad v_0 \\leq v_{\\max} \\approx 16{,}3\\ \\mathrm{m \\cdot s^{-1}}$$\n\nCommentaire : le service étudié, à $16{,}0\\ \\mathrm{m \\cdot s^{-1}}$, est à moins de $2\\ \\%$ de cette limite. C'est un service risqué : frappé à peine plus fort, il serait faute. Il ne faut pas non plus frapper trop doucement : le même calcul, fait au niveau du filet, montre qu'il faut au moins $13{,}8\\ \\mathrm{m \\cdot s^{-1}}$ environ pour passer au-dessus. En réalité, les frottements de l'air ralentissent le ballon, qui retombe un peu plus court que prévu par le modèle."
+      }
+    ]
+  },
+  {
+    "id": "tb-newton-champ-uniforme-003",
+    "chapitre": "newton-champ-uniforme",
+    "notions": [
+      "n-newton-champ-uniforme-energie",
+      "n-newton-champ-uniforme-pesanteur"
+    ],
+    "capacites": [
+      "bo-pc-champ-uniforme-05",
+      "bo-pc-champ-uniforme-11",
+      "bo-pc-champ-uniforme-12",
+      "bo-pc-champ-uniforme-13",
+      "bo-pc-champ-uniforme-01",
+      "bo-pc-champ-uniforme-07",
+      "bo-pc-mouvement-06",
+      "bo-pc-mouvement-09"
+    ],
+    "titre": "Lancer du poids : les énergies d'une boule filmée",
+    "points": 5,
+    "duree": 50,
+    "calculatrice": true,
+    "ordre": 30,
+    "preambule": "Au lancer du poids, l'athlète pousse une boule métallique d'une seule main. Lors d'un entraînement, une lanceuse est filmée de profil par une caméra fixe. On étudie le mouvement du centre de masse $G$ de la boule après qu'elle a quitté la main, dans le référentiel terrestre, considéré comme galiléen. Le repère $(O\\,;\\,\\vec{i},\\,\\vec{j})$ a pour origine $O$ le point du sol à la verticale du lâcher ; $\\vec{i}$ est horizontal, dans le sens du lancer, et $\\vec{j}$ vertical, vers le haut. L'instant $t = 0$ est celui du lâcher.\n\n**Données** : masse de la boule $m = 4{,}00\\ \\mathrm{kg}$ ; $g = 9{,}81\\ \\mathrm{m \\cdot s^{-2}}$ ; énergie potentielle de pesanteur $E_{pp} = m\\,g\\,y$, nulle au niveau du sol.\n\n**Document 1 — Pointage.** Le logiciel de pointage relève la position de $G$ toutes les $\\tau = 0{,}100\\ \\mathrm{s}$, de $t = 0$ à $t = 1{,}20\\ \\mathrm{s}$. Les coordonnées obtenues sont recopiées dans le programme Python de la question 2.\n\n**Document 2 — Modélisation.** Le logiciel modélise les positions pointées par les fonctions\n\n$$x(t) = 8{,}50\\,t \\qquad y(t) = -4{,}91\\,t^2 + 8{,}00\\,t + 2{,}10$$\n\n($x$ et $y$ en mètres, $t$ en secondes).\n\n**Document 3 — Les trois énergies (figure ci-dessous).** Le programme de la question 2, une fois complété, trace l'énergie cinétique, l'énergie potentielle de pesanteur et l'énergie mécanique de la boule en fonction du temps. Ce sont les courbes A, B et C, dans un ordre que l'on ne précise pas.",
+    "figure": {
+      "type": "image",
+      "data": {
+        "src": "terminale/physique-chimie/newton-champ-uniforme/tb-lancer-poids-energies.svg",
+        "alt": "Graphique de trois énergies, en joules, en fonction du temps t, en secondes, de 0,1 s à 1,1 s. Courbe A : elle part d'environ 112 J, augmente jusqu'à environ 210 J vers t = 0,8 s, puis diminue légèrement jusqu'à 195 J. Courbe B : elle reste presque horizontale, entre 353 J et 358 J. Courbe C : elle part d'environ 244 J, diminue jusqu'à un minimum d'environ 143 J vers t = 0,8 s, puis remonte jusqu'à 158 J. Les courbes A et C se croisent vers t = 0,4 s.",
+        "width": 560,
+        "height": 340
+      },
+      "caption": "Document 3 : les trois énergies de la boule, calculées par le programme complété, de t = 0,1 s à t = 1,1 s."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Exploitation de la modélisation (document 2).",
+        "points": 1.25,
+        "sousQuestions": [
+          {
+            "id": "q1a",
+            "label": "a)",
+            "enonce": "Déterminer les coordonnées $a_x$ et $a_y$ du vecteur accélération de $G$. Montrer que ce résultat est compatible avec une chute libre.",
+            "points": 0.75,
+            "revoir": "l-newton-champ-uniforme-060",
+            "indices": [
+              "Dérive deux fois $x(t)$, puis deux fois $y(t)$ : tu obtiens les coordonnées de la vitesse, puis celles de l'accélération.",
+              "En chute libre, la deuxième loi de Newton donne $\\vec{a}_G = \\vec{g}$. Que valent alors $a_x$ et $a_y$ dans ce repère ? Compare avec tes résultats."
+            ],
+            "attenduCorrecteur": "- Dérivées : $v_x = 8{,}50$ et $v_y = -9{,}82\\,t + 8{,}00$, puis $a_x = 0$ et $a_y = -9{,}82\\ \\mathrm{m \\cdot s^{-2}}$ : 0,25 pt.\n- En chute libre, $\\vec{a}_G = \\vec{g}$, soit $a_x = 0$ et $a_y = -g = -9{,}81\\ \\mathrm{m \\cdot s^{-2}}$ : 0,25 pt.\n- Comparaison : écart d'environ $0{,}1\\ \\%$ ; le mouvement est compatible avec une chute libre, les actions de l'air sont négligeables : 0,25 pt.",
+            "solution": "On dérive les fonctions du document 2 :\n\n$$v_x(t) = 8{,}50 \\qquad v_y(t) = -2 \\times 4{,}91\\,t + 8{,}00 = -9{,}82\\,t + 8{,}00$$\n\npuis :\n\n$$a_x = 0 \\qquad a_y = -9{,}82\\ \\mathrm{m \\cdot s^{-2}}$$\n\nEn chute libre, la boule n'est soumise qu'à son poids, et la deuxième loi de Newton donne $\\vec{a}_G = \\vec{g}$. Comme $\\vec{g}$ est vertical, vers le bas, on attend $a_x = 0$ et $a_y = -g = -9{,}81\\ \\mathrm{m \\cdot s^{-2}}$.\n\nLes valeurs mesurées sont $a_x = 0$ et $a_y = -9{,}82\\ \\mathrm{m \\cdot s^{-2}}$ : l'écart relatif sur $a_y$ vaut $\\dfrac{9{,}82 - 9{,}81}{9{,}81} \\approx 0{,}1\\ \\%$. Le mouvement est compatible avec une chute libre : les actions de l'air sur la boule sont négligeables."
+          },
+          {
+            "id": "q1b",
+            "label": "b)",
+            "enonce": "En déduire la valeur $v_0$ de la vitesse de la boule au moment du lâcher.",
+            "points": 0.5,
+            "revoir": "l-newton-champ-uniforme-056",
+            "indices": [
+              "Les coordonnées de la vitesse initiale sont celles de $\\vec{v}$ à $t = 0$, dans les expressions obtenues à la question 1.a.",
+              "La valeur d'un vecteur se calcule à partir de ses coordonnées : $v_0 = \\sqrt{v_{x0}^2 + v_{y0}^2}$."
+            ],
+            "reponse": {
+              "type": "numerique",
+              "valeur": 11.7,
+              "tolerance": 0.05,
+              "unite": "\\mathrm{m \\cdot s^{-1}}",
+              "chiffresSignificatifs": 3
+            },
+            "attenduCorrecteur": "- $v_{x0} = 8{,}50\\ \\mathrm{m \\cdot s^{-1}}$ et $v_{y0} = 8{,}00\\ \\mathrm{m \\cdot s^{-1}}$, lues à $t = 0$ : 0,25 pt.\n- $v_0 = \\sqrt{8{,}50^2 + 8{,}00^2} \\approx 11{,}7\\ \\mathrm{m \\cdot s^{-1}}$, avec l'unité : 0,25 pt.",
+            "solution": "À $t = 0$ : $v_{x0} = 8{,}50\\ \\mathrm{m \\cdot s^{-1}}$ et $v_{y0} = -9{,}82 \\times 0 + 8{,}00 = 8{,}00\\ \\mathrm{m \\cdot s^{-1}}$.\n\n$$v_0 = \\sqrt{v_{x0}^2 + v_{y0}^2} = \\sqrt{8{,}50^2 + 8{,}00^2} = \\sqrt{136{,}25} \\approx 11{,}7\\ \\mathrm{m \\cdot s^{-1}}$$"
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Le programme Python ci-dessous exploite les positions pointées. Les lignes A et B, repérées par un commentaire, sont incomplètes.",
+        "code": {
+          "langage": "python",
+          "source": "import matplotlib.pyplot as plt\n\nm = 4.00     # masse de la boule (kg)\ng = 9.81     # intensité de la pesanteur (N/kg)\ntau = 0.100  # durée entre deux positions pointées (s)\n# Positions pointées (m), une toutes les 0.100 s à partir de t = 0\nx = [0.00, 0.85, 1.71, 2.55, 3.40, 4.24, 5.10, 5.96, 6.80, 7.65, 8.51, 9.35, 10.20]\ny = [2.10, 2.85, 3.50, 4.06, 4.52, 4.87, 5.13, 5.30, 5.36, 5.33, 5.19, 4.96, 4.64]\n\nt, Ec, Epp, Em = [], [], [], []\nfor i in range(1, len(x) - 1):\n    vx = (x[i + 1] - x[i - 1]) / (2 * tau)\n    vy = (y[i + 1] - y[i - 1]) / (2 * tau)\n    ec = ...  # ligne A : énergie cinétique (J), à compléter\n    ep = ...  # ligne B : énergie potentielle de pesanteur (J), à compléter\n    t.append(i * tau)\n    Ec.append(ec)\n    Epp.append(ep)\n    Em.append(ec + ep)\n    print(\"t =\", round(i * tau, 1), \"s : Em =\", round(ec + ep), \"J\")\n\nplt.plot(t, Ec, \"o-\")\nplt.plot(t, Epp, \"o-\")\nplt.plot(t, Em, \"o-\")\nplt.xlabel(\"t (s)\")\nplt.ylabel(\"énergie (J)\")\nplt.show()"
+        },
+        "points": 1,
+        "sousQuestions": [
+          {
+            "id": "q2a",
+            "label": "a)",
+            "enonce": "Compléter les lignes A et B du programme.",
+            "points": 0.5,
+            "revoir": "l-newton-champ-uniforme-062",
+            "indices": [
+              "Relis le rappel « Énergies et travail d'une force » : quelles sont les expressions de $E_c$ et de $E_{pp}$ ? Au point $M_i$, la vitesse se calcule à partir de $\\texttt{vx}$ et $\\texttt{vy}$.",
+              "La valeur de la vitesse vérifie $v^2 = v_x^2 + v_y^2$, et en Python le carré s'écrit $\\texttt{** 2}$. Pour $E_{pp}$ : quelle liste du programme contient les altitudes, et quel indice désigne le point $M_i$ ?"
+            ],
+            "attenduCorrecteur": "- Ligne A : $\\texttt{ec = 0.5 * m * (vx ** 2 + vy ** 2)}$, avec $v^2 = v_x^2 + v_y^2$ : 0,25 pt.\n- Ligne B : $\\texttt{ep = m * g * y[i]}$, avec l'altitude du point $M_i$ : 0,25 pt.",
+            "solution": "L'énergie cinétique est $E_c = \\frac{1}{2}\\,m\\,v^2$, avec $v^2 = v_x^2 + v_y^2$ au point $M_i$. Ligne A :\n\n$$\\texttt{ec = 0.5 * m * (vx ** 2 + vy ** 2)}$$\n\nL'énergie potentielle de pesanteur est $E_{pp} = m\\,g\\,y$, avec l'altitude $y$ du point $M_i$, c'est-à-dire $\\texttt{y[i]}$. Ligne B :\n\n$$\\texttt{ep = m * g * y[i]}$$",
+            "erreurFrequente": "Écrire $\\texttt{0.5 * m * vx ** 2}$ : on oublie alors la coordonnée verticale de la vitesse. L'énergie cinétique dépend de la valeur de la vitesse, $v = \\sqrt{v_x^2 + v_y^2}$."
+          },
+          {
+            "id": "q2b",
+            "label": "b)",
+            "enonce": "Expliquer pourquoi le programme ne calcule les énergies ni au premier ni au dernier point pointé.",
+            "points": 0.5,
+            "revoir": "l-mouvement-040",
+            "indices": [
+              "Regarde les positions utilisées pour calculer $\\texttt{vx}$ au point $M_i$, puis les bornes de la boucle $\\texttt{for}$.",
+              "Au premier point, $M_0$, quelle position faudrait-il connaître pour calculer la vitesse approchée ? Et au dernier point ?"
+            ],
+            "attenduCorrecteur": "- La vitesse approchée en $M_i$ utilise les deux positions qui l'encadrent, $M_{i-1}$ et $M_{i+1}$ (d'où la division par $2\\tau$) : 0,25 pt.\n- Au premier point, il n'y a pas de position précédente ; au dernier, pas de position suivante : la boucle va donc de $i = 1$ à l'avant-dernier indice : 0,25 pt.",
+            "solution": "Au point $M_i$, la vitesse approchée est calculée avec les deux positions qui l'encadrent, $M_{i-1}$ et $M_{i+1}$, séparées de $2\\tau$ : $v_x \\approx \\dfrac{x_{i+1} - x_{i-1}}{2\\tau}$.\n\nAu premier point, $M_0$, il faudrait la position $M_{-1}$, qui n'a pas été pointée ; au dernier point, il faudrait la position suivante, qui n'existe pas non plus. La vitesse, donc l'énergie cinétique, ne peut pas y être calculée : c'est pourquoi la boucle commence à $i = 1$ et s'arrête à l'avant-dernier point ($\\texttt{range(1, len(x) - 1)}$ s'arrête à $\\texttt{len(x) - 2}$)."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Exploitation du document 3.",
+        "points": 1,
+        "sousQuestions": [
+          {
+            "id": "q3a",
+            "label": "a)",
+            "enonce": "Attribuer chacune des courbes A, B et C à l'énergie qu'elle représente. Justifier.",
+            "points": 0.5,
+            "revoir": "l-newton-champ-uniforme-060",
+            "indices": [
+              "Repère, grâce au document 2 ou au programme, l'instant où la boule est au plus haut. Que fait alors l'énergie potentielle de pesanteur ? Et la valeur de la vitesse ?",
+              "Au sommet, la vitesse est horizontale : l'énergie cinétique y est minimale, mais pas nulle. L'énergie mécanique est la somme des deux autres."
+            ],
+            "attenduCorrecteur": "- Courbe A : $E_{pp}$, qui augmente pendant la montée puis diminue, comme l'altitude $y$, maximale vers $t = 0{,}8\\ \\mathrm{s}$ : 0,25 pt.\n- Courbe C : $E_c$, qui diminue puis augmente, minimale au sommet mais non nulle ; courbe B : $E_m = E_c + E_{pp}$, au-dessus des deux autres et presque constante : 0,25 pt.",
+            "solution": "D'après le programme, la boule est au plus haut vers $t = 0{,}8\\ \\mathrm{s}$ (altitude maximale $5{,}36\\ \\mathrm{m}$).\n\n- $E_{pp} = m\\,g\\,y$ varie comme l'altitude : elle augmente pendant la montée, est maximale au sommet, puis diminue. C'est la **courbe A**.\n- $E_c = \\frac{1}{2}\\,m\\,v^2$ diminue pendant la montée, car la boule ralentit, puis augmente à la descente. Au sommet, elle est minimale mais pas nulle : la vitesse y est horizontale, de valeur $v_x \\approx 8{,}50\\ \\mathrm{m \\cdot s^{-1}}$. C'est la **courbe C**.\n- $E_m = E_c + E_{pp}$ est la somme des deux autres : elle est toujours au-dessus de chacune, et presque constante. C'est la **courbe B**."
+          },
+          {
+            "id": "q3b",
+            "label": "b)",
+            "enonce": "Avec le programme complété, la console affiche des valeurs de l'énergie mécanique comprises entre $353\\ \\mathrm{J}$ et $358\\ \\mathrm{J}$. Que peut-on en conclure sur les actions de l'air ? Ce résultat est-il cohérent avec celui de la question 1.a ?",
+            "points": 0.5,
+            "revoir": "l-newton-champ-uniforme-055",
+            "indices": [
+              "Relis la propriété « Théorème de l'énergie cinétique et conservation de l'énergie mécanique » : à quelle condition $E_m$ se conserve-t-elle ?",
+              "Compare l'écart entre les valeurs extrêmes affichées à leur valeur moyenne : cet écart relatif est-il grand, pour des positions pointées au centimètre près ?"
+            ],
+            "attenduCorrecteur": "- $E_m$ quasi constante : écart d'environ $5\\ \\mathrm{J}$ sur $355\\ \\mathrm{J}$, soit environ $1\\ \\%$, attribuable aux imprécisions du pointage : 0,25 pt.\n- $E_m$ se conserve si seul le poids travaille : les actions de l'air sont négligeables, en accord avec $a_y \\approx -g$ trouvé à la question 1.a : 0,25 pt.",
+            "solution": "Les valeurs de $E_m$ restent comprises entre $353\\ \\mathrm{J}$ et $358\\ \\mathrm{J}$ : l'écart, $5\\ \\mathrm{J}$ environ, représente à peu près $1\\ \\%$ de la valeur moyenne, $355\\ \\mathrm{J}$. Les positions n'étant pointées qu'au centimètre près, cette petite dispersion s'explique par les imprécisions du pointage : l'énergie mécanique se conserve.\n\nOr l'énergie mécanique se conserve quand seul le poids travaille. Les actions de l'air sur la boule sont donc négligeables. C'est cohérent avec la question 1.a, où l'accélération mesurée, $a_y = -9{,}82\\ \\mathrm{m \\cdot s^{-2}}$, est celle d'une chute libre."
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "On admet que la coordonnée verticale de la vitesse initiale vaut $v_{y0} = 8{,}00\\ \\mathrm{m \\cdot s^{-1}}$ et que la boule est lâchée à l'altitude $h = 2{,}10\\ \\mathrm{m}$. Montrer, par un raisonnement énergétique, que l'altitude maximale atteinte par la boule est $y_S = h + \\dfrac{v_{y0}^2}{2\\,g}$. Calculer $y_S$ et comparer au pointage.",
+        "points": 1,
+        "revoir": "l-newton-champ-uniforme-056",
+        "indices": [
+          "Écris la conservation de l'énergie mécanique entre le lâcher et le sommet $S$ de la trajectoire. Au sommet, la vitesse n'est pas nulle : que vaut-elle ?",
+          "Au sommet, $v_y = 0$, et $v_x$ n'a pas changé depuis le lâcher. Simplifie par $m$, puis utilise $v_0^2 = v_{x0}^2 + v_{y0}^2$."
+        ],
+        "reponse": {
+          "type": "numerique",
+          "valeur": 5.36,
+          "tolerance": 0.02,
+          "unite": "\\mathrm{m}",
+          "chiffresSignificatifs": 3
+        },
+        "attenduCorrecteur": "- Conservation de $E_m$ justifiée (seul le poids travaille, question 3.b) entre le lâcher et le sommet : $\\frac{1}{2}\\,m\\,v_0^2 + m\\,g\\,h = \\frac{1}{2}\\,m\\,v_S^2 + m\\,g\\,y_S$ : 0,25 pt.\n- Au sommet, $v_y = 0$ et $v_x$ est constante, donc $v_S = v_{x0}$, non nulle : 0,25 pt.\n- Expression établie, avec $v_0^2 - v_{x0}^2 = v_{y0}^2$ : 0,25 pt.\n- $y_S = 2{,}10 + \\dfrac{8{,}00^2}{2 \\times 9{,}81} \\approx 5{,}36\\ \\mathrm{m}$, en accord avec le point le plus haut pointé ($5{,}36\\ \\mathrm{m}$) : 0,25 pt.",
+        "solution": "Seul le poids travaille (question 3.b) : l'énergie mécanique de la boule se conserve entre le lâcher, à l'altitude $h$ avec la vitesse $v_0$, et le sommet $S$, à l'altitude $y_S$ avec la vitesse $v_S$ :\n\n$$\\frac{1}{2}\\,m\\,v_0^2 + m\\,g\\,h = \\frac{1}{2}\\,m\\,v_S^2 + m\\,g\\,y_S$$\n\nAu sommet, la coordonnée verticale de la vitesse est nulle ; la coordonnée horizontale, elle, reste égale à $v_{x0}$ pendant tout le mouvement, car $a_x = 0$. Donc $v_S = v_{x0}$, qui n'est pas nulle.\n\nOn divise par $m$, puis on isole $y_S$ :\n\n$$y_S = h + \\frac{v_0^2 - v_{x0}^2}{2\\,g} = h + \\frac{v_{y0}^2}{2\\,g}$$\n\ncar $v_0^2 = v_{x0}^2 + v_{y0}^2$.\n\nNumériquement : $y_S = 2{,}10 + \\dfrac{8{,}00^2}{2 \\times 9{,}81} = 2{,}10 + 3{,}26 \\approx 5{,}36\\ \\mathrm{m}$.\n\nLe point le plus haut pointé, à $t = 0{,}800\\ \\mathrm{s}$, est à $5{,}36\\ \\mathrm{m}$ : le bilan d'énergie est en accord avec le pointage.",
+        "erreurFrequente": "Écrire que la vitesse est nulle au sommet : on trouverait $y_S = h + \\dfrac{v_0^2}{2\\,g} \\approx 9{,}04\\ \\mathrm{m}$, bien trop haut. Seule la coordonnée verticale de la vitesse s'annule ; la boule garde sa vitesse horizontale."
+      },
+      {
+        "id": "q5",
+        "label": "5.",
+        "enonce": "Une athlète affirme : « Avec une boule plus lourde, lâchée au même endroit avec la même vitesse, la trajectoire serait plus basse, car le poids serait plus grand. » Discuter cette affirmation dans le cadre du modèle de la chute libre, puis en pratique.",
+        "points": 0.75,
+        "revoir": "l-newton-champ-uniforme-027",
+        "indices": [
+          "Dans le modèle de la chute libre, de quoi dépend l'accélération de la boule ? Relis la propriété « Chute libre dans un champ de pesanteur uniforme ».",
+          "Si l'accélération et les conditions initiales ne changent pas, que peux-tu dire des équations horaires ? Pense ensuite à ce qui change pour l'athlète pendant la poussée."
+        ],
+        "attenduCorrecteur": "- Deuxième loi de Newton : $m\\,\\vec{g} = m\\,\\vec{a}_G$, la masse se simplifie ; $\\vec{a}_G = \\vec{g}$ ne dépend pas de la masse : 0,25 pt.\n- Mêmes accélération et conditions initiales, donc mêmes équations horaires et même trajectoire : l'affirmation est fausse dans le cadre du modèle : 0,25 pt.\n- En pratique, une boule plus lourde est plus difficile à lancer aussi vite : avec la même poussée, elle part moins vite et retombe plus près : 0,25 pt.",
+        "solution": "Dans le modèle de la chute libre, la deuxième loi de Newton s'écrit $m\\,\\vec{g} = m\\,\\vec{a}_G$ : la masse se simplifie, et $\\vec{a}_G = \\vec{g}$, quelle que soit la masse de la boule. Le poids est plus grand pour une boule plus lourde, mais il faut aussi plus de force pour modifier sa vitesse : les deux effets se compensent exactement.\n\nAvec la même accélération et les mêmes conditions initiales (même point de lâcher, même vitesse initiale), on obtient les mêmes équations horaires, donc la même trajectoire. L'affirmation est fausse dans le cadre du modèle.\n\nEn pratique, la condition « avec la même vitesse » est difficile à remplir : pendant la poussée, la main exerce sur la boule une force limitée, et d'après la deuxième loi de Newton, une boule plus lourde acquiert alors une accélération plus faible. Elle quitte la main moins vite, et c'est pour cette raison qu'elle retombe plus près, pas parce qu'elle tomberait plus vite."
+      }
+    ]
+  },
+  {
+    "id": "tb-newton-champ-uniforme-004",
+    "chapitre": "newton-champ-uniforme",
+    "notions": [
+      "n-newton-champ-uniforme-champ-electrique",
+      "n-newton-champ-uniforme-deuxieme-loi"
+    ],
+    "capacites": [
+      "bo-pc-champ-uniforme-02",
+      "bo-pc-champ-uniforme-03",
+      "bo-pc-champ-uniforme-09",
+      "bo-pc-newton-03",
+      "bo-pc-newton-07",
+      "bo-pc-champ-uniforme-14"
+    ],
+    "titre": "Imprimer une date avec un jet d'encre",
+    "points": 6,
+    "duree": 60,
+    "calculatrice": true,
+    "ordre": 40,
+    "preambule": "Les dates imprimées sur les emballages sont souvent tracées par une imprimante à jet d'encre continu. Chaque caractère est formé de points, laissés chacun par une goutte d'encre. Pour placer un point plus ou moins haut, l'imprimante dévie la goutte entre deux plaques, d'autant plus qu'elle est chargée.\n\n**Document 1 — Principe (figure ci-dessous).**\n\n- La buse émet horizontalement des gouttes d'encre identiques, toutes à la même vitesse $v_0$.\n- En traversant l'électrode de charge, chaque goutte reçoit une charge électrique $q$ négative, réglée goutte par goutte. Les gouttes qui ne doivent pas imprimer ne sont pas chargées : elles vont tout droit dans une gouttière, qui récupère l'encre.\n- Les gouttes entrent au point $O$, à égale distance de deux plaques horizontales, $P_1$ en haut et $P_2$ en bas, qui forment un condensateur plan soumis à la tension $U$. Les gouttes chargées sont déviées vers le haut et passent au-dessus de la gouttière.\n- En dehors des plaques, le champ électrique est nul. Après les plaques, les gouttes chargées parcourent la distance horizontale $D$ jusqu'au support à imprimer, vertical ; sur ce court trajet, l'effet de leur poids est négligeable.\n\nOn étudie le mouvement d'une goutte dans le référentiel terrestre, considéré comme galiléen, avec le repère $(O\\,;\\,\\vec{i},\\,\\vec{j})$ : $\\vec{i}$ est horizontal, dans le sens de $\\vec{v}_0$, et $\\vec{j}$ vertical, vers le haut. L'instant $t = 0$ est celui de l'entrée de la goutte en $O$. On néglige les actions de l'air sur les gouttes.\n\n**Document 2 — Champ d'un condensateur plan.** Entre les armatures d'un condensateur plan, distantes de $d$ et soumises à la tension $U$, le champ électrique est uniforme, de valeur $E = \\dfrac{U}{d}$.\n\n**Données** : masse d'une goutte $m = 1{,}0 \\times 10^{-10}\\ \\mathrm{kg}$ ; vitesse des gouttes $v_0 = 20\\ \\mathrm{m \\cdot s^{-1}}$ ; tension $U = 3{,}0\\ \\mathrm{kV}$ ; distance entre les plaques $d = 3{,}0\\ \\mathrm{mm}$ ; longueur des plaques $\\ell = 2{,}0\\ \\mathrm{cm}$ ; distance de la sortie des plaques au support $D = 3{,}0\\ \\mathrm{cm}$ ; $g = 9{,}81\\ \\mathrm{N \\cdot kg^{-1}}$.",
+    "figure": {
+      "type": "image",
+      "data": {
+        "src": "terminale/physique-chimie/newton-champ-uniforme/tb-imprimante-jet-encre.svg",
+        "alt": "Tête d'une imprimante à jet d'encre continu, vue de côté, sans souci d'échelle. À gauche, la buse émet horizontalement des gouttes, qui traversent l'électrode de charge. Elles entrent au point O, avec la vitesse v0 horizontale, entre deux plaques horizontales de longueur l, P1 en haut et P2 en bas, distantes de d ; O est à égale distance des deux plaques. En O, le vecteur i est horizontal, dans le sens de v0, et le vecteur j vertical, vers le haut. Les gouttes non chargées vont tout droit, en pointillés, jusqu'à une gouttière placée sur l'axe, après les plaques. À droite, le support à imprimer est vertical, à la distance D de la sortie des plaques. La trajectoire des gouttes chargées n'est pas dessinée.",
+        "width": 660,
+        "height": 250
+      },
+      "caption": "Document 1 : la tête d'impression vue de côté, sans souci d'échelle. La trajectoire des gouttes chargées n'est pas dessinée."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Le champ entre les plaques.",
+        "points": 1,
+        "sousQuestions": [
+          {
+            "id": "q1a",
+            "label": "a)",
+            "enonce": "Les gouttes, de charge négative, doivent être déviées vers le haut. Indiquer le sens que doit avoir le champ électrique $\\vec{E}$ entre les plaques, puis laquelle des deux plaques doit être chargée positivement.",
+            "points": 0.5,
+            "revoir": "l-newton-champ-uniforme-041",
+            "indices": [
+              "La force électrique sur la goutte est $\\vec{F} = q\\,\\vec{E}$, avec $q < 0$ : comment sont orientés $\\vec{F}$ et $\\vec{E}$ l'un par rapport à l'autre ?",
+              "Entre les armatures d'un condensateur plan, le champ est orienté de l'armature positive vers l'armature négative."
+            ],
+            "attenduCorrecteur": "- Force vers le haut et $q < 0$ : $\\vec{E}$ est de sens opposé à $\\vec{F}$, donc vertical, vers le bas, de $P_1$ vers $P_2$ : 0,25 pt.\n- Le champ va de la plaque positive vers la plaque négative : $P_1$ est chargée positivement (la goutte, négative, est attirée par la plaque positive) : 0,25 pt.",
+            "solution": "Pour que la goutte soit déviée vers le haut, la force électrique $\\vec{F} = q\\,\\vec{E}$ doit être orientée vers le haut. Comme $q < 0$, $\\vec{F}$ et $\\vec{E}$ sont de sens opposés : le champ $\\vec{E}$ doit être vertical, orienté vers le bas, de $P_1$ vers $P_2$.\n\nEntre les armatures d'un condensateur plan, le champ va de l'armature positive vers l'armature négative : $P_1$, en haut, doit être chargée positivement, et $P_2$ négativement. C'est cohérent : la goutte, chargée négativement, est attirée par la plaque positive."
+          },
+          {
+            "id": "q1b",
+            "label": "b)",
+            "enonce": "Calculer la valeur $E$ du champ. Pour que les gouttes très déviées ne touchent pas les plaques, un fabricant les écarte jusqu'à $d' = 6{,}0\\ \\mathrm{mm}$. Quelle tension doit-il appliquer pour garder le même champ ?",
+            "points": 0.5,
+            "revoir": "l-newton-champ-uniforme-042",
+            "indices": [
+              "Utilise l'expression du document 2, avec $U$ en volts et $d$ en mètres.",
+              "$E$ est proportionnel à $U$ et inversement proportionnel à $d$ : si $d$ double, que faut-il faire à $U$ pour que le quotient $\\dfrac{U}{d}$ ne change pas ?"
+            ],
+            "attenduCorrecteur": "- $E = \\dfrac{3{,}0 \\times 10^3}{3{,}0 \\times 10^{-3}} = 1{,}0 \\times 10^6\\ \\mathrm{V \\cdot m^{-1}}$, conversions faites : 0,25 pt.\n- $d$ doublée : il faut doubler $U$, soit $U' = 6{,}0\\ \\mathrm{kV}$, pour garder $E = \\dfrac{U}{d}$ : 0,25 pt.",
+            "solution": "Avec $U = 3{,}0\\ \\mathrm{kV} = 3{,}0 \\times 10^3\\ \\mathrm{V}$ et $d = 3{,}0\\ \\mathrm{mm} = 3{,}0 \\times 10^{-3}\\ \\mathrm{m}$ :\n\n$$E = \\frac{U}{d} = \\frac{3{,}0 \\times 10^3}{3{,}0 \\times 10^{-3}} = 1{,}0 \\times 10^6\\ \\mathrm{V \\cdot m^{-1}}$$\n\n$E$ est inversement proportionnel à $d$ : si l'on double $d$ sans changer $U$, le champ est divisé par deux. Pour le garder, il faut doubler aussi la tension : $U' = E\\,d' = 1{,}0 \\times 10^6 \\times 6{,}0 \\times 10^{-3} = 6{,}0 \\times 10^3\\ \\mathrm{V}$, soit $6{,}0\\ \\mathrm{kV}$."
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Dans la suite, les plaques sont distantes de $d = 3{,}0\\ \\mathrm{mm}$, comme dans les données, et l'on étudie une goutte de charge $q = -2{,}0 \\times 10^{-13}\\ \\mathrm{C}$. Montrer que son poids est négligeable devant la force électrique qu'elle subit entre les plaques.",
+        "points": 0.5,
+        "revoir": "l-newton-champ-uniforme-044",
+        "indices": [
+          "Calcule la valeur de chacune des deux forces : $F = |q|\\,E$ et $P = m\\,g$.",
+          "Compare-les par leur quotient $\\dfrac{F}{P}$ : combien de fois la force électrique est-elle plus grande ?"
+        ],
+        "attenduCorrecteur": "- $F = |q|\\,E = 2{,}0 \\times 10^{-7}\\ \\mathrm{N}$ et $P = m\\,g \\approx 9{,}8 \\times 10^{-10}\\ \\mathrm{N}$ : 0,25 pt.\n- $\\dfrac{F}{P} \\approx 2 \\times 10^2$ : le poids vaut environ $0{,}5\\ \\%$ de la force électrique, il est négligeable : 0,25 pt.",
+        "solution": "Force électrique : $F = |q|\\,E = 2{,}0 \\times 10^{-13} \\times 1{,}0 \\times 10^6 = 2{,}0 \\times 10^{-7}\\ \\mathrm{N}$.\n\nPoids : $P = m\\,g = 1{,}0 \\times 10^{-10} \\times 9{,}81 \\approx 9{,}8 \\times 10^{-10}\\ \\mathrm{N}$.\n\n$$\\frac{F}{P} = \\frac{2{,}0 \\times 10^{-7}}{9{,}8 \\times 10^{-10}} \\approx 2 \\times 10^2$$\n\nLa force électrique est environ $200$ fois plus grande que le poids, qui n'en représente qu'à peu près $0{,}5\\ \\%$ : le poids est négligeable entre les plaques. L'écart est bien moins spectaculaire que pour un électron, car une goutte est beaucoup plus lourde."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Le mouvement de la goutte entre les plaques.",
+        "points": 2,
+        "sousQuestions": [
+          {
+            "id": "q3a",
+            "label": "a)",
+            "enonce": "En appliquant la deuxième loi de Newton, établir les coordonnées $a_x$ et $a_y$ du vecteur accélération de la goutte, puis calculer $a_y$.",
+            "points": 0.5,
+            "revoir": "l-newton-champ-uniforme-046",
+            "indices": [
+              "Seule la force électrique compte : écris $q\\,\\vec{E} = m\\,\\vec{a}$, avec $\\vec{E}$ orienté vers le bas comme tu l'as trouvé au début de l'exercice.",
+              "Projette sur $\\vec{i}$ et sur $\\vec{j}$, avec $\\vec{E} = -E\\,\\vec{j}$ et $q = -|q|$ : les deux signes moins se compensent."
+            ],
+            "reponse": {
+              "type": "numerique",
+              "valeur": 2.0e3,
+              "toleranceRelative": 0.02,
+              "unite": "\\mathrm{m \\cdot s^{-2}}",
+              "chiffresSignificatifs": 2
+            },
+            "attenduCorrecteur": "- Deuxième loi de Newton $q\\,\\vec{E} = m\\,\\vec{a}$ (poids négligé), avec $\\vec{E} = -E\\,\\vec{j}$ et $q < 0$ : $a_x = 0$ et $a_y = \\dfrac{|q|\\,E}{m}$, vers le haut : 0,25 pt.\n- $a_y = \\dfrac{2{,}0 \\times 10^{-13} \\times 1{,}0 \\times 10^6}{1{,}0 \\times 10^{-10}} = 2{,}0 \\times 10^3\\ \\mathrm{m \\cdot s^{-2}}$ : 0,25 pt.",
+            "solution": "Système : la goutte, dans le référentiel terrestre considéré comme galiléen. Entre les plaques, seule la force électrique compte (question 2). Deuxième loi de Newton : $q\\,\\vec{E} = m\\,\\vec{a}$, donc $\\vec{a} = \\dfrac{q\\,\\vec{E}}{m}$.\n\nAvec $\\vec{E} = -E\\,\\vec{j}$ (vers le bas) et $q = -|q|$ : $\\vec{a} = \\dfrac{(-|q|) \\times (-E\\,\\vec{j})}{m} = \\dfrac{|q|\\,E}{m}\\,\\vec{j}$.\n\nD'où $a_x = 0$ et :\n\n$$a_y = \\frac{|q|\\,E}{m} = \\frac{2{,}0 \\times 10^{-13} \\times 1{,}0 \\times 10^6}{1{,}0 \\times 10^{-10}} = 2{,}0 \\times 10^3\\ \\mathrm{m \\cdot s^{-2}}$$\n\nL'accélération est constante, verticale, vers le haut, et vaut environ $200$ fois $g$."
+          },
+          {
+            "id": "q3b",
+            "label": "b)",
+            "enonce": "Établir les équations horaires $x(t)$ et $y(t)$ de la goutte entre les plaques. Montrer que sa trajectoire a pour équation $y = 2{,}5\\,x^2$ ($x$ et $y$ en mètres).",
+            "points": 0.75,
+            "revoir": "l-newton-champ-uniforme-044",
+            "indices": [
+              "Conditions initiales : la goutte est en $O$ à $t = 0$, avec la vitesse $\\vec{v}_0 = v_0\\,\\vec{i}$. Cherche des primitives de $a_x$ et de $a_y$, puis de $v_x$ et de $v_y$.",
+              "Exprime $t$ en fonction de $x$ grâce à $x(t)$, remplace dans $y(t)$ et simplifie, puis passe aux valeurs numériques."
+            ],
+            "attenduCorrecteur": "- Conditions initiales et primitives : $v_x = v_0$ et $v_y = a_y\\,t$, puis $x(t) = v_0\\,t$ et $y(t) = \\frac{1}{2}\\,a_y\\,t^2$ : 0,5 pt.\n- $t = \\dfrac{x}{v_0}$ reporté : $y = \\dfrac{a_y}{2\\,v_0^2}\\,x^2$, avec $\\dfrac{2{,}0 \\times 10^3}{2 \\times 20^2} = 2{,}5\\ \\mathrm{m^{-1}}$ : 0,25 pt.",
+            "solution": "Conditions initiales : à $t = 0$, la goutte est en $O$ ($x_0 = 0$ et $y_0 = 0$), avec la vitesse $\\vec{v}_0 = v_0\\,\\vec{i}$ ($v_{x0} = v_0$ et $v_{y0} = 0$).\n\nEn cherchant des primitives de $a_x = 0$ et de $a_y$, puis de $v_x$ et de $v_y$ :\n\n$$v_x(t) = v_0 \\qquad v_y(t) = a_y\\,t \\qquad x(t) = v_0\\,t \\qquad y(t) = \\frac{1}{2}\\,a_y\\,t^2$$\n\nDe $x = v_0\\,t$, on tire $t = \\dfrac{x}{v_0}$, que l'on reporte dans $y(t)$ :\n\n$$y = \\frac{1}{2}\\,a_y\\,\\frac{x^2}{v_0^2} = \\frac{a_y}{2\\,v_0^2}\\,x^2 \\quad \\text{avec} \\quad \\frac{a_y}{2\\,v_0^2} = \\frac{2{,}0 \\times 10^3}{2 \\times 20^2} = 2{,}5\\ \\mathrm{m^{-1}}$$\n\nLa trajectoire a pour équation $y = 2{,}5\\,x^2$ : c'est une portion de parabole, tournée vers le haut."
+          },
+          {
+            "id": "q3c",
+            "label": "c)",
+            "enonce": "Calculer la date $t_S$ à laquelle la goutte sort des plaques, sa déviation $y_S$ à cet instant et la coordonnée $v_{yS}$ de sa vitesse. Vérifier que la goutte ne touche pas la plaque $P_1$.",
+            "points": 0.75,
+            "revoir": "l-newton-champ-uniforme-044",
+            "indices": [
+              "La goutte sort des plaques quand $x = \\ell$ : utilise $x(t)$ pour trouver $t_S$, en convertissant $\\ell$ en mètres.",
+              "Calcule ensuite $y(t_S)$ et $v_y(t_S)$. Pour la plaque $P_1$, compare $y_S$ à la distance qui sépare $O$ de $P_1$."
+            ],
+            "attenduCorrecteur": "- $t_S = \\dfrac{\\ell}{v_0} = \\dfrac{2{,}0 \\times 10^{-2}}{20} = 1{,}0 \\times 10^{-3}\\ \\mathrm{s}$ : 0,25 pt.\n- $y_S = 2{,}5 \\times (2{,}0 \\times 10^{-2})^2 = 1{,}0 \\times 10^{-3}\\ \\mathrm{m}$ et $v_{yS} = a_y\\,t_S = 2{,}0\\ \\mathrm{m \\cdot s^{-1}}$ : 0,25 pt.\n- $y_S = 1{,}0\\ \\mathrm{mm} < \\dfrac{d}{2} = 1{,}5\\ \\mathrm{mm}$, la déviation étant maximale à la sortie : la goutte ne touche pas $P_1$ : 0,25 pt.",
+            "solution": "La goutte sort des plaques quand $x = \\ell = 2{,}0 \\times 10^{-2}\\ \\mathrm{m}$ : $v_0\\,t_S = \\ell$, donc $t_S = \\dfrac{\\ell}{v_0} = \\dfrac{2{,}0 \\times 10^{-2}}{20} = 1{,}0 \\times 10^{-3}\\ \\mathrm{s}$.\n\nÀ cet instant :\n\n- $y_S = 2{,}5 \\times (2{,}0 \\times 10^{-2})^2 = 2{,}5 \\times 4{,}0 \\times 10^{-4} = 1{,}0 \\times 10^{-3}\\ \\mathrm{m}$, soit $1{,}0\\ \\mathrm{mm}$ ;\n- $v_{yS} = a_y\\,t_S = 2{,}0 \\times 10^3 \\times 1{,}0 \\times 10^{-3} = 2{,}0\\ \\mathrm{m \\cdot s^{-1}}$, la coordonnée horizontale restant $v_x = v_0 = 20\\ \\mathrm{m \\cdot s^{-1}}$.\n\nLa goutte entre en $O$, à $\\dfrac{d}{2} = 1{,}5\\ \\mathrm{mm}$ de chaque plaque. Entre les plaques, $y$ augmente avec $x$ : la goutte est le plus haut à la sortie, où $y_S = 1{,}0\\ \\mathrm{mm} < 1{,}5\\ \\mathrm{mm}$. Elle ne touche donc pas la plaque $P_1$."
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Entre les plaques et le support. On admet qu'à la sortie des plaques $y_S = 1{,}0\\ \\mathrm{mm}$, $v_x = 20\\ \\mathrm{m \\cdot s^{-1}}$ et $v_{yS} = 2{,}0\\ \\mathrm{m \\cdot s^{-1}}$.",
+        "points": 1.25,
+        "sousQuestions": [
+          {
+            "id": "q4a",
+            "label": "a)",
+            "enonce": "Justifier qu'entre la sortie des plaques et le support, le mouvement de la goutte est rectiligne uniforme.",
+            "points": 0.5,
+            "revoir": "l-newton-champ-uniforme-048",
+            "indices": [
+              "Fais le bilan des forces après les plaques, avec les indications du document 1.",
+              "Si la somme des forces est nulle, que vaut le vecteur accélération ? Et que devient alors le vecteur vitesse ?"
+            ],
+            "attenduCorrecteur": "- Après les plaques : champ nul, donc plus de force électrique ; effet du poids et actions de l'air négligés : la somme des forces est nulle : 0,25 pt.\n- Deuxième loi de Newton : $\\vec{a} = \\vec{0}$, le vecteur vitesse garde la valeur et la direction qu'il a à la sortie : mouvement rectiligne uniforme : 0,25 pt.",
+            "solution": "Après les plaques, le champ électrique est nul : la goutte ne subit plus de force électrique. L'effet du poids et les actions de l'air étant négligés (document 1), la somme des forces qui s'exercent sur elle est nulle.\n\nD'après la deuxième loi de Newton, $\\vec{a} = \\vec{0}$ : le vecteur vitesse reste égal à celui de la sortie des plaques, en valeur et en direction. Le mouvement est rectiligne uniforme (principe d'inertie) : la goutte file en ligne droite, dans la direction qu'elle avait en quittant les plaques."
+          },
+          {
+            "id": "q4b",
+            "label": "b)",
+            "enonce": "Montrer que la goutte frappe le support $4{,}0\\ \\mathrm{mm}$ au-dessus de l'axe $(O\\,;\\,\\vec{i})$.",
+            "points": 0.75,
+            "revoir": "l-newton-champ-uniforme-033",
+            "indices": [
+              "La coordonnée horizontale de la vitesse reste $v_x = 20\\ \\mathrm{m \\cdot s^{-1}}$ : combien de temps la goutte met-elle pour parcourir la distance $D$ jusqu'au support ?",
+              "Pendant cette durée, la goutte monte à la vitesse constante $v_{yS}$ : ajoute cette montée à la déviation $y_S$ acquise entre les plaques."
+            ],
+            "attenduCorrecteur": "- Durée du trajet jusqu'au support : $\\Delta t = \\dfrac{D}{v_x} = \\dfrac{3{,}0 \\times 10^{-2}}{20} = 1{,}5 \\times 10^{-3}\\ \\mathrm{s}$ : 0,25 pt.\n- Montée pendant ce trajet : $v_{yS}\\,\\Delta t = 2{,}0 \\times 1{,}5 \\times 10^{-3} = 3{,}0 \\times 10^{-3}\\ \\mathrm{m}$ : 0,25 pt.\n- Hauteur d'impact : $Y = y_S + v_{yS}\\,\\Delta t = 1{,}0 + 3{,}0 = 4{,}0\\ \\mathrm{mm}$ : 0,25 pt.",
+            "solution": "Le mouvement étant rectiligne uniforme, les deux coordonnées de la vitesse restent constantes : $v_x = 20\\ \\mathrm{m \\cdot s^{-1}}$ et $v_y = v_{yS} = 2{,}0\\ \\mathrm{m \\cdot s^{-1}}$.\n\nDurée du trajet horizontal $D$ jusqu'au support :\n\n$$\\Delta t = \\frac{D}{v_x} = \\frac{3{,}0 \\times 10^{-2}}{20} = 1{,}5 \\times 10^{-3}\\ \\mathrm{s}$$\n\nPendant cette durée, la goutte monte de $v_{yS}\\,\\Delta t = 2{,}0 \\times 1{,}5 \\times 10^{-3} = 3{,}0 \\times 10^{-3}\\ \\mathrm{m}$, soit $3{,}0\\ \\mathrm{mm}$.\n\nElle frappe donc le support à la hauteur $Y = y_S + v_{yS}\\,\\Delta t = 1{,}0\\ \\mathrm{mm} + 3{,}0\\ \\mathrm{mm} = 4{,}0\\ \\mathrm{mm}$ au-dessus de l'axe $(O\\,;\\,\\vec{i})$.",
+            "erreurFrequente": "Oublier la montée après les plaques et répondre $1{,}0\\ \\mathrm{mm}$ : la goutte garde sa vitesse verticale en sortant, et c'est ce trajet en ligne droite qui donne l'essentiel de la déviation."
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "label": "5.",
+        "enonce": "Le point le plus haut d'un caractère doit être imprimé $5{,}0\\ \\mathrm{mm}$ au-dessus de l'axe $(O\\,;\\,\\vec{i})$. Quelle charge $q'$, avec son signe, faut-il donner à la goutte correspondante ? Cette goutte touche-t-elle la plaque $P_1$ ? Toute démarche, même non aboutie, sera valorisée.",
+        "points": 1.25,
+        "revoir": "l-newton-champ-uniforme-046",
+        "indices": [
+          "Reprends les questions 3 et 4 en gardant $|q|$ comme inconnue : comment $a_y$, puis $y_S$ et $v_{yS}$, dépendent-ils de $|q|$ ?",
+          "Si la hauteur d'impact est proportionnelle à $|q|$, par quel nombre faut-il multiplier la charge étudiée pour passer d'un impact à $4{,}0\\ \\mathrm{mm}$ à un impact à $5{,}0\\ \\mathrm{mm}$ ?"
+        ],
+        "reponse": {
+          "type": "numerique",
+          "valeur": -2.5e-13,
+          "toleranceRelative": 0.02,
+          "unite": "\\mathrm{C}",
+          "chiffresSignificatifs": 2
+        },
+        "attenduCorrecteur": "- Proportionnalité justifiée : $a_y = \\dfrac{|q|\\,E}{m}$ est proportionnelle à $|q|$, donc $y_S$, $v_{yS}$ et la hauteur d'impact aussi, toutes les autres grandeurs restant fixées : 0,5 pt.\n- $|q'| = 2{,}0 \\times 10^{-13} \\times \\dfrac{5{,}0}{4{,}0} = 2{,}5 \\times 10^{-13}\\ \\mathrm{C}$, soit $q' = -2{,}5 \\times 10^{-13}\\ \\mathrm{C}$ (charge négative) : 0,25 pt.\n- Déviation à la sortie multipliée par le même facteur : $y_S' \\approx 1{,}3\\ \\mathrm{mm} < 1{,}5\\ \\mathrm{mm}$, la goutte ne touche pas $P_1$ : 0,25 pt.\n- Conclusion rédigée : 0,25 pt.",
+        "solution": "Pour une goutte de charge $q$, toutes les autres grandeurs restant inchangées, l'accélération entre les plaques vaut $a_y = \\dfrac{|q|\\,E}{m}$ : elle est proportionnelle à $|q|$. Or $y_S = \\frac{1}{2}\\,a_y\\,t_S^2$ et $v_{yS} = a_y\\,t_S$, où $t_S = \\dfrac{\\ell}{v_0}$ ne dépend pas de la charge : $y_S$ et $v_{yS}$ sont proportionnelles à $|q|$. La hauteur d'impact $Y = y_S + v_{yS}\\,\\dfrac{D}{v_0}$ l'est donc aussi.\n\nPour $|q| = 2{,}0 \\times 10^{-13}\\ \\mathrm{C}$, $Y = 4{,}0\\ \\mathrm{mm}$ (question 4). Pour obtenir $5{,}0\\ \\mathrm{mm}$, il faut multiplier la charge par $\\dfrac{5{,}0}{4{,}0} = 1{,}25$ :\n\n$$|q'| = 1{,}25 \\times 2{,}0 \\times 10^{-13} = 2{,}5 \\times 10^{-13}\\ \\mathrm{C} \\quad \\text{soit} \\quad q' = -2{,}5 \\times 10^{-13}\\ \\mathrm{C}$$\n\nLa déviation à la sortie des plaques est multipliée par le même facteur : $y_S' = 1{,}25 \\times 1{,}0 = 1{,}25\\ \\mathrm{mm}$, soit environ $1{,}3\\ \\mathrm{mm}$, encore inférieure à $\\dfrac{d}{2} = 1{,}5\\ \\mathrm{mm}$.\n\n**Conclusion** : il faut donner à cette goutte la charge $q' = -2{,}5 \\times 10^{-13}\\ \\mathrm{C}$ ; elle ne touche pas la plaque $P_1$. En réglant ainsi la charge de chaque goutte, l'imprimante place les points d'un caractère à des hauteurs différentes."
+      }
+    ]
+  }
+]

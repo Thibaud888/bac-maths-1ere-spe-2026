@@ -1,0 +1,2841 @@
+[
+  {
+    "id": "x-newton-champ-uniforme-001",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-deuxieme-loi"],
+    "capacites": ["bo-pc-newton-03", "bo-pc-newton-07"],
+    "titre": "Ce que dit la deuxième loi de Newton",
+    "duree": 4,
+    "calculatrice": false,
+    "ordre": 10,
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Dans un référentiel galiléen, le vecteur accélération $\\vec{a}_G$ du centre de masse d'un système a toujours :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "la direction et le sens du vecteur vitesse",
+            "la direction et le sens de la somme des forces extérieures",
+            "la direction et le sens du poids",
+            "une valeur proportionnelle à la masse du système"
+          ],
+          "bonne": 1,
+          "pourquoiFaux": [
+            "Les forces fixent l'accélération, pas la vitesse : une balle qui monte a une vitesse vers le haut et une accélération vers le bas.",
+            null,
+            "Le poids n'est qu'une des forces : dans un ascenseur qui démarre vers le haut, $\\vec{a}_G$ est vers le haut, comme la somme des forces.",
+            "C'est l'inverse : à forces égales, $a_G = \\dfrac{\\sum F}{m}$ diminue quand la masse augmente."
+          ]
+        },
+        "indices": [
+          "Relis l'énoncé de la deuxième loi de Newton : quelle grandeur est égale à $m\\,\\vec{a}_G$ ?",
+          "$\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}_G$ avec $m > 0$ : les deux vecteurs sont égaux à un facteur positif près. Que peux-tu dire de leurs directions et de leurs sens ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-014",
+        "solution": "D'après la deuxième loi de Newton, $\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}_G$. Comme $m > 0$, $\\vec{a}_G = \\dfrac{1}{m}\\sum \\vec{F}_{\\text{ext}}$ a la direction et le sens de la somme des forces extérieures."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Une même somme de forces s'exerce successivement sur un chariot de $2{,}0\\ \\mathrm{kg}$, puis sur un chariot de $4{,}0\\ \\mathrm{kg}$. Par rapport à celle du premier, l'accélération du second est :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "deux fois plus grande",
+            "la même",
+            "deux fois plus petite",
+            "quatre fois plus petite"
+          ],
+          "bonne": 2,
+          "pourquoiFaux": [
+            "C'est l'inverse : la masse est au dénominateur de $a_G = \\dfrac{\\sum F}{m}$ ; plus elle est grande, plus l'accélération est faible.",
+            "L'accélération dépend de la masse : à forces égales, un objet plus lourd accélère moins.",
+            null,
+            "La masse est multipliée par $2$, pas élevée au carré : $a_G$ est divisée par $2$."
+          ]
+        },
+        "indices": [
+          "Écris la deuxième loi de Newton en valeur, puis isole $a_G$.",
+          "$a_G = \\dfrac{\\sum F}{m}$ : la somme des forces est la même, seule la masse change. Par combien est-elle multipliée ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-014",
+        "solution": "$a_G = \\dfrac{\\sum F}{m}$. La somme des forces est la même et la masse est multipliée par $2$ : l'accélération du second chariot est deux fois plus petite."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Une balle est lancée verticalement vers le haut ; on néglige l'air. Vrai ou faux : pendant la montée, la somme des forces qui s'exercent sur la balle est dirigée vers le haut.",
+        "reponse": {
+          "type": "vrai-faux",
+          "valeur": false,
+          "justification": "Une fois lâchée, la balle n'est soumise qu'à son poids, vertical vers le bas. La somme des forces est donc vers le bas, même pendant la montée : c'est elle qui ralentit la balle."
+        },
+        "indices": [
+          "Relis le piège « La force n'est pas dans le sens de la vitesse » : quelles forces s'exercent sur la balle une fois lâchée ?",
+          "La main ne touche plus la balle et l'air est négligé : seul le poids agit. Quels sont sa direction et son sens ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-023",
+        "solution": "Faux. Après le lancer, seul le poids, vertical vers le bas, s'exerce sur la balle : la somme des forces et $\\vec{a}_G$ sont vers le bas. La balle monte parce qu'elle a été lancée vers le haut, et son poids la ralentit.",
+        "erreurFrequente": "Croire qu'une force accompagne le mouvement : les forces disent comment la vitesse change, pas dans quel sens va le système."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-002",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-deuxieme-loi"],
+    "capacites": ["bo-pc-newton-07", "bo-pc-newton-03"],
+    "titre": "Des forces à l'accélération : un chariot tiré",
+    "duree": 4,
+    "calculatrice": false,
+    "ordre": 20,
+    "preambule": "Un chariot de masse $m = 2{,}5\\ \\mathrm{kg}$ roule sur un rail horizontal. Un fil horizontal le tire vers l'avant avec une force $\\vec{T}$ de valeur $T = 5{,}0\\ \\mathrm{N}$. Son poids et la réaction du rail, verticaux, se compensent. Le référentiel terrestre est considéré comme galiléen.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "On néglige les frottements. Calcule la valeur de l'accélération du centre de masse du chariot.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 2,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{m \\cdot s^{-2}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Applique la deuxième loi de Newton : les forces verticales se compensent, il ne reste qu'une force dans la somme.",
+          "La somme des forces se réduit à $\\vec{T}$ : $m\\,a_G = T$, d'où $a_G = \\dfrac{T}{m}$. Remplace par les valeurs."
+        ],
+        "revoir": "l-newton-champ-uniforme-017",
+        "solution": "Système : le chariot ; référentiel terrestre, considéré comme galiléen. Le poids et la réaction du rail se compensent : $\\sum \\vec{F}_{\\text{ext}} = \\vec{T}$. La deuxième loi de Newton donne $m\\,\\vec{a}_G = \\vec{T}$, donc $a_G = \\dfrac{T}{m} = \\dfrac{5{,}0}{2{,}5} = 2{,}0\\ \\mathrm{m \\cdot s^{-2}}$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "On ne néglige plus les frottements : le rail exerce sur le chariot une force horizontale, opposée au mouvement, de valeur $f = 1{,}0\\ \\mathrm{N}$. Calcule la nouvelle valeur de l'accélération.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 1.6,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{m \\cdot s^{-2}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Projette la deuxième loi de Newton sur un axe horizontal orienté dans le sens du mouvement : une force de sens contraire à l'axe compte négativement.",
+          "Sur cet axe : $T - f = m\\,a_{Gx}$, donc $a_{Gx} = \\dfrac{T - f}{m}$. Calcule d'abord le numérateur."
+        ],
+        "revoir": "l-newton-champ-uniforme-017",
+        "solution": "Sur un axe horizontal orienté dans le sens du mouvement : $T - f = m\\,a_{Gx}$, donc $a_{Gx} = \\dfrac{T - f}{m} = \\dfrac{5{,}0 - 1{,}0}{2{,}5} = \\dfrac{4{,}0}{2{,}5} = 1{,}6\\ \\mathrm{m \\cdot s^{-2}}$. Comme $a_{Gx} > 0$, le chariot accélère toujours, mais moins."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Dans le cas de la question 2, le vecteur accélération du chariot est :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "horizontal, dans le sens de la force du fil",
+            "horizontal, dans le sens de la force de frottement",
+            "vertical, vers le bas",
+            "nul, car le frottement compense la force du fil"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "$\\vec{a}_G$ a le sens de la somme des forces. Ici $T > f$ : la somme est dans le sens de $\\vec{T}$.",
+            "Les forces verticales se compensent : la somme des forces est horizontale, $\\vec{a}_G$ aussi.",
+            "Il faudrait $f = T$. Ici $f = 1{,}0\\ \\mathrm{N}$ est plus petit que $T = 5{,}0\\ \\mathrm{N}$ : les forces ne se compensent pas."
+          ]
+        },
+        "indices": [
+          "$\\vec{a}_G$ a la direction et le sens de la somme des forces : cherche d'abord cette somme.",
+          "Les forces verticales se compensent ; à l'horizontale, $\\vec{T}$ tire vers l'avant avec $5{,}0\\ \\mathrm{N}$ et $\\vec{f}$ retient vers l'arrière avec $1{,}0\\ \\mathrm{N}$. Laquelle l'emporte ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-014",
+        "solution": "La somme des forces est horizontale, dans le sens de $\\vec{T}$, de valeur $T - f = 4{,}0\\ \\mathrm{N}$. D'après la deuxième loi de Newton, $\\vec{a}_G$ a la même direction et le même sens : horizontal, dans le sens de la force du fil."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-003",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-deuxieme-loi"],
+    "capacites": ["bo-pc-newton-07", "bo-pc-mouvement-06"],
+    "titre": "Du mouvement aux forces : un cycliste qui démarre",
+    "duree": 5,
+    "calculatrice": false,
+    "ordre": 30,
+    "preambule": "Un cycliste et son vélo, de masse totale $m = 80\\ \\mathrm{kg}$, démarrent sur une route droite et horizontale. Sur un axe $(Ox)$ horizontal, orienté dans le sens du mouvement, la position de leur centre de masse est $x(t) = 0{,}75\\,t^2$ pendant les premières secondes ($x$ en mètres, $t$ en secondes). Le référentiel terrestre est considéré comme galiléen.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Calcule la coordonnée $a_x$ de l'accélération du centre de masse.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 1.5,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{m \\cdot s^{-2}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Dérive deux fois la position par rapport au temps, comme dans le chapitre « Décrire un mouvement ».",
+          "$v_x = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = 0{,}75 \\times 2\\,t$. Dérive encore une fois."
+        ],
+        "revoir": "l-newton-champ-uniforme-018",
+        "solution": "$v_x = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = 1{,}5\\,t$, puis $a_x = \\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t} = 1{,}5\\ \\mathrm{m \\cdot s^{-2}}$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Calcule la valeur de la somme des forces extérieures qui s'exercent sur le système {cycliste + vélo}.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 120,
+          "tolerance": 1,
+          "unite": "\\mathrm{N}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Le mouvement est connu : la deuxième loi de Newton donne la somme des forces, $\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}_G$.",
+          "La route est horizontale : sur la verticale, l'accélération est nulle. Sur $(Ox)$ : $\\sum F_x = m\\,a_x$, avec $a_x$ de la question 1."
+        ],
+        "revoir": "l-newton-champ-uniforme-018",
+        "solution": "Deuxième loi de Newton : $\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}_G$. Sur la verticale, l'accélération est nulle : le poids et la réaction verticale de la route se compensent. Sur $(Ox)$ : $\\sum F_x = m\\,a_x = 80 \\times 1{,}5 = 1{,}2 \\times 10^2\\ \\mathrm{N}$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "La somme des forces extérieures est :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "horizontale, dans le sens du mouvement",
+            "horizontale, opposée au mouvement",
+            "verticale, vers le haut",
+            "nulle, car la route est horizontale"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Une somme opposée au mouvement freinerait le cycliste. Ici $a_x > 0$ : il accélère.",
+            "Sur la verticale, l'accélération est nulle : les forces verticales se compensent.",
+            "La route horizontale annule la somme des forces verticales, pas celle des forces horizontales : le cycliste accélère, donc $\\sum \\vec{F}_{\\text{ext}} \\neq \\vec{0}$."
+          ]
+        },
+        "indices": [
+          "La somme des forces a la direction et le sens de $\\vec{a}_G$ : regarde le signe de $a_x$.",
+          "$a_x > 0$ et l'axe est orienté dans le sens du mouvement : vers où pointe $\\vec{a}_G$ ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-014",
+        "solution": "$\\sum F_x = m\\,a_x > 0$ et la somme des coordonnées verticales est nulle : la somme des forces est horizontale, dans le sens de $(Ox)$, donc dans le sens du mouvement, de valeur $1{,}2 \\times 10^2\\ \\mathrm{N}$."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-004",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-deuxieme-loi"],
+    "capacites": ["bo-pc-newton-04", "bo-pc-newton-07"],
+    "titre": "Équilibre ou pas ?",
+    "duree": 4,
+    "calculatrice": false,
+    "ordre": 40,
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Dans quels cas la somme des forces extérieures qui s'exercent sur le système est-elle nulle ? Le référentiel terrestre est considéré comme galiléen.",
+        "reponse": {
+          "type": "qcm-multiple",
+          "choix": [
+            "Une lampe suspendue, immobile",
+            "Une voiture qui roule à vitesse constante sur une route droite",
+            "Une voiture qui prend un virage circulaire à vitesse constante",
+            "Une balle au sommet de sa trajectoire, l'air étant négligé",
+            "Un parachutiste qui descend verticalement à vitesse constante"
+          ],
+          "bonnes": [0, 1, 4]
+        },
+        "indices": [
+          "La somme des forces est nulle exactement quand $\\vec{a}_G = \\vec{0}$ : cherche les cas où le vecteur vitesse ne change ni de valeur, ni de direction.",
+          "Pour chaque cas, demande-toi si le vecteur vitesse change, en valeur ou en direction. Au sommet de sa trajectoire, la balle a une vitesse horizontale : mais quelle force agit encore sur elle ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-020",
+        "solution": "D'après la deuxième loi de Newton, $\\sum \\vec{F}_{\\text{ext}} = \\vec{0}$ équivaut à $\\vec{a}_G = \\vec{0}$ : $G$ immobile ou en mouvement rectiligne uniforme.\n\n- Lampe immobile : à l'équilibre, somme nulle.\n- Voiture en ligne droite à vitesse constante : mouvement rectiligne uniforme, somme nulle.\n- Virage à vitesse constante : la direction de la vitesse change, $\\vec{a}_G$ est dirigé vers le centre ; somme non nulle.\n- Balle au sommet : seul le poids agit, $\\vec{a}_G = \\vec{g}$ ; somme non nulle, même si $v_y = 0$.\n- Parachutiste à vitesse constante : mouvement rectiligne uniforme, somme nulle.\n\nLa somme des forces est nulle pour la lampe, la voiture en ligne droite et le parachutiste."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Un tableau de masse $m = 3{,}0\\ \\mathrm{kg}$ est suspendu à un fil vertical ; il est immobile. Avec $g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$, calcule la valeur de la force exercée par le fil sur le tableau.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 29.4,
+          "tolerance": 0.5,
+          "unite": "\\mathrm{N}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Le tableau est à l'équilibre : écris la relation entre son poids $\\vec{P}$ et la tension $\\vec{T}$ du fil.",
+          "$\\vec{P} + \\vec{T} = \\vec{0}$, donc $T = P = m\\,g$ : multiplie la masse par $g$."
+        ],
+        "revoir": "l-newton-champ-uniforme-021",
+        "solution": "Système : le tableau ; référentiel terrestre, considéré comme galiléen. Il est immobile : $\\sum \\vec{F}_{\\text{ext}} = \\vec{P} + \\vec{T} = \\vec{0}$, donc $T = P = m\\,g = 3{,}0 \\times 9{,}8 = 29{,}4\\ \\mathrm{N}$, soit $T \\approx 29\\ \\mathrm{N}$ avec deux chiffres significatifs. Le fil exerce une force verticale, vers le haut."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-005",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-pesanteur"],
+    "capacites": ["bo-pc-champ-uniforme-01", "bo-pc-champ-uniforme-07"],
+    "titre": "Chute libre : la même accélération pour tous",
+    "duree": 4,
+    "calculatrice": false,
+    "ordre": 50,
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Un objet est en chute libre dans le champ de pesanteur terrestre. Son vecteur accélération est :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "vertical, vers le bas, de valeur $g$, quelle que soit sa masse",
+            "vertical, vers le bas, d'autant plus grand que l'objet est lourd",
+            "dans le sens du vecteur vitesse",
+            "nul quand l'objet est au sommet de sa trajectoire"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "La masse se simplifie : $m\\,\\vec{g} = m\\,\\vec{a}_G$ donne $\\vec{a}_G = \\vec{g}$. Le poids est plus grand, mais il y a aussi plus de masse à accélérer.",
+            "Pour un objet lancé vers le haut, la vitesse est vers le haut et l'accélération vers le bas : elles n'ont pas toujours le même sens.",
+            "Au sommet, la vitesse verticale est nulle, mais le poids agit toujours : $\\vec{a}_G = \\vec{g}$."
+          ]
+        },
+        "indices": [
+          "Relis la propriété « Chute libre dans un champ de pesanteur uniforme » : quelle est la seule force, et que donne la deuxième loi de Newton ?",
+          "$m\\,\\vec{g} = m\\,\\vec{a}_G$ : simplifie par $m$. De quoi dépend alors $\\vec{a}_G$ ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-027",
+        "solution": "En chute libre, seul le poids agit : $m\\,\\vec{g} = m\\,\\vec{a}_G$, donc $\\vec{a}_G = \\vec{g}$. L'accélération est verticale, vers le bas, de valeur $g$ ; elle ne dépend ni de la masse, ni de la vitesse."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Une bille d'acier de $50\\ \\mathrm{g}$ et une boule de pétanque de $700\\ \\mathrm{g}$ sont lâchées sans vitesse, au même instant, de la même hauteur. On néglige les actions de l'air. Laquelle touche le sol la première ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "La boule de pétanque, plus lourde",
+            "La bille, plus légère",
+            "Elles arrivent en même temps"
+          ],
+          "bonne": 2,
+          "pourquoiFaux": [
+            "La boule est plus lourde, mais son accélération est la même : $\\vec{a}_G = \\vec{g}$ pour les deux.",
+            "Une masse plus faible ne donne pas une chute plus rapide : sans air, l'accélération vaut $g$ pour tous les objets.",
+            null
+          ]
+        },
+        "indices": [
+          "Compare les accélérations des deux objets en chute libre.",
+          "Les deux ont $\\vec{a}_G = \\vec{g}$ et partent sans vitesse de la même hauteur : leurs équations horaires sont-elles différentes ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-027",
+        "solution": "Les deux objets sont en chute libre : $\\vec{a}_G = \\vec{g}$ pour chacun, quelle que soit la masse. Partis de la même hauteur sans vitesse, ils ont les mêmes équations horaires : ils touchent le sol en même temps."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Depuis une même hauteur, au même instant, on lâche une bille sans vitesse et on en lance une autre horizontalement. On néglige l'air. Vrai ou faux : elles touchent le sol en même temps.",
+        "reponse": {
+          "type": "vrai-faux",
+          "valeur": true,
+          "justification": "Sur la verticale, les deux billes ont la même accélération, la même vitesse initiale nulle et la même hauteur de départ : $y(t) = -\\frac{1}{2}\\,g\\,t^2 + h$ pour les deux. La vitesse horizontale ne change rien à la chute."
+        },
+        "indices": [
+          "Écris l'équation horaire verticale $y(t)$ de chaque bille : que valent $a_y$ et $v_{y0}$ ?",
+          "Pour un lancer horizontal, $v_{y0} = 0$, comme pour la bille lâchée : compare les deux expressions de $y(t)$."
+        ],
+        "revoir": "l-newton-champ-uniforme-033",
+        "solution": "Vrai. Pour les deux billes, $a_y = -g$, $v_{y0} = 0$ et $y(0) = h$, donc $y(t) = -\\frac{1}{2}\\,g\\,t^2 + h$. Elles atteignent $y = 0$ au même instant : la vitesse horizontale ne modifie pas la chute."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-006",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-pesanteur"],
+    "capacites": ["bo-pc-champ-uniforme-07", "bo-pc-champ-uniforme-01"],
+    "titre": "Établir les équations horaires d'un lancer",
+    "duree": 5,
+    "calculatrice": false,
+    "ordre": 60,
+    "preambule": "Une balle est lancée d'un point $A$ situé à $h = 1{,}5\\ \\mathrm{m}$ au-dessus du sol, avec une vitesse de valeur $v_0 = 10\\ \\mathrm{m \\cdot s^{-1}}$ qui fait avec l'horizontale un angle $\\alpha$ tel que $\\cos\\alpha = 0{,}80$ et $\\sin\\alpha = 0{,}60$ (voir la figure). L'origine $O$ est au sol, à la verticale de $A$ ; l'axe $(Ox)$ est horizontal, dans le sens du lancer, et l'axe $(Oy)$ vertical vers le haut. On néglige les actions de l'air ; $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$. L'instant $t = 0$ est celui du lancer.",
+    "figure": {
+      "type": "image",
+      "data": {
+        "src": "terminale/physique-chimie/newton-champ-uniforme/lancer-parabole.svg",
+        "alt": "Repère d'origine O au sol : l'axe Ox est horizontal, l'axe Oy vertical vers le haut. Une balle part du point A, sur l'axe Oy, à la hauteur h au-dessus du sol. En A, le vecteur vitesse initiale v0 fait un angle alpha avec l'horizontale. Ses projections, en pointillés, valent v0 cos alpha sur l'horizontale et v0 sin alpha sur la verticale. La trajectoire, une parabole, monte jusqu'au sommet S, où la vitesse est horizontale, puis redescend jusqu'au sol. Le champ de pesanteur g est vertical, vers le bas.",
+        "width": 560,
+        "height": 320
+      },
+      "caption": "Lancer depuis le point A, à la hauteur h : v0 se projette en v0 cos α sur l'horizontale et v0 sin α sur la verticale."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Calcule la coordonnée verticale $v_{y0}$ du vecteur vitesse initiale.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 6,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{m \\cdot s^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Projette $\\vec{v}_0$ sur l'axe vertical : dans le triangle rectangle de la figure, quel côté est opposé à $\\alpha$ ?",
+          "Le côté vertical est opposé à $\\alpha$ : $v_{y0} = v_0\\sin\\alpha$. Remplace par les valeurs."
+        ],
+        "revoir": "l-newton-champ-uniforme-031",
+        "solution": "Le côté vertical du triangle est opposé à $\\alpha$ : $v_{y0} = v_0\\sin\\alpha = 10 \\times 0{,}60 = 6{,}0\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Quelle est l'équation horaire $y(t)$, avec $y$ en mètres et $t$ en secondes ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "$y(t) = -4{,}9\\,t^2 + 6{,}0\\,t + 1{,}5$",
+            "$y(t) = -9{,}8\\,t^2 + 6{,}0\\,t + 1{,}5$",
+            "$y(t) = -4{,}9\\,t^2 + 8{,}0\\,t + 1{,}5$",
+            "$y(t) = -4{,}9\\,t^2 + 6{,}0\\,t$"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Tu as oublié le facteur $\\frac{1}{2}$ : une primitive de $-9{,}8\\,t$ est $-4{,}9\\,t^2$.",
+            "$8{,}0\\ \\mathrm{m \\cdot s^{-1}}$, c'est $v_0\\cos\\alpha$, la coordonnée horizontale de $\\vec{v}_0$. Sur l'axe vertical, c'est $v_0\\sin\\alpha$.",
+            "Tu as oublié la condition initiale : à $t = 0$, la balle est à la hauteur $h$, donc $y(0) = 1{,}5$."
+          ]
+        },
+        "indices": [
+          "Applique la méthode « Comment établir les équations horaires… » : $a_y = -g$, puis deux primitives successives.",
+          "$v_y(t) = -9{,}8\\,t + v_{y0}$ ; une primitive de $-9{,}8\\,t$ est $-\\frac{1}{2} \\times 9{,}8\\,t^2$. N'oublie pas la constante, fixée par $y(0)$."
+        ],
+        "revoir": "l-newton-champ-uniforme-030",
+        "solution": "$a_y = -g$, donc $v_y(t) = -9{,}8\\,t + 6{,}0$, puis $y(t) = -4{,}9\\,t^2 + 6{,}0\\,t + 1{,}5$ : la constante est $y(0) = h = 1{,}5\\ \\mathrm{m}$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Quelle est l'équation horaire $x(t)$ ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "$x(t) = 8{,}0\\,t$",
+            "$x(t) = 6{,}0\\,t$",
+            "$x(t) = -4{,}9\\,t^2 + 8{,}0\\,t$",
+            "$x(t) = 8{,}0\\,t + 1{,}5$"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "$6{,}0\\ \\mathrm{m \\cdot s^{-1}}$ est la coordonnée verticale de $\\vec{v}_0$ ; sur l'horizontale, c'est $v_0\\cos\\alpha$.",
+            "Le poids est vertical : $a_x = 0$, il n'y a pas de terme en $t^2$ sur l'horizontale.",
+            "$O$ est à la verticale de $A$ : $x(0) = 0$. La hauteur $h$ ne concerne que $y$."
+          ]
+        },
+        "indices": [
+          "Sur l'axe horizontal, que vaut $a_x$ ? Déduis-en $v_x$, constante.",
+          "$a_x = 0$, donc $v_x = v_0\\cos\\alpha$ à chaque instant ; une primitive d'une constante $k$ est $k\\,t$, et $x(0) = 0$."
+        ],
+        "revoir": "l-newton-champ-uniforme-031",
+        "solution": "$a_x = 0$, donc $v_x = v_0\\cos\\alpha = 10 \\times 0{,}80 = 8{,}0\\ \\mathrm{m \\cdot s^{-1}}$ à chaque instant, puis $x(t) = 8{,}0\\,t$, car $x(0) = 0$."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-007",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-pesanteur"],
+    "capacites": ["bo-pc-champ-uniforme-07"],
+    "titre": "Exploiter les équations horaires : sommet et retour au sol",
+    "duree": 5,
+    "calculatrice": false,
+    "ordre": 70,
+    "preambule": "Une balle est lancée depuis le sol, au point $O$. Avec l'axe $(Ox)$ horizontal et l'axe $(Oy)$ vertical vers le haut, ses équations horaires sont ($x$ et $y$ en mètres, $t$ en secondes) :\n\n$$x(t) = 4{,}0\\,t \\qquad y(t) = -4{,}9\\,t^2 + 14{,}7\\,t$$",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "À quelle date la balle atteint-elle le sommet de sa trajectoire ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 1.5,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{s}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Au sommet, la vitesse est horizontale : sa coordonnée verticale $v_y$ est nulle. Commence par dériver $y(t)$.",
+          "$v_y(t) = -9{,}8\\,t + 14{,}7$ : résous $v_y(t) = 0$."
+        ],
+        "revoir": "l-newton-champ-uniforme-028",
+        "solution": "$v_y(t) = \\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = -9{,}8\\,t + 14{,}7$. Au sommet, la vitesse est horizontale : $v_y = 0$, soit $9{,}8\\,t = 14{,}7$, donc $t_S = \\dfrac{14{,}7}{9{,}8} = 1{,}5\\ \\mathrm{s}$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Quelle hauteur maximale la balle atteint-elle ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 11,
+          "tolerance": 0.1,
+          "unite": "\\mathrm{m}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Remplace $t$ par la date du sommet dans $y(t)$.",
+          "$y(1{,}5) = -4{,}9 \\times 1{,}5^2 + 14{,}7 \\times 1{,}5$, avec $1{,}5^2 = 2{,}25$ : calcule les deux termes, puis additionne-les."
+        ],
+        "revoir": "l-newton-champ-uniforme-033",
+        "solution": "$y(t_S) = -4{,}9 \\times 1{,}5^2 + 14{,}7 \\times 1{,}5 = -11{,}025 + 22{,}05 \\approx 11\\ \\mathrm{m}$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "À quelle date la balle retombe-t-elle sur le sol ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 3,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{s}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Au sol, $y = 0$ : factorise $y(t)$ par $t$.",
+          "$t\\,(-4{,}9\\,t + 14{,}7) = 0$ : la solution $t = 0$ est le lancer ; résous l'autre équation."
+        ],
+        "revoir": "l-newton-champ-uniforme-033",
+        "solution": "Au sol, $y = 0$ : $t\\,(-4{,}9\\,t + 14{,}7) = 0$. La solution $t = 0$ correspond au lancer ; l'autre vérifie $4{,}9\\,t = 14{,}7$, soit $t = 3{,}0\\ \\mathrm{s}$. C'est le double de la date du sommet : la montée et la descente durent autant."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-008",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-pesanteur"],
+    "capacites": ["bo-pc-champ-uniforme-08", "bo-pc-champ-uniforme-06"],
+    "titre": "Équation de la trajectoire et mouvement plan",
+    "duree": 5,
+    "calculatrice": false,
+    "ordre": 80,
+    "preambule": "Une balle est lancée d'un point situé à $2{,}0\\ \\mathrm{m}$ du sol. Dans un repère $(O\\,;\\,\\vec{i},\\,\\vec{j},\\,\\vec{k})$, avec $\\vec{j}$ vertical vers le haut, ses équations horaires sont ($x$, $y$ et $z$ en mètres, $t$ en secondes) :\n\n$$x(t) = 4{,}0\\,t \\qquad y(t) = -4{,}9\\,t^2 + 3{,}0\\,t + 2{,}0 \\qquad z(t) = 0$$",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Quelle est l'équation de la trajectoire de la balle ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "$y = -0{,}31\\,x^2 + 0{,}75\\,x + 2{,}0$",
+            "$y = -4{,}9\\,x^2 + 3{,}0\\,x + 2{,}0$",
+            "$y = -1{,}2\\,x^2 + 0{,}75\\,x + 2{,}0$",
+            "$y = -0{,}31\\,x^2 + 12\\,x + 2{,}0$"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Tu as remplacé $t$ par $x$ : il faut remplacer $t$ par $\\dfrac{x}{4{,}0}$.",
+            "Le terme en $t^2$ devient $\\dfrac{x^2}{4{,}0^2} = \\dfrac{x^2}{16}$ : tu as divisé par $4{,}0$ au lieu de $16$.",
+            "$3{,}0\\,t = 3{,}0 \\times \\dfrac{x}{4{,}0}$ : on divise par $4{,}0$, on ne multiplie pas."
+          ]
+        },
+        "indices": [
+          "Applique la méthode « Comment établir l'équation de la trajectoire ? » : exprime $t$ en fonction de $x$ à partir de $x(t)$.",
+          "$t = \\dfrac{x}{4{,}0}$, donc $t^2 = \\dfrac{x^2}{16}$ : remplace dans $y(t)$ et calcule chaque coefficient."
+        ],
+        "revoir": "l-newton-champ-uniforme-034",
+        "solution": "De $x = 4{,}0\\,t$, on tire $t = \\dfrac{x}{4{,}0}$. On remplace dans $y(t)$ : $y = -4{,}9 \\times \\dfrac{x^2}{16} + 3{,}0 \\times \\dfrac{x}{4{,}0} + 2{,}0$, soit $y \\approx -0{,}31\\,x^2 + 0{,}75\\,x + 2{,}0$ : une portion de parabole."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Que montre l'équation horaire $z(t) = 0$ ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Le mouvement est plan : la balle reste dans le plan vertical $(O\\,;\\,\\vec{i},\\,\\vec{j})$",
+            "Le mouvement est rectiligne",
+            "La balle a une vitesse nulle",
+            "La balle ne quitte jamais le sol"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "La trajectoire est une parabole, pas une droite : $z = 0$ dit seulement que la balle ne sort pas d'un plan.",
+            "Seule la coordonnée $v_z$ est nulle : $v_x$ et $v_y$ ne le sont pas.",
+            "$z$ n'est pas l'altitude : ici, l'altitude est $y$, car c'est $\\vec{j}$ qui est vertical."
+          ]
+        },
+        "indices": [
+          "Relis la dernière étape de la méthode « Comment établir les équations horaires… » : que prouve une coordonnée qui reste nulle ?",
+          "$z(t) = 0$ à chaque instant : tous les points de la trajectoire ont $z = 0$. Dans quel ensemble de points se trouvent-ils ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-030",
+        "solution": "$z(t) = 0$ à chaque instant : la balle reste dans le plan $(O\\,;\\,\\vec{i},\\,\\vec{j})$, plan vertical qui contient $\\vec{v}_0$. Le mouvement est plan."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-009",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-centre-masse-referentiel"],
+    "capacites": ["bo-pc-newton-05", "bo-pc-newton-01"],
+    "titre": "Où est le centre de masse ?",
+    "duree": 4,
+    "calculatrice": false,
+    "ordre": 90,
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Un disque compact (CD) est un disque homogène percé d'un trou en son centre. Où se trouve son centre de masse ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Au centre du trou, là où il n'y a pas de matière",
+            "Sur le bord du trou, dans la matière",
+            "N'importe où sur le disque, car il est homogène",
+            "Il n'en a pas, à cause du trou"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Rien n'oblige $G$ à être dans la matière : par symétrie, il est au centre, comme pour l'anneau du cours.",
+            "Homogène ne veut pas dire que $G$ est n'importe où : c'est un point précis, le centre de symétrie.",
+            "Tout système a un centre de masse ; le trou ne change rien à la symétrie autour du centre."
+          ]
+        },
+        "indices": [
+          "Relis la définition « Centre de masse d'un système » : où est $G$ pour un système homogène qui a un centre de symétrie ?",
+          "Le CD est homogène, et son centre est un centre de symétrie. $G$ doit-il être dans la matière ? Pense à l'anneau de la figure du cours."
+        ],
+        "revoir": "l-newton-champ-uniforme-003",
+        "solution": "Le CD est homogène et son centre est un centre de symétrie : son centre de masse est en ce point, au milieu du trou, hors de la matière."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Un balai est formé d'un manche léger en bois et d'une brosse lourde, symétrique par rapport à l'axe du manche. Où se trouve son centre de masse ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Au milieu du manche",
+            "Sur l'axe du manche, près de la brosse",
+            "Sur l'axe du manche, près de l'extrémité libre du manche",
+            "Exactement au centre de la brosse"
+          ],
+          "bonne": 1,
+          "pourquoiFaux": [
+            "Le milieu conviendrait pour un manche seul. La brosse, lourde, attire $G$ de son côté.",
+            null,
+            "C'est l'inverse : $G$ se rapproche de la partie la plus lourde, la brosse.",
+            "Le manche a une masse, même faible : $G$ est près de la brosse, mais un peu décalé vers le manche."
+          ]
+        },
+        "indices": [
+          "Cherche d'abord un axe de symétrie du balai, puis applique la règle sur les parties les plus lourdes.",
+          "$G$ est sur l'axe du manche, axe de symétrie. De quel côté se rapproche-t-il ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-005",
+        "solution": "L'axe du manche est un axe de symétrie : $G$ est sur cet axe. La brosse est bien plus lourde que le manche : $G$ est près de la brosse, légèrement décalé vers le manche."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Vrai ou faux : le centre de masse d'un système est toujours situé dans la matière de ce système.",
+        "reponse": {
+          "type": "vrai-faux",
+          "valeur": false,
+          "justification": "Le centre de masse d'un anneau homogène, ou d'un CD, est en son centre, dans le vide. $G$ représente la répartition de la masse : ce n'est pas forcément un point de l'objet."
+        },
+        "indices": [
+          "Repense à la figure « Où est le centre de masse ? » : où est $G$ pour l'anneau ?",
+          "Pour l'anneau homogène, $G$ est au centre de symétrie. Y a-t-il de la matière en ce point ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-004",
+        "solution": "Faux. Pour un anneau homogène, $G$ est au centre de symétrie, là où il n'y a pas de matière."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-010",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-centre-masse-referentiel"],
+    "capacites": ["bo-pc-newton-06", "bo-pc-newton-02"],
+    "titre": "Galiléen ou non ?",
+    "duree": 4,
+    "calculatrice": false,
+    "ordre": 100,
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "On étudie le lancer d'un javelot, qui dure $3\\ \\mathrm{s}$, dans le référentiel terrestre. Quelle justification permet de considérer ce référentiel comme galiléen ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Le sol est immobile",
+            "Le lancer dure très peu de temps devant un jour, durée d'un tour de la Terre sur elle-même",
+            "Le javelot est en chute libre",
+            "La Terre tourne à vitesse constante"
+          ],
+          "bonne": 1,
+          "pourquoiFaux": [
+            "Le sol n'est pas immobile : il tourne avec la Terre. C'est le piège « Galiléen, car le sol est immobile ».",
+            null,
+            "Le mouvement du système ne dit rien du référentiel : il faut comparer la durée du lancer à celle de la rotation de la Terre.",
+            "Un référentiel qui tourne, même à vitesse constante, n'est pas galiléen : c'est la brièveté du lancer qui permet de négliger cette rotation."
+          ]
+        },
+        "indices": [
+          "Relis le piège « Galiléen, car le sol est immobile » : quelles durées faut-il comparer ?",
+          "La Terre fait un tour sur elle-même en un jour environ. Compare la durée du lancer à cette durée."
+        ],
+        "revoir": "l-newton-champ-uniforme-010",
+        "solution": "Le référentiel terrestre tourne avec la Terre, un tour en un jour environ. Le lancer dure $3\\ \\mathrm{s}$, très peu devant un jour : la rotation de la Terre a un effet négligeable, et le référentiel terrestre peut être considéré comme galiléen."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Un avion accélère sur la piste au décollage. Vrai ou faux : le référentiel de l'avion est galiléen pendant cette phase.",
+        "reponse": {
+          "type": "vrai-faux",
+          "valeur": false,
+          "justification": "L'avion accélère par rapport au sol, considéré comme galiléen : un référentiel qui accélère par rapport à un référentiel galiléen ne l'est pas. Un objet posé sans frottement sur une tablette y glisserait vers l'arrière sans qu'aucune force ne le pousse."
+        },
+        "indices": [
+          "Relis la définition « Référentiel galiléen » : que dit-elle d'un référentiel qui accélère par rapport à un référentiel galiléen ?",
+          "Par rapport au sol, l'avion n'est pas en translation rectiligne uniforme : sa vitesse augmente."
+        ],
+        "revoir": "l-newton-champ-uniforme-007",
+        "solution": "Faux. L'avion accélère par rapport au sol : son référentiel n'est pas en translation rectiligne uniforme par rapport à un référentiel galiléen, il n'est donc pas galiléen."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Un ascenseur monte à vitesse constante. Vrai ou faux : pour étudier la chute d'une balle lâchée dans la cabine pendant cette phase, le référentiel de la cabine peut être considéré comme galiléen.",
+        "reponse": {
+          "type": "vrai-faux",
+          "valeur": true,
+          "justification": "La cabine est en translation rectiligne uniforme par rapport au sol, considéré comme galiléen pour une expérience brève : son référentiel est donc galiléen. La balle y tombe comme dans une salle immobile."
+        },
+        "indices": [
+          "Relis la définition « Référentiel galiléen » : quel mouvement, par rapport à un référentiel galiléen, conserve le caractère galiléen ?",
+          "La cabine monte en ligne droite, à vitesse constante, sans tourner : comment s'appelle ce mouvement ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-007",
+        "solution": "Vrai. La cabine est en translation rectiligne uniforme par rapport au référentiel terrestre, considéré comme galiléen : son référentiel est aussi galiléen."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-011",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-champ-electrique"],
+    "capacites": ["bo-pc-champ-uniforme-02", "bo-pc-champ-uniforme-09"],
+    "titre": "Le champ d'un condensateur plan",
+    "duree": 4,
+    "calculatrice": false,
+    "ordre": 110,
+    "preambule": "Un condensateur plan est formé de deux armatures horizontales distantes de $d = 5{,}0\\ \\mathrm{cm}$. L'armature du haut est positive ; la tension entre les armatures vaut $U = 200\\ \\mathrm{V}$. On rappelle que, entre les armatures, la valeur du champ électrique est $E = \\dfrac{U}{d}$.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Le champ électrique $\\vec{E}$ entre les armatures est :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "vertical, vers le bas",
+            "vertical, vers le haut",
+            "horizontal, parallèle aux armatures",
+            "nul, car les armatures se compensent"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Le champ va de l'armature positive vers l'armature négative : ici, du haut vers le bas.",
+            "Le champ d'un condensateur plan est perpendiculaire aux armatures, pas parallèle.",
+            "Les armatures portent des charges de signes opposés : entre elles, le champ est uniforme et non nul."
+          ]
+        },
+        "indices": [
+          "Relis la définition « Champ électrique d'un condensateur plan » : direction par rapport aux armatures, puis sens.",
+          "$\\vec{E}$ est perpendiculaire aux armatures, donc vertical ici. Il va de l'armature positive vers l'armature négative : où est chacune ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-042",
+        "solution": "$\\vec{E}$ est perpendiculaire aux armatures, donc vertical, et orienté de l'armature positive (en haut) vers l'armature négative (en bas) : il est vertical, vers le bas."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Calcule la valeur du champ électrique.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 4000,
+          "tolerance": 50,
+          "unite": "\\mathrm{V \\cdot m^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Applique $E = \\dfrac{U}{d}$, avec $d$ en mètres.",
+          "$d = 5{,}0\\ \\mathrm{cm} = 5{,}0 \\times 10^{-2}\\ \\mathrm{m}$, donc $E = \\dfrac{200}{5{,}0 \\times 10^{-2}}$ : termine le calcul."
+        ],
+        "revoir": "l-newton-champ-uniforme-044",
+        "solution": "$E = \\dfrac{U}{d} = \\dfrac{200}{5{,}0 \\times 10^{-2}} = 4{,}0 \\times 10^3\\ \\mathrm{V \\cdot m^{-1}}$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "On double la tension et on divise par deux la distance entre les armatures. La valeur du champ est :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "multipliée par $4$",
+            "multipliée par $2$",
+            "inchangée",
+            "divisée par $4$"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Les deux changements augmentent $E$ : doubler $U$ le double, et diviser $d$ par deux le double encore.",
+            "Les effets ne se compensent pas : $E$ augmente avec $U$, et augmente aussi quand $d$ diminue.",
+            "C'est l'inverse : diviser $d$ par deux augmente $E$, car $d$ est au dénominateur."
+          ]
+        },
+        "indices": [
+          "Écris le nouveau champ $E' = \\dfrac{U'}{d'}$ avec $U' = 2\\,U$ et $d' = \\dfrac{d}{2}$.",
+          "$E' = \\dfrac{2\\,U}{d/2} = 2\\,U \\times \\dfrac{2}{d}$ : compare à $\\dfrac{U}{d}$."
+        ],
+        "revoir": "l-newton-champ-uniforme-042",
+        "solution": "$E' = \\dfrac{2\\,U}{d/2} = \\dfrac{4\\,U}{d} = 4\\,E$ : le champ est multiplié par $4$."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-012",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-champ-electrique"],
+    "capacites": ["bo-pc-champ-uniforme-03", "bo-pc-champ-uniforme-04", "bo-pc-champ-uniforme-10"],
+    "titre": "Particule chargée : déviée ou accélérée ?",
+    "duree": 5,
+    "calculatrice": false,
+    "ordre": 120,
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Entre les armatures horizontales d'un condensateur plan, l'armature du bas est positive. Un ion sodium $\\mathrm{Na^+}$ y entre avec une vitesse horizontale ; son poids est négligeable. Il est dévié :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "vers le haut, vers l'armature négative",
+            "vers le bas, vers l'armature positive",
+            "il n'est pas dévié",
+            "vers l'avant, dans le sens de sa vitesse"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "C'est ce que ferait un électron : un ion positif est repoussé par l'armature positive.",
+            "La force électrique $q\\,\\vec{E}$ est verticale, perpendiculaire à la vitesse initiale : elle dévie l'ion.",
+            "$\\vec{E}$ est perpendiculaire aux armatures : la force est verticale, pas horizontale."
+          ]
+        },
+        "indices": [
+          "Trouve d'abord le sens de $\\vec{E}$, puis celui de $\\vec{F} = q\\,\\vec{E}$ selon le signe de $q$.",
+          "$\\vec{E}$ va de l'armature positive vers l'armature négative : ici, vers le haut. L'ion $\\mathrm{Na^+}$ a une charge positive : $\\vec{F}$ a-t-elle le sens de $\\vec{E}$ ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-051",
+        "solution": "$\\vec{E}$ va de l'armature positive (en bas) vers l'armature négative (en haut) : il est vertical, vers le haut. L'ion a la charge $q = +e > 0$ : $\\vec{F} = q\\,\\vec{E}$ est aussi vers le haut. L'ion est dévié vers le haut, vers l'armature négative."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Un proton entre dans un champ électrique uniforme avec une vitesse parallèle à $\\vec{E}$ et de même sens ; son poids est négligeable. Son mouvement est :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "rectiligne, et sa vitesse augmente",
+            "parabolique : il est dévié",
+            "rectiligne, et sa vitesse diminue",
+            "rectiligne uniforme"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Il n'y a déviation que si $\\vec{v}_0$ n'est pas parallèle à $\\vec{E}$. Ici, force et vitesse sont sur la même droite.",
+            "Pour un proton, $q > 0$ : la force a le sens de $\\vec{E}$, donc celui du mouvement. Il est accéléré, pas freiné.",
+            "La force électrique n'est pas nulle : l'accélération $\\dfrac{q\\,\\vec{E}}{m}$ est constante et non nulle."
+          ]
+        },
+        "indices": [
+          "Relis la propriété « Particule chargée dans un champ électrique uniforme » : que se passe-t-il quand $\\vec{v}_0$ est parallèle à $\\vec{E}$ ?",
+          "Pour un proton, $\\vec{F} = e\\,\\vec{E}$ a le sens de $\\vec{E}$, donc celui de $\\vec{v}_0$ : vitesse et accélération ont le même sens."
+        ],
+        "revoir": "l-newton-champ-uniforme-046",
+        "solution": "$\\vec{a} = \\dfrac{e\\,\\vec{E}}{m}$ est constant, parallèle à $\\vec{v}_0$ et de même sens : le mouvement est rectiligne uniformément accéléré, la vitesse du proton augmente. C'est le principe de l'accélérateur linéaire."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Dans un accélérateur linéaire, pourquoi les tubes sont-ils de plus en plus longs ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Le proton va de plus en plus vite, et il doit passer la même durée dans chaque tube",
+            "Le champ électrique des tubes accélère le proton",
+            "Le poids du proton s'ajoute à la force électrique",
+            "Pour que le proton soit de moins en moins dévié"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Dans les tubes, le champ est nul : le proton y a un mouvement rectiligne uniforme. Il est accéléré dans les intervalles.",
+            "Le poids du proton est négligeable devant la force électrique.",
+            "Le proton n'est pas dévié : il avance en ligne droite, le long de l'axe des tubes."
+          ]
+        },
+        "indices": [
+          "Relis la légende de la figure « Accélérateur linéaire » : quelle durée le proton doit-il passer dans chaque tube ?",
+          "La tension change de signe à chaque demi-période : le proton doit traverser chaque tube en une demi-période. Que faut-il, si sa vitesse augmente ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-047",
+        "solution": "La tension change de signe à chaque demi-période, pendant que le proton est dans un tube : il doit donc passer la même durée dans chaque tube. Comme sa vitesse augmente après chaque intervalle, il parcourt une plus grande distance pendant cette durée : les tubes s'allongent."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-013",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-champ-electrique"],
+    "capacites": ["bo-pc-experimentales-20", "bo-pc-experimentales-19"],
+    "titre": "Repérer l'interaction et le champ électrostatiques",
+    "duree": 3,
+    "calculatrice": false,
+    "ordre": 130,
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Dans une cuve d'huile, on saupoudre des grains de semoule entre deux électrodes planes et parallèles, reliées à un générateur haute tension. Les grains s'alignent selon des droites parallèles, perpendiculaires aux électrodes. Que montre cette expérience ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "La direction du champ électrique, la même partout entre les électrodes",
+            "Le sens du champ électrique, de $+$ vers $-$",
+            "La valeur du champ électrique",
+            "Le trajet des électrons d'une électrode à l'autre"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Un grain aligné n'a pas de flèche : il montre une direction, pas un sens.",
+            "L'alignement ne donne pas de valeur : il montre seulement l'orientation du champ.",
+            "Les grains ne circulent pas d'une électrode à l'autre : ils s'orientent selon le champ, sur place."
+          ]
+        },
+        "indices": [
+          "Relis l'interprétation de l'expérience « Mettre en évidence l'interaction et le champ électrostatiques » : qu'indique l'orientation des grains ?",
+          "Un grain s'aligne comme une aiguille, sans flèche. Peut-il indiquer un sens ? une valeur ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-049",
+        "solution": "Les grains s'orientent selon la direction du champ, sans en indiquer le sens ni la valeur. Des droites parallèles, perpendiculaires aux électrodes, montrent un champ de direction constante, compatible avec un champ uniforme."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Une petite boule recouverte d'aluminium, suspendue à un fil isolant, est d'abord attirée par une règle en plastique frottée, puis repoussée après l'avoir touchée. Pourquoi est-elle repoussée ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Au contact, la boule a pris une partie de la charge de la règle : elles portent des charges de même signe",
+            "Au contact, la boule a pris une charge de signe opposé à celle de la règle",
+            "Le poids de la boule l'éloigne de la règle",
+            "La règle a perdu toute sa charge"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Des charges de signes opposés s'attirent : elles ne peuvent pas expliquer une répulsion.",
+            "Le poids est vertical : il ne peut pas expliquer que la boule s'écarte de la règle.",
+            "Une règle sans charge n'exercerait plus de force : la boule retomberait, elle ne serait pas repoussée."
+          ]
+        },
+        "indices": [
+          "Relis l'interprétation de l'expérience : que se passe-t-il au contact entre la règle et la boule ?",
+          "Deux charges de même signe se repoussent, deux charges de signes contraires s'attirent. Quel signe a la charge prise par la boule ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-049",
+        "solution": "Au contact, la boule prend une partie de la charge de la règle : elle porte alors une charge de même signe. Deux charges de même signe se repoussent : la boule est repoussée."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-014",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-energie"],
+    "capacites": ["bo-pc-champ-uniforme-11", "bo-pc-champ-uniforme-05"],
+    "titre": "Une pierre qui tombe : l'énergie mécanique",
+    "duree": 4,
+    "calculatrice": false,
+    "ordre": 140,
+    "preambule": "Une pierre est lâchée sans vitesse d'une hauteur $h = 2{,}5\\ \\mathrm{m}$ au-dessus du sol. On néglige les actions de l'air ; $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$. L'origine des altitudes est le sol.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Pendant la chute, comment évoluent les énergies de la pierre ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "$E_c$ augmente, $E_{pp}$ diminue, $E_m$ reste constante",
+            "$E_c$ augmente, $E_{pp}$ diminue, $E_m$ augmente",
+            "$E_c$ et $E_{pp}$ augmentent",
+            "$E_c$ diminue, $E_{pp}$ augmente, $E_m$ reste constante"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Sans frottement, seul le poids travaille : $E_m$ se conserve. Ce que gagne $E_c$ est perdu par $E_{pp}$.",
+            "La pierre descend : son altitude $z$ diminue, donc $E_{pp} = m\\,g\\,z$ diminue.",
+            "C'est ce qui se passe à la montée d'un objet lancé vers le haut. Ici, la pierre descend et accélère."
+          ]
+        },
+        "indices": [
+          "Relis la propriété « Théorème de l'énergie cinétique et conservation de l'énergie mécanique » : à quelle condition $E_m$ se conserve-t-elle ?",
+          "Seul le poids travaille. L'altitude diminue : que devient $E_{pp} = m\\,g\\,z$ ? Et $E_c$, si $E_m$ ne change pas ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-055",
+        "solution": "L'air est négligé : seul le poids travaille, donc $E_m$ se conserve. L'altitude diminue, donc $E_{pp} = m\\,g\\,z$ diminue ; comme $E_m = E_c + E_{pp}$ reste constante, $E_c$ augmente : la pierre accélère."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Calcule la valeur de la vitesse de la pierre quand elle atteint le sol.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 7,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{m \\cdot s^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Écris la conservation de l'énergie mécanique entre le lâcher ($v = 0$, altitude $h$) et le sol (altitude $0$).",
+          "$m\\,g\\,h = \\frac{1}{2}\\,m\\,v^2$, donc $v^2 = 2\\,g\\,h = 2 \\times 9{,}8 \\times 2{,}5$ : calcule ce produit, puis sa racine carrée."
+        ],
+        "revoir": "l-newton-champ-uniforme-056",
+        "solution": "Conservation de l'énergie mécanique entre le lâcher et le sol : $0 + m\\,g\\,h = \\frac{1}{2}\\,m\\,v^2 + 0$, donc $v = \\sqrt{2\\,g\\,h} = \\sqrt{2 \\times 9{,}8 \\times 2{,}5} = \\sqrt{49} = 7{,}0\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "On lâche de la même hauteur une pierre deux fois plus lourde. Sa vitesse en arrivant au sol est :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "la même",
+            "deux fois plus grande",
+            "$\\sqrt{2}$ fois plus grande",
+            "deux fois plus petite"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "La masse se simplifie dans $m\\,g\\,h = \\frac{1}{2}\\,m\\,v^2$ : $v = \\sqrt{2\\,g\\,h}$ n'en dépend pas.",
+            "L'énergie cinétique gagnée double, mais la masse aussi : $v^2 = 2\\,g\\,h$ ne change pas.",
+            "Un objet plus lourd n'est pas freiné par son poids : sans air, sa vitesse ne dépend pas de la masse."
+          ]
+        },
+        "indices": [
+          "Regarde l'expression de $v$ obtenue à la question 2 : la masse y figure-t-elle ?",
+          "Dans $m\\,g\\,h = \\frac{1}{2}\\,m\\,v^2$, divise les deux membres par $m$."
+        ],
+        "revoir": "l-newton-champ-uniforme-055",
+        "solution": "$m\\,g\\,h = \\frac{1}{2}\\,m\\,v^2$ donne $v = \\sqrt{2\\,g\\,h}$ : la masse se simplifie. La pierre plus lourde arrive avec la même vitesse, $7{,}0\\ \\mathrm{m \\cdot s^{-1}}$."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-015",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-energie"],
+    "capacites": ["bo-pc-champ-uniforme-11", "bo-pc-champ-uniforme-05"],
+    "titre": "L'énergie gagnée par une particule chargée",
+    "duree": 4,
+    "calculatrice": false,
+    "ordre": 150,
+    "preambule": "Un électron, de charge $-e$ avec $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$, part sans vitesse de l'armature négative d'un condensateur plan et va jusqu'à l'armature positive. La tension entre les armatures vaut $U = 500\\ \\mathrm{V}$. Son poids est négligeable.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Calcule l'énergie cinétique de l'électron quand il atteint l'armature positive.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 8.0e-17,
+          "toleranceRelative": 0.02,
+          "unite": "\\mathrm{J}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Applique le théorème de l'énergie cinétique pour une particule chargée : quel est le travail de la force électrique entre les deux armatures ?",
+          "La force est dans le sens du déplacement : $W = |q|\\,U = e\\,U$. Comme l'électron part sans vitesse, $E_c = e\\,U$ : multiplie les deux valeurs."
+        ],
+        "revoir": "l-newton-champ-uniforme-058",
+        "solution": "Le poids est négligeable ; la force électrique, dirigée vers l'armature positive, est dans le sens du déplacement : son travail vaut $W = |q|\\,U = e\\,U$. Théorème de l'énergie cinétique : $E_c - 0 = e\\,U = 1{,}6 \\times 10^{-19} \\times 500 = 8{,}0 \\times 10^{-17}\\ \\mathrm{J}$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "On multiplie la tension par $4$. La vitesse de l'électron à l'arrivée est :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "multipliée par $2$",
+            "multipliée par $4$",
+            "multipliée par $16$",
+            "inchangée"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "C'est l'énergie cinétique qui est multipliée par $4$ ; la vitesse est au carré dans $E_c = \\frac{1}{2}\\,m\\,v^2$.",
+            "Tu as élevé au carré au lieu de prendre la racine : $v$ est proportionnelle à $\\sqrt{U}$.",
+            "Le travail de la force électrique, $e\\,U$, augmente avec $U$ : la vitesse à l'arrivée aussi."
+          ]
+        },
+        "indices": [
+          "Relis l'expression de la vitesse atteinte dans la propriété « Théorème de l'énergie cinétique pour une particule chargée ».",
+          "$v = \\sqrt{\\dfrac{2\\,e\\,U}{m}}$ : si $U$ est multipliée par $4$, par combien la racine est-elle multipliée ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-058",
+        "solution": "$v = \\sqrt{\\dfrac{2\\,e\\,U}{m}}$ est proportionnelle à $\\sqrt{U}$. Avec $4\\,U$ : $v' = \\sqrt{4} \\times v = 2\\,v$. La vitesse est multipliée par $2$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Un noyau d'hélium, de charge $+2e$, est accéléré d'une armature à l'autre sous la même tension $U = 500\\ \\mathrm{V}$. L'énergie cinétique qu'il gagne est :",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "le double de celle de l'électron",
+            "la même que celle de l'électron",
+            "la moitié de celle de l'électron",
+            "beaucoup plus petite, car le noyau est bien plus lourd"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Le travail $|q|\\,U$ dépend de la charge : avec $|q| = 2e$, il double.",
+            "La charge est doublée, pas divisée par deux.",
+            "La masse n'intervient pas dans $W = |q|\\,U$ : elle change la vitesse atteinte, pas l'énergie gagnée."
+          ]
+        },
+        "indices": [
+          "L'énergie cinétique gagnée est le travail de la force électrique, $|q|\\,U$ : de quelles grandeurs dépend-il ?",
+          "$U$ est la même ; compare les valeurs absolues des charges : $2e$ pour le noyau, $e$ pour l'électron."
+        ],
+        "revoir": "l-newton-champ-uniforme-058",
+        "solution": "Énergie gagnée : $\\Delta E_c = |q|\\,U$. Pour le noyau d'hélium, $|q| = 2e$ : $\\Delta E_c = 2\\,e\\,U$, le double de celle de l'électron. La masse n'intervient pas."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-016",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 1,
+    "notions": ["n-newton-champ-uniforme-energie"],
+    "capacites": ["bo-pc-champ-uniforme-12", "bo-pc-champ-uniforme-11"],
+    "titre": "Les énergies d'une balle filmée",
+    "duree": 5,
+    "calculatrice": false,
+    "ordre": 160,
+    "preambule": "On filme le lancer d'une balle, on pointe ses positions, puis un tableur calcule ses énergies. L'origine des altitudes est le point de lancer. Extrait des résultats :\n\n| $t$ en $\\mathrm{s}$ | $0{,}10$ | $0{,}20$ | $0{,}30$ | $0{,}40$ |\n|---|---|---|---|---|\n| $E_c$ en $\\mathrm{J}$ | $1{,}31$ | $0{,}81$ | $0{,}52$ | $0{,}40$ |\n| $E_{pp}$ en $\\mathrm{J}$ | $0{,}69$ | $1{,}18$ | $1{,}49$ | $1{,}59$ |",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Calcule l'énergie mécanique de la balle à la date $t = 0{,}30\\ \\mathrm{s}$.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 2.01,
+          "tolerance": 0.005,
+          "unite": "\\mathrm{J}",
+          "chiffresSignificatifs": 3
+        },
+        "indices": [
+          "Relis le rappel « Énergies et travail d'une force » : comment s'obtient l'énergie mécanique ?",
+          "$E_m = E_c + E_{pp}$ : lis les deux valeurs dans la colonne $t = 0{,}30\\ \\mathrm{s}$, puis additionne-les."
+        ],
+        "revoir": "l-newton-champ-uniforme-054",
+        "solution": "$E_m = E_c + E_{pp} = 0{,}52 + 1{,}49 = 2{,}01\\ \\mathrm{J}$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Aux dates $0{,}10$ ; $0{,}20$ et $0{,}40\\ \\mathrm{s}$, on trouve de même $E_m = 2{,}00$ ; $1{,}99$ et $1{,}99\\ \\mathrm{J}$. Qu'en conclut-on ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Les frottements de l'air sont négligeables : seul le poids travaille",
+            "La balle est immobile",
+            "L'énergie cinétique de la balle est constante",
+            "Le référentiel terrestre n'est pas galiléen"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "La balle bouge : ses énergies cinétique et potentielle changent d'une date à l'autre.",
+            "Le tableau montre que $E_c$ diminue pendant la montée : c'est la somme $E_c + E_{pp}$ qui reste constante.",
+            "Pour un lancer qui dure moins d'une seconde, le référentiel terrestre peut être considéré comme galiléen ; la conservation de $E_m$ ne dit rien de contraire."
+          ]
+        },
+        "indices": [
+          "Relis l'expérience « Étudier les énergies d'une balle filmée » : que signifie une énergie mécanique constante ?",
+          "Les quatre valeurs de $E_m$ diffèrent au plus de $0{,}02\\ \\mathrm{J}$ : à quelle condition $E_m$ se conserve-t-elle ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-060",
+        "solution": "L'énergie mécanique reste constante, aux écarts de mesure près. Elle ne se conserve que si seul le poids travaille : les frottements de l'air sont négligeables pendant ce lancer."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Calcule la variation de l'énergie cinétique de la balle entre $t = 0{,}10\\ \\mathrm{s}$ et $t = 0{,}40\\ \\mathrm{s}$.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": -0.91,
+          "tolerance": 0.005,
+          "unite": "\\mathrm{J}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Une variation se calcule « valeur finale moins valeur initiale ».",
+          "$\\Delta E_c = E_c(0{,}40\\ \\mathrm{s}) - E_c(0{,}10\\ \\mathrm{s})$ : lis les deux valeurs dans le tableau, et garde le signe."
+        ],
+        "revoir": "l-newton-champ-uniforme-055",
+        "solution": "$\\Delta E_c = 0{,}40 - 1{,}31 = -0{,}91\\ \\mathrm{J}$. Pendant ce temps, $E_{pp}$ augmente de $1{,}59 - 0{,}69 = 0{,}90\\ \\mathrm{J}$ : aux écarts de mesure près, ce que la balle perd en énergie cinétique, elle le gagne en énergie potentielle. D'après le théorème de l'énergie cinétique, $\\Delta E_c$ est égale au travail du poids, négatif pendant la montée."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-017",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-deuxieme-loi"],
+    "capacites": ["bo-pc-newton-07", "bo-pc-newton-03", "bo-pc-newton-04", "bo-pc-mouvement-06"],
+    "titre": "Une grue soulève une palette, puis freine",
+    "duree": 12,
+    "calculatrice": false,
+    "ordre": 170,
+    "preambule": "Sur un chantier, une grue soulève verticalement une palette de parpaings de masse $m = 500\\ \\mathrm{kg}$, suspendue à son câble. Le câble exerce sur la palette une force verticale, vers le haut, appelée tension du câble et notée $\\vec{T}$ ; sa valeur $T$ est réglée par le moteur de la grue. On néglige les actions de l'air sur la palette. Le référentiel terrestre est considéré comme galiléen ; $g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$. On utilise un axe $(Oz)$ vertical, orienté vers le haut. La montée comporte trois phases :\n\n- phase 1 : démarrage, avec une tension $T_1 = 5{,}20 \\times 10^3\\ \\mathrm{N}$ ;\n- phase 2 : montée à vitesse constante, avec une tension $T_2$ ;\n- phase 3 : freinage avant l'arrêt, avec une tension $T_3$ ; la coordonnée verticale de la vitesse est alors $v_z(t) = 1{,}2 - 0{,}40\\,t$ ($v_z$ en $\\mathrm{m \\cdot s^{-1}}$, $t$ en secondes, compté depuis le début de la phase 3).",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Pendant la phase 1, fais le bilan des forces qui s'exercent sur la palette, puis écris la deuxième loi de Newton projetée sur l'axe $(Oz)$.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Suis la méthode « Comment appliquer la deuxième loi de Newton ? » : liste les forces extérieures, avec leur direction, leur sens et leur valeur.",
+          "Deux forces : le poids $\\vec{P}$, vertical vers le bas, de valeur $P = m\\,g$, et la tension $\\vec{T}_1$ du câble, verticale vers le haut. Calcule $P$.",
+          "Sur $(Oz)$, orienté vers le haut, une force vers le haut compte positivement, une force vers le bas négativement : écris $\\sum F_z = m\\,a_z$."
+        ],
+        "revoir": "l-newton-champ-uniforme-017",
+        "solution": "Système : la palette, de centre de masse $G$ ; référentiel terrestre, considéré comme galiléen. Forces extérieures : le poids $\\vec{P}$, vertical, vers le bas, de valeur $P = m\\,g = 500 \\times 9{,}8 = 4{,}90 \\times 10^3\\ \\mathrm{N}$ ; la tension $\\vec{T}_1$ du câble, verticale, vers le haut, de valeur $T_1 = 5{,}20 \\times 10^3\\ \\mathrm{N}$.\n\nDeuxième loi de Newton : $\\vec{P} + \\vec{T}_1 = m\\,\\vec{a}_G$. Projetée sur $(Oz)$ : $-P + T_1 = m\\,a_z$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Calcule la coordonnée $a_z$ de l'accélération de la palette pendant la phase 1.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 0.6,
+          "tolerance": 0.02,
+          "unite": "\\mathrm{m \\cdot s^{-2}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Isole $a_z$ dans la relation obtenue à la question 1.",
+          "$a_z = \\dfrac{T_1 - P}{m}$ : commence par le numérateur, $5{,}20 \\times 10^3 - 4{,}90 \\times 10^3$.",
+          "Le numérateur vaut $3{,}0 \\times 10^2\\ \\mathrm{N}$ : divise-le par la masse de la palette."
+        ],
+        "revoir": "l-newton-champ-uniforme-015",
+        "solution": "$a_z = \\dfrac{T_1 - P}{m} = \\dfrac{5{,}20 \\times 10^3 - 4{,}90 \\times 10^3}{500} = \\dfrac{3{,}0 \\times 10^2}{500} = 0{,}60\\ \\mathrm{m \\cdot s^{-2}}$. Comme $a_z > 0$, l'accélération est vers le haut : la palette accélère en montant."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Quelle est la valeur $T_2$ de la tension du câble pendant la phase 2 ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 4900,
+          "tolerance": 20,
+          "unite": "\\mathrm{N}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "La montée se fait en ligne droite, à vitesse constante : que vaut $\\vec{a}_G$ ? Relis la définition « Équilibre d'un système ».",
+          "$\\vec{a}_G = \\vec{0}$, donc $\\vec{P} + \\vec{T}_2 = \\vec{0}$ : les deux forces se compensent.",
+          "Sur $(Oz)$ : $-P + T_2 = 0$. La valeur de $P$ a été calculée à la question 1."
+        ],
+        "revoir": "l-newton-champ-uniforme-020",
+        "solution": "Pendant la phase 2, la palette monte en ligne droite à vitesse constante : $\\vec{a}_G = \\vec{0}$, donc $\\vec{P} + \\vec{T}_2 = \\vec{0}$. Sur $(Oz)$ : $T_2 = P = 4{,}90 \\times 10^3\\ \\mathrm{N}$, soit $T_2 \\approx 4{,}9 \\times 10^3\\ \\mathrm{N}$.",
+        "erreurFrequente": "Croire qu'il faut une tension plus grande que le poids pour monter : à vitesse constante, les forces se compensent, que la palette monte, descende ou reste immobile."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Pendant la phase 3, détermine la coordonnée $a_z$ de l'accélération de la palette.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": -0.4,
+          "tolerance": 0.01,
+          "unite": "\\mathrm{m \\cdot s^{-2}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Relis l'exemple « Du mouvement aux forces » : le mouvement est connu, et l'accélération s'obtient en dérivant la vitesse par rapport au temps.",
+          "$a_z = \\dfrac{\\mathrm{d}v_z}{\\mathrm{d}t}$, avec $v_z(t) = 1{,}2 - 0{,}40\\,t$ : la dérivée du terme constant, $1{,}2$, est nulle.",
+          "La dérivée de $k\\,t$ est $k$ : garde le signe du coefficient de $t$, puis interprète ce signe sur l'axe orienté vers le haut."
+        ],
+        "revoir": "l-newton-champ-uniforme-018",
+        "solution": "$a_z = \\dfrac{\\mathrm{d}v_z}{\\mathrm{d}t} = -0{,}40\\ \\mathrm{m \\cdot s^{-2}}$. L'axe étant orienté vers le haut, l'accélération est vers le bas, alors que la vitesse est vers le haut ($v_z > 0$ pendant le freinage) : la palette ralentit en montant."
+      },
+      {
+        "id": "q5",
+        "label": "5.",
+        "enonce": "Calcule la valeur $T_3$ de la tension du câble pendant la phase 3.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 4700,
+          "tolerance": 20,
+          "unite": "\\mathrm{N}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Reprends la deuxième loi de Newton projetée sur $(Oz)$, comme à la question 1, avec $\\vec{T}_3$ : $-P + T_3 = m\\,a_z$.",
+          "$T_3 = P + m\\,a_z = m\\,(g + a_z)$ : calcule d'abord $g + a_z$, avec le signe de $a_z$ trouvé à la question 4.",
+          "$g + a_z = 9{,}8 - 0{,}40 = 9{,}4\\ \\mathrm{m \\cdot s^{-2}}$ : il reste à multiplier par la masse de la palette."
+        ],
+        "revoir": "l-newton-champ-uniforme-017",
+        "solution": "Deuxième loi de Newton sur $(Oz)$ : $-P + T_3 = m\\,a_z$, donc $T_3 = m\\,(g + a_z) = 500 \\times (9{,}8 - 0{,}40) = 500 \\times 9{,}4 = 4{,}7 \\times 10^3\\ \\mathrm{N}$. La tension est inférieure au poids : la somme des forces est vers le bas, alors que la palette monte encore.",
+        "erreurFrequente": "Croire que la tension du câble doit rester supérieure au poids tant que la palette monte : c'est l'accélération, pas la vitesse, qui donne le sens de la somme des forces."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-018",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-deuxieme-loi"],
+    "capacites": ["bo-pc-newton-07", "bo-pc-newton-03", "bo-pc-mouvement-03", "bo-pc-champ-uniforme-14"],
+    "titre": "Une pierre de curling glisse jusqu'à l'arrêt",
+    "duree": 12,
+    "calculatrice": false,
+    "ordre": 180,
+    "preambule": "Au curling, une pierre de masse $m = 20\\ \\mathrm{kg}$ est lâchée sur une glace horizontale avec une vitesse de valeur $v_0 = 2{,}4\\ \\mathrm{m \\cdot s^{-1}}$. Elle glisse en ligne droite ; la glace exerce sur elle une force de frottement $\\vec{f}$, horizontale, opposée au mouvement, de valeur constante $f = 2{,}0\\ \\mathrm{N}$. On néglige l'action de l'air. L'axe $(Ox)$ est horizontal, orienté dans le sens du mouvement, d'origine le point de lâcher ; $t = 0$ au lâcher. Le référentiel terrestre est considéré comme galiléen.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Fais le bilan des forces qui s'exercent sur la pierre, puis montre que la coordonnée de son accélération sur $(Ox)$ vaut $a_x = -\\dfrac{f}{m}$.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Suis la méthode « Comment appliquer la deuxième loi de Newton ? » : trois forces s'exercent sur la pierre.",
+          "Le poids $\\vec{P}$, vertical vers le bas ; la réaction $\\vec{R}$ de la glace, verticale vers le haut ; le frottement $\\vec{f}$, horizontal, opposé au mouvement. Lesquelles se compensent ?",
+          "Sur $(Ox)$, seule $\\vec{f}$ a une coordonnée non nulle, et elle est de sens contraire à l'axe : écris $\\sum F_x = m\\,a_x$."
+        ],
+        "revoir": "l-newton-champ-uniforme-017",
+        "solution": "Système : la pierre ; référentiel terrestre, considéré comme galiléen. Forces extérieures : le poids $\\vec{P}$, vertical vers le bas ; la réaction $\\vec{R}$ de la glace, verticale vers le haut ; la force de frottement $\\vec{f}$, horizontale, opposée au mouvement.\n\nLa pierre glisse sur une glace horizontale : son accélération verticale est nulle, donc $\\vec{P}$ et $\\vec{R}$ se compensent. Deuxième loi de Newton projetée sur $(Ox)$ : $-f = m\\,a_x$, donc $a_x = -\\dfrac{f}{m}$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Calcule $a_x$.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": -0.1,
+          "tolerance": 0.005,
+          "unite": "\\mathrm{m \\cdot s^{-2}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Remplace $f$ et $m$ par leurs valeurs dans $a_x = -\\dfrac{f}{m}$.",
+          "Le frottement est opposé à l'axe : $a_x$ est négatif. Sa valeur est $\\dfrac{f}{m}$, avec $f$ en newtons et $m$ en kilogrammes.",
+          "Divise $2{,}0$ par $20$, puis place le signe moins."
+        ],
+        "revoir": "l-newton-champ-uniforme-015",
+        "solution": "$a_x = -\\dfrac{f}{m} = -\\dfrac{2{,}0}{20} = -0{,}10\\ \\mathrm{m \\cdot s^{-2}}$. L'accélération est opposée au mouvement : la pierre ralentit."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Établis $v_x(t)$, puis calcule la date $t_A$ à laquelle la pierre s'arrête.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 24,
+          "tolerance": 0.5,
+          "unite": "\\mathrm{s}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "$a_x$ est constante : $v_x(t)$ est une primitive de $a_x$, la constante étant la vitesse initiale.",
+          "$v_x(t) = -0{,}10\\,t + 2{,}4$, en $\\mathrm{m \\cdot s^{-1}}$. La pierre s'arrête quand $v_x = 0$.",
+          "Résous $-0{,}10\\,t + 2{,}4 = 0$ : isole $t$."
+        ],
+        "revoir": "l-newton-champ-uniforme-029",
+        "solution": "$a_x$ est constante ; une primitive donne $v_x(t) = a_x\\,t + v_0 = -0{,}10\\,t + 2{,}4$, car $v_x(0) = v_0$. La pierre s'arrête quand $v_x(t_A) = 0$ : $0{,}10\\,t_A = 2{,}4$, donc $t_A = \\dfrac{2{,}4}{0{,}10} = 24\\ \\mathrm{s}$."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Établis $x(t)$, puis calcule la distance parcourue par la pierre jusqu'à l'arrêt.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 28.8,
+          "tolerance": 0.5,
+          "unite": "\\mathrm{m}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "$x(t)$ est une primitive de $v_x(t)$ ; la pierre part de l'origine.",
+          "$x(t) = -0{,}050\\,t^2 + 2{,}4\\,t$ : vérifie en dérivant que tu retrouves $v_x(t)$.",
+          "La distance d'arrêt est $x(t_A)$, avec $t_A$ de la question 3.",
+          "$x(t_A) = -0{,}050 \\times 24^2 + 2{,}4 \\times 24$ : calcule chaque produit, puis fais la somme."
+        ],
+        "revoir": "l-newton-champ-uniforme-029",
+        "solution": "Une primitive de $v_x(t)$, avec $x(0) = 0$ : $x(t) = -0{,}050\\,t^2 + 2{,}4\\,t$. À l'arrêt : $x(t_A) = -0{,}050 \\times 24^2 + 2{,}4 \\times 24 = -28{,}8 + 57{,}6 = 28{,}8\\ \\mathrm{m}$, soit environ $29\\ \\mathrm{m}$.",
+        "erreurFrequente": "Calculer $x(t_A)$ avec $x(t) = v_0\\,t$, comme si la vitesse restait constante : on trouverait le double de la bonne distance."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-019",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-deuxieme-loi"],
+    "capacites": ["bo-pc-newton-07", "bo-pc-newton-03", "bo-pc-mouvement-07", "bo-pc-mouvement-04"],
+    "titre": "Un virage à vitesse constante",
+    "duree": 12,
+    "calculatrice": true,
+    "ordre": 190,
+    "preambule": "Une voiture de masse $m = 1{,}2 \\times 10^3\\ \\mathrm{kg}$ prend un virage circulaire de rayon $R = 50\\ \\mathrm{m}$, sur une route horizontale, à vitesse de valeur constante $v = 15\\ \\mathrm{m \\cdot s^{-1}}$. Le référentiel terrestre est considéré comme galiléen. On rappelle que, dans un mouvement circulaire uniforme, le vecteur accélération est dirigé vers le centre du cercle et a pour valeur $a = \\dfrac{v^2}{R}$ (chapitre « Décrire un mouvement »).",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Calcule la valeur de l'accélération du centre de masse de la voiture.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 4.5,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{m \\cdot s^{-2}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Le mouvement est circulaire uniforme : utilise l'expression de l'accélération rappelée dans l'énoncé.",
+          "$a = \\dfrac{v^2}{R}$, avec $v^2 = 15^2 = 225\\ \\mathrm{m^2 \\cdot s^{-2}}$.",
+          "Divise $225$ par le rayon $R = 50\\ \\mathrm{m}$."
+        ],
+        "revoir": "l-mouvement-033",
+        "solution": "Mouvement circulaire uniforme : $a = \\dfrac{v^2}{R} = \\dfrac{15^2}{50} = \\dfrac{225}{50} = 4{,}5\\ \\mathrm{m \\cdot s^{-2}}$ ; le vecteur accélération est dirigé vers le centre du virage."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Calcule la valeur de la somme des forces extérieures qui s'exercent sur la voiture, et précise sa direction et son sens.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 5400,
+          "tolerance": 50,
+          "unite": "\\mathrm{N}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Applique la deuxième loi de Newton : $\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}_G$.",
+          "En valeur : $\\sum F = m\\,a$, avec $a$ trouvé à la question 1.",
+          "La somme des forces a la direction et le sens de $\\vec{a}_G$ : vers où est dirigé le vecteur accélération dans un virage pris à vitesse constante ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-019",
+        "solution": "Deuxième loi de Newton : $\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}_G$. En valeur : $\\sum F = m\\,a = 1{,}2 \\times 10^3 \\times 4{,}5 = 5{,}4 \\times 10^3\\ \\mathrm{N}$. Elle a la direction et le sens de $\\vec{a}_G$ : horizontale, dirigée vers le centre du virage."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Fais le bilan des forces qui s'exercent sur la voiture, l'air étant négligé. Quelle force lui permet de tourner ?",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Relis le « Rappel : quelques forces usuelles ». Le poids est vertical : laquelle des deux actions extérieures, celle de la Terre ou celle de la route, peut fournir une force horizontale, dirigée vers le centre du virage ?",
+          "La route ne monte ni ne descend : la partie verticale de son action sur les pneus compense le poids. La somme des forces se réduit donc à la partie horizontale de l'action de la route.",
+          "Cette partie horizontale vient des frottements entre les pneus et la route. Un frottement s'oppose au glissement : sans lui, de quel côté les pneus glisseraient-ils ? Que se passerait-il sur du verglas, où il est très faible ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-013",
+        "solution": "Forces extérieures : le poids $\\vec{P}$, vertical vers le bas, et l'action de la route sur les pneus. La route est horizontale : l'accélération verticale est nulle, donc la partie verticale de l'action de la route compense le poids.\n\nLa somme des forces se réduit donc à la partie horizontale de l'action de la route : une force horizontale, dirigée vers le centre du virage, de valeur $5{,}4 \\times 10^3\\ \\mathrm{N}$. C'est une force de frottement entre les pneus et la route, appelée adhérence. Elle n'est pas opposée à la vitesse de la voiture : elle est perpendiculaire à la vitesse, et s'oppose au glissement des pneus vers l'extérieur du virage. C'est elle qui fait tourner la voiture ; sur du verglas, elle devient très faible : les pneus glissent et la voiture part tout droit."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Sur une route verglacée, cette force horizontale ne peut pas dépasser $3{,}0 \\times 10^3\\ \\mathrm{N}$. Quelle est alors la vitesse maximale à laquelle la voiture peut prendre ce virage ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 11.2,
+          "tolerance": 0.3,
+          "unite": "\\mathrm{m \\cdot s^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Fais le chemin inverse : de la force maximale, déduis l'accélération maximale avec la deuxième loi de Newton.",
+          "$a_{\\max} = \\dfrac{3{,}0 \\times 10^3}{1{,}2 \\times 10^3} = 2{,}5\\ \\mathrm{m \\cdot s^{-2}}$.",
+          "Dans $a = \\dfrac{v^2}{R}$, isole $v$ : $v_{\\max} = \\sqrt{a_{\\max}\\,R}$.",
+          "$v_{\\max} = \\sqrt{2{,}5 \\times 50} = \\sqrt{125}$ : termine à la calculatrice."
+        ],
+        "revoir": "l-newton-champ-uniforme-017",
+        "solution": "La somme des forces vaut au plus $3{,}0 \\times 10^3\\ \\mathrm{N}$ ; d'après la deuxième loi de Newton, $a \\leq a_{\\max} = \\dfrac{3{,}0 \\times 10^3}{1{,}2 \\times 10^3} = 2{,}5\\ \\mathrm{m \\cdot s^{-2}}$. Or $a = \\dfrac{v^2}{R}$, donc $v \\leq \\sqrt{a_{\\max}\\,R} = \\sqrt{2{,}5 \\times 50} = \\sqrt{125} \\approx 11\\ \\mathrm{m \\cdot s^{-1}}$, soit environ $40\\ \\mathrm{km \\cdot h^{-1}}$ au lieu de $54\\ \\mathrm{km \\cdot h^{-1}}$ sur route sèche.",
+        "erreurFrequente": "Chercher une force « vers l'extérieur » du virage : dans le référentiel terrestre, galiléen, la somme des forces est dirigée vers le centre, comme l'accélération."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-020",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-pesanteur"],
+    "capacites": ["bo-pc-champ-uniforme-07", "bo-pc-champ-uniforme-01"],
+    "titre": "Un plongeon depuis une falaise",
+    "duree": 10,
+    "calculatrice": true,
+    "ordre": 200,
+    "preambule": "Un plongeur de haut vol s'élance d'une falaise. Il quitte le bord en $A$ avec une vitesse horizontale de valeur $v_0$, à la hauteur $h = 27{,}0\\ \\mathrm{m}$ au-dessus de la mer. Au pied de la falaise, des rochers affleurent jusqu'à $3{,}0\\ \\mathrm{m}$ du bord, distance mesurée horizontalement. On étudie le mouvement de son centre de masse $G$ en négligeant les actions de l'air ; $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.\n\nRepère : origine $O$ à la surface de l'eau, à la verticale de $A$ ; axe $(Ox)$ horizontal, dans le sens du saut ; axe $(Oy)$ vertical vers le haut ; $t = 0$ au départ.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Établis les équations horaires $x(t)$ et $y(t)$ du mouvement de $G$, en fonction de $v_0$.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Suis la méthode « Comment établir les équations horaires… » : commence par la deuxième loi de Newton, avec le poids pour seule force.",
+          "$\\vec{a}_G = \\vec{g}$, donc $a_x = 0$ et $a_y = -g$. Le départ est horizontal : $v_{x0} = v_0$ et $v_{y0} = 0$.",
+          "Cherche deux primitives successives sur chaque axe ; les constantes sont fixées par $x(0) = 0$ et $y(0) = h$."
+        ],
+        "revoir": "l-newton-champ-uniforme-030",
+        "solution": "Système : le plongeur, de centre de masse $G$ ; référentiel terrestre, considéré comme galiléen, car le saut dure quelques secondes. Seul le poids agit : la deuxième loi de Newton donne $\\vec{a}_G = \\vec{g}$, soit $a_x = 0$ et $a_y = -g$.\n\nPrimitives, avec $v_{x0} = v_0$ et $v_{y0} = 0$ (départ horizontal) : $v_x(t) = v_0$ et $v_y(t) = -g\\,t$.\n\nPrimitives, avec $x(0) = 0$ et $y(0) = h$ : $x(t) = v_0\\,t$ et $y(t) = -\\frac{1}{2}\\,g\\,t^2 + h = -4{,}9\\,t^2 + 27{,}0$ ($x$ et $y$ en mètres, $t$ en secondes)."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Calcule la durée de la chute, jusqu'à l'entrée dans l'eau.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 2.347,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{s}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Le plongeur entre dans l'eau quand $y = 0$.",
+          "$-4{,}9\\,t^2 + 27{,}0 = 0$ donne $t^2 = \\dfrac{27{,}0}{4{,}9}$.",
+          "Calcule ce quotient, puis prends sa racine carrée : des deux solutions, garde la positive."
+        ],
+        "revoir": "l-newton-champ-uniforme-033",
+        "solution": "Entrée dans l'eau : $y = 0$, soit $4{,}9\\,t^2 = 27{,}0$, donc $t^2 = \\dfrac{27{,}0}{4{,}9} \\approx 5{,}51\\ \\mathrm{s^2}$. Comme $t > 0$, $t = \\sqrt{5{,}51} \\approx 2{,}35\\ \\mathrm{s}$, soit $2{,}3\\ \\mathrm{s}$ avec deux chiffres significatifs (on garde $2{,}35\\ \\mathrm{s}$ pour la suite des calculs). Cette durée ne dépend pas de $v_0$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Quelle vitesse minimale $v_0$ le plongeur doit-il avoir pour entrer dans l'eau au-delà des rochers ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 1.28,
+          "tolerance": 0.03,
+          "unite": "\\mathrm{m \\cdot s^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Il doit entrer dans l'eau à plus de $3{,}0\\ \\mathrm{m}$ du bord : écris $x$ à la date de l'entrée dans l'eau.",
+          "À la date trouvée à la question 2, $x = v_0 \\times 2{,}35$. Il faut $x \\geq 3{,}0\\ \\mathrm{m}$.",
+          "Résous l'inéquation $2{,}35\\,v_0 \\geq 3{,}0$ : divise les deux membres par un nombre positif."
+        ],
+        "revoir": "l-newton-champ-uniforme-033",
+        "solution": "À l'entrée dans l'eau, $x = v_0 \\times 2{,}35$. Pour passer les rochers : $2{,}35\\,v_0 \\geq 3{,}0$, donc $v_0 \\geq \\dfrac{3{,}0}{2{,}35} \\approx 1{,}3\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Le plongeur s'élance à $v_0 = 2{,}5\\ \\mathrm{m \\cdot s^{-1}}$. À quelle distance du bord de la falaise, mesurée horizontalement, entre-t-il dans l'eau ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 5.87,
+          "tolerance": 0.15,
+          "unite": "\\mathrm{m}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "La durée de la chute ne dépend pas de $v_0$ : reprends celle de la question 2.",
+          "$x = v_0\\,t$, avec la nouvelle valeur de $v_0$.",
+          "Multiplie $2{,}5$ par la durée de la chute, puis compare le résultat à la largeur des rochers."
+        ],
+        "revoir": "l-newton-champ-uniforme-033",
+        "solution": "La chute dure toujours $2{,}35\\ \\mathrm{s}$ : $x = 2{,}5 \\times 2{,}35 \\approx 5{,}9\\ \\mathrm{m}$. Le plongeur entre dans l'eau à environ $5{,}9\\ \\mathrm{m}$ du bord, au-delà des rochers."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-021",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-pesanteur"],
+    "capacites": ["bo-pc-champ-uniforme-08", "bo-pc-champ-uniforme-07", "bo-pc-champ-uniforme-14"],
+    "titre": "Un coup franc passe-t-il le mur ?",
+    "duree": 12,
+    "calculatrice": true,
+    "ordre": 210,
+    "preambule": "Lors d'un coup franc, un footballeur frappe le ballon posé au sol. On assimile le ballon à son centre de masse $G$, au point $O$ au départ, et on étudie son mouvement dans le plan vertical $(O\\,;\\,\\vec{i},\\,\\vec{j})$ : $\\vec{i}$ horizontal, vers le but ; $\\vec{j}$ vertical, vers le haut ; $t = 0$ à la frappe. Les coordonnées du vecteur vitesse initiale sont $v_{x0} = 14\\ \\mathrm{m \\cdot s^{-1}}$ et $v_{y0} = 9{,}8\\ \\mathrm{m \\cdot s^{-1}}$. On néglige les actions de l'air ; $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.\n\n- Le mur de défenseurs, haut de $2{,}0\\ \\mathrm{m}$ quand ils sautent, est à $9{,}15\\ \\mathrm{m}$ du ballon.\n- La ligne de but est à $25\\ \\mathrm{m}$ du ballon ; la barre transversale est à $2{,}44\\ \\mathrm{m}$ du sol.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Établis les équations horaires $x(t)$ et $y(t)$.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Le ballon n'est soumis qu'à son poids : que donne la deuxième loi de Newton pour $\\vec{a}_G$ ?",
+          "$a_x = 0$ et $a_y = -g$ : cherche une primitive de chaque coordonnée, avec $v_x(0) = v_{x0}$ et $v_y(0) = v_{y0}$.",
+          "Cherche encore une primitive de $v_x(t)$ et de $v_y(t)$ ; le ballon part de l'origine."
+        ],
+        "revoir": "l-newton-champ-uniforme-030",
+        "solution": "Système : le ballon, de centre de masse $G$ ; référentiel terrestre, considéré comme galiléen. Seul le poids agit : $\\vec{a}_G = \\vec{g}$, donc $a_x = 0$ et $a_y = -g$.\n\nPrimitives : $v_x(t) = 14$ et $v_y(t) = -9{,}8\\,t + 9{,}8$ (en $\\mathrm{m \\cdot s^{-1}}$). Puis, avec $x(0) = 0$ et $y(0) = 0$ : $x(t) = 14\\,t$ et $y(t) = -4{,}9\\,t^2 + 9{,}8\\,t$ ($x$ et $y$ en mètres, $t$ en secondes)."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Montre que l'équation de la trajectoire est $y = -0{,}025\\,x^2 + 0{,}70\\,x$ ($x$ et $y$ en mètres).",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Applique la méthode « Comment établir l'équation de la trajectoire ? » : exprime $t$ en fonction de $x$.",
+          "$t = \\dfrac{x}{14}$, donc $t^2 = \\dfrac{x^2}{196}$ : remplace dans $y(t)$.",
+          "Il reste à calculer les deux coefficients : $\\dfrac{4{,}9}{196}$ et $\\dfrac{9{,}8}{14}$."
+        ],
+        "revoir": "l-newton-champ-uniforme-034",
+        "solution": "De $x = 14\\,t$, on tire $t = \\dfrac{x}{14}$. On remplace dans $y(t)$ : $y = -4{,}9 \\times \\dfrac{x^2}{196} + 9{,}8 \\times \\dfrac{x}{14}$. Or $\\dfrac{4{,}9}{196} = 0{,}025$ et $\\dfrac{9{,}8}{14} = 0{,}70$ : $y = -0{,}025\\,x^2 + 0{,}70\\,x$, une portion de parabole."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "À quelle hauteur le ballon passe-t-il à l'aplomb du mur ? Passe-t-il au-dessus ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 4.31,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{m}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Le mur est à $x = 9{,}15\\ \\mathrm{m}$ : remplace $x$ par cette valeur dans l'équation de la trajectoire.",
+          "$9{,}15^2 \\approx 83{,}7$ : calcule $-0{,}025 \\times 83{,}7$, puis $0{,}70 \\times 9{,}15$.",
+          "Additionne les deux termes et compare à la hauteur du mur."
+        ],
+        "revoir": "l-newton-champ-uniforme-035",
+        "solution": "Pour $x = 9{,}15\\ \\mathrm{m}$ : $y = -0{,}025 \\times 9{,}15^2 + 0{,}70 \\times 9{,}15 \\approx -2{,}09 + 6{,}41 \\approx 4{,}3\\ \\mathrm{m}$. C'est plus que $2{,}0\\ \\mathrm{m}$ : le ballon passe au-dessus du mur."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "À quelle hauteur le ballon franchit-il la ligne de but ? Entre-t-il dans le but, si le gardien ne l'arrête pas ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 1.875,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{m}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Même méthode, avec $x = 25\\ \\mathrm{m}$.",
+          "$25^2 = 625$ : calcule $-0{,}025 \\times 625$, puis $0{,}70 \\times 25$.",
+          "Additionne, puis compare à la hauteur de la barre transversale : le ballon doit passer entre le sol et la barre."
+        ],
+        "revoir": "l-newton-champ-uniforme-035",
+        "solution": "Pour $x = 25\\ \\mathrm{m}$ : $y = -0{,}025 \\times 625 + 0{,}70 \\times 25 = -15{,}625 + 17{,}5 \\approx 1{,}9\\ \\mathrm{m}$. On a $0 < 1{,}9\\ \\mathrm{m} < 2{,}44\\ \\mathrm{m}$ : le ballon passe sous la barre transversale et entre dans le but, si le gardien ne l'arrête pas."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-022",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-pesanteur"],
+    "capacites": ["bo-pc-champ-uniforme-07", "bo-pc-champ-uniforme-06", "bo-pc-champ-uniforme-01", "bo-pc-champ-uniforme-14", "bo-pc-force-acides-bases-13"],
+    "titre": "Le lancer du poids",
+    "duree": 15,
+    "calculatrice": true,
+    "ordre": 220,
+    "preambule": "Un athlète lance le poids, une boule de $7{,}26\\ \\mathrm{kg}$. La boule quitte sa main au point $A$, à la hauteur $h = 2{,}0\\ \\mathrm{m}$ au-dessus du sol, avec une vitesse de valeur $v_0 = 12\\ \\mathrm{m \\cdot s^{-1}}$ qui fait un angle $\\alpha = 45^\\circ$ avec l'horizontale (voir la figure). On néglige les actions de l'air ; $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$ ; on prendra $\\cos 45^\\circ = \\sin 45^\\circ \\approx 0{,}7071$.\n\nRepère $(O\\,;\\,\\vec{i},\\,\\vec{j},\\,\\vec{k})$ : $O$ au sol, à la verticale de $A$ ; $\\vec{j}$ vertical vers le haut ; $\\vec{i}$ horizontal, dans le sens du lancer ; $\\vec{k}$ horizontal, perpendiculaire aux deux autres. Le vecteur $\\vec{v}_0$ est dans le plan $(O\\,;\\,\\vec{i},\\,\\vec{j})$ ; $t = 0$ au lâcher.",
+    "figure": {
+      "type": "image",
+      "data": {
+        "src": "terminale/physique-chimie/newton-champ-uniforme/lancer-parabole.svg",
+        "alt": "Repère d'origine O au sol : l'axe Ox est horizontal, l'axe Oy vertical vers le haut. La boule part du point A, sur l'axe Oy, à la hauteur h au-dessus du sol. En A, le vecteur vitesse initiale v0 fait un angle alpha avec l'horizontale. Ses projections, en pointillés, valent v0 cos alpha sur l'horizontale et v0 sin alpha sur la verticale. La trajectoire, une parabole, monte jusqu'au sommet S, où la vitesse est horizontale, puis redescend jusqu'au sol. Le champ de pesanteur g est vertical, vers le bas.",
+        "width": 560,
+        "height": 320
+      },
+      "caption": "Lancer depuis le point A, à la hauteur h ; l'axe Oz, perpendiculaire au plan de la figure, n'est pas dessiné."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Établis les coordonnées du vecteur accélération de la boule, puis celles de son vecteur vitesse $\\vec{v}(t)$.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Applique la deuxième loi de Newton : système, référentiel, bilan des forces.",
+          "Le poids est la seule force : $\\vec{a}_G = \\vec{g} = -g\\,\\vec{j}$, d'où $a_x$, $a_y$ et $a_z$.",
+          "Coordonnées de $\\vec{v}_0$ : $v_0\\cos\\alpha$ sur $\\vec{i}$, $v_0\\sin\\alpha$ sur $\\vec{j}$, $0$ sur $\\vec{k}$. Cherche une primitive de chaque coordonnée de $\\vec{a}_G$."
+        ],
+        "revoir": "l-newton-champ-uniforme-031",
+        "solution": "Système : la boule, de centre de masse $G$ ; référentiel terrestre, considéré comme galiléen, car le lancer dure environ deux secondes. Seule force : le poids. Deuxième loi de Newton : $m\\,\\vec{g} = m\\,\\vec{a}_G$, donc $\\vec{a}_G = \\vec{g}$ : $a_x = 0$, $a_y = -g$ et $a_z = 0$. La masse se simplifie : elle n'intervient pas dans la suite.\n\nAvec $v_{x0} = v_0\\cos\\alpha$, $v_{y0} = v_0\\sin\\alpha$ et $v_{z0} = 0$, les primitives donnent $v_x(t) = v_0\\cos\\alpha$, $v_y(t) = -g\\,t + v_0\\sin\\alpha$ et $v_z(t) = 0$.\n\nNumériquement, $v_0\\cos 45^\\circ = v_0\\sin 45^\\circ \\approx 12 \\times 0{,}7071 \\approx 8{,}49\\ \\mathrm{m \\cdot s^{-1}}$ : $v_x = 8{,}49$ et $v_y = -9{,}8\\,t + 8{,}49$ (en $\\mathrm{m \\cdot s^{-1}}$)."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Établis les équations horaires $x(t)$, $y(t)$ et $z(t)$, puis montre que le mouvement est plan.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Cherche une primitive de chaque coordonnée de $\\vec{v}(t)$ ; les constantes sont les coordonnées de $A$.",
+          "À $t = 0$, la boule est en $A$ : $x(0) = 0$, $y(0) = h$ et $z(0) = 0$.",
+          "Regarde $z(t)$ : que vaut-il à chaque instant ? Dans quel plan la boule reste-t-elle ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-030",
+        "solution": "Primitives, avec $A(0\\,;\\,h\\,;\\,0)$ : $x(t) = (v_0\\cos\\alpha)\\,t \\approx 8{,}49\\,t$ ; $y(t) = -\\frac{1}{2}\\,g\\,t^2 + (v_0\\sin\\alpha)\\,t + h \\approx -4{,}9\\,t^2 + 8{,}49\\,t + 2{,}0$ ; $z(t) = 0$ ($x$, $y$, $z$ en mètres, $t$ en secondes).\n\n$z(t) = 0$ à chaque instant : la boule reste dans le plan vertical $(O\\,;\\,\\vec{i},\\,\\vec{j})$, qui contient $\\vec{v}_0$. Le mouvement est plan."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Calcule la hauteur maximale atteinte par la boule.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 5.67,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{m}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Au sommet, la vitesse est horizontale : $v_y = 0$. Cherche d'abord la date $t_S$ du sommet.",
+          "$-9{,}8\\,t_S + 8{,}49 = 0$ donne $t_S = \\dfrac{8{,}49}{9{,}8} \\approx 0{,}866\\ \\mathrm{s}$.",
+          "Remplace $t$ par $t_S$ dans $y(t)$ : $y(t_S) = -4{,}9\\,t_S^2 + 8{,}49\\,t_S + 2{,}0$.",
+          "Les deux premiers termes valent environ $-3{,}67\\ \\mathrm{m}$ et $7{,}35\\ \\mathrm{m}$ : ajoute-leur la hauteur de départ."
+        ],
+        "revoir": "l-newton-champ-uniforme-028",
+        "solution": "Au sommet, la vitesse est horizontale : $v_y(t_S) = 0$, soit $t_S = \\dfrac{v_0\\sin\\alpha}{g} = \\dfrac{8{,}49}{9{,}8} \\approx 0{,}866\\ \\mathrm{s}$. Alors $y(t_S) = -4{,}9 \\times 0{,}866^2 + 8{,}49 \\times 0{,}866 + 2{,}0 \\approx -3{,}67 + 7{,}35 + 2{,}0 \\approx 5{,}7\\ \\mathrm{m}$."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "La boule touche le sol à la date $t_P$. Établis l'équation dont $t_P$ est solution, puis calcule la longueur du jet, c'est-à-dire la distance horizontale entre $O$ et le point de chute. Donne le résultat à $0{,}1\\ \\mathrm{m}$ près.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 16.5,
+          "tolerance": 0.15,
+          "unite": "\\mathrm{m}",
+          "chiffresSignificatifs": 3
+        },
+        "indices": [
+          "La boule touche le sol quand $y = 0$ : c'est une équation du second degré en $t$.",
+          "$-4{,}9\\,t^2 + 8{,}49\\,t + 2{,}0 = 0$ : calcule le discriminant $\\Delta = b^2 - 4ac$.",
+          "$\\Delta = 8{,}49^2 + 4 \\times 4{,}9 \\times 2{,}0 \\approx 111$ ; des deux solutions, garde la positive : $t_P = \\dfrac{-8{,}49 - \\sqrt{\\Delta}}{2 \\times (-4{,}9)}$.",
+          "$t_P \\approx 1{,}94\\ \\mathrm{s}$ : il reste à calculer $x(t_P)$."
+        ],
+        "revoir": "l-newton-champ-uniforme-033",
+        "solution": "Au sol, $y(t_P) = 0$ : $-4{,}9\\,t_P^2 + 8{,}49\\,t_P + 2{,}0 = 0$, équation du second degré. Discriminant : $\\Delta = 8{,}49^2 - 4 \\times (-4{,}9) \\times 2{,}0 \\approx 72{,}1 + 39{,}2 = 111{,}3$. Les solutions sont $\\dfrac{-8{,}49 \\pm \\sqrt{\\Delta}}{-9{,}8}$ ; la seule positive est $t_P = \\dfrac{8{,}49 + \\sqrt{111{,}3}}{9{,}8} \\approx \\dfrac{8{,}49 + 10{,}55}{9{,}8} \\approx 1{,}94\\ \\mathrm{s}$.\n\nLongueur du jet : $x(t_P) \\approx 8{,}49 \\times 1{,}94 \\approx 16{,}5\\ \\mathrm{m}$.",
+        "erreurFrequente": "Oublier la hauteur de départ $h$ dans $y(t)$ : on trouverait que la boule retombe à la hauteur de la main, et non au sol, soit un jet trop court."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-023",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-centre-masse-referentiel"],
+    "capacites": ["bo-pc-newton-05", "bo-pc-newton-01"],
+    "titre": "Justifier la position d'un centre de masse",
+    "duree": 8,
+    "calculatrice": false,
+    "ordre": 230,
+    "preambule": "Un document donne la position du centre de masse $G$ de plusieurs systèmes. Il s'agit de justifier chaque position, sans calcul.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Une règle plate et homogène, longue de $30\\ \\mathrm{cm}$, a son centre de masse en son milieu, à $15\\ \\mathrm{cm}$ de chaque extrémité. Justifie cette position.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Relis la définition « Centre de masse d'un système » : que dit-elle d'un système homogène qui a un centre de symétrie ?",
+          "La règle est homogène : même matière partout. A-t-elle un centre de symétrie ? Où ?",
+          "Chaque morceau de la règle a, de l'autre côté du milieu, un morceau identique : conclus."
+        ],
+        "revoir": "l-newton-champ-uniforme-003",
+        "solution": "La règle est homogène et son milieu est un centre de symétrie : chaque morceau a son symétrique, de même masse, de l'autre côté du milieu. Son centre de masse est donc en ce point, à $15\\ \\mathrm{cm}$ de chaque extrémité."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "On colle une lourde pièce de monnaie à l'extrémité de la règle marquée $0\\ \\mathrm{cm}$. Où se trouve maintenant le centre de masse de l'ensemble ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Entre $0$ et $15\\ \\mathrm{cm}$, du côté de la pièce",
+            "Toujours à $15\\ \\mathrm{cm}$",
+            "Entre $15$ et $30\\ \\mathrm{cm}$",
+            "Exactement sur la pièce"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "La masse n'est plus répartie symétriquement autour du milieu : il y en a plus du côté de la pièce.",
+            "C'est l'inverse : $G$ se rapproche de la partie la plus lourde, du côté de la pièce.",
+            "La règle a une masse : $G$ se rapproche de la pièce sans l'atteindre."
+          ]
+        },
+        "indices": [
+          "Relis l'exemple « Justifier la position d'un centre de masse » : pourquoi le centre de masse du marteau est-il tout près de la tête ?",
+          "La pièce ajoute de la masse à l'extrémité $0\\ \\mathrm{cm}$ : la répartition n'est plus symétrique.",
+          "$G$ quitte le milieu : de quel côté ? Peut-il aller jusque sur la pièce, alors que la règle a aussi une masse ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-005",
+        "solution": "La pièce alourdit l'extrémité $0\\ \\mathrm{cm}$ : la masse n'est plus répartie symétriquement. $G$ se rapproche de la partie la plus lourde : il est entre $0$ et $15\\ \\mathrm{cm}$, mais pas sur la pièce, car la règle a aussi une masse."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Un boomerang homogène, en forme de V, a un axe de symétrie. Le document place $G$ sur cet axe, entre les deux branches, à un endroit où il n'y a pas de matière. Justifie.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Commence par l'axe de symétrie : que dit la définition pour un système homogène qui en a un ?",
+          "$G$ est sur l'axe de symétrie. Il reste à comprendre pourquoi il n'est pas dans la matière.",
+          "Pense à l'anneau de la figure « Où est le centre de masse ? » : ici, la masse est répartie sur les deux branches, de part et d'autre de l'espace vide."
+        ],
+        "revoir": "l-newton-champ-uniforme-003",
+        "solution": "Le boomerang est homogène et a un axe de symétrie : $G$ est sur cet axe. La masse est répartie sur les deux branches, qui s'écartent de part et d'autre de l'axe : le point qui représente cette répartition se trouve entre elles. Comme pour l'anneau, $G$ n'est pas forcément dans la matière : il est sur l'axe, dans le creux du V."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "En saut en hauteur, l'athlète passe au-dessus de la barre sur le dos, le corps arqué autour d'elle. Le document affirme que son centre de masse peut alors passer sous la barre. Comment est-ce possible ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Le corps arqué entoure la barre : comme pour un anneau, $G$ peut se trouver hors du corps, sous la barre",
+            "C'est impossible : le centre de masse est toujours dans le corps",
+            "Le centre de masse reste toujours au niveau du nombril",
+            "L'athlète devient plus léger au sommet du saut"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Rien n'oblige $G$ à être dans la matière : pour un anneau, il est au centre, dans le vide.",
+            "$G$ dépend de la répartition de la masse : quand le corps change de forme, $G$ se déplace par rapport au corps.",
+            "La masse de l'athlète ne change pas pendant le saut : c'est la forme de son corps qui change."
+          ]
+        },
+        "indices": [
+          "Le corps arqué ressemble à quelle forme de la figure « Où est le centre de masse ? » ?",
+          "Pour l'anneau, $G$ est au centre, dans le vide. Où se trouve la masse d'un corps arqué autour de la barre ?",
+          "La tête et les bras pendent d'un côté de la barre, les jambes de l'autre, plus bas qu'elle : vers où cela entraîne-t-il $G$ ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-004",
+        "solution": "Le corps arqué entoure la barre, comme une portion d'anneau : la tête et les bras pendent d'un côté, les jambes de l'autre, plus bas que la barre. $G$, qui représente la répartition de la masse, peut alors se trouver hors du corps, sous la barre. L'athlète franchit ainsi une barre placée plus haut que le point le plus haut atteint par son centre de masse."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-024",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-centre-masse-referentiel"],
+    "capacites": ["bo-pc-newton-06", "bo-pc-newton-02"],
+    "titre": "Discuter le caractère galiléen d'un référentiel",
+    "duree": 10,
+    "calculatrice": false,
+    "ordre": 240,
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Un sauteur à ski s'élance d'un tremplin ; son vol dure environ $5\\ \\mathrm{s}$. Justifie que le référentiel terrestre peut être considéré comme galiléen pour étudier ce vol.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Relis le piège « Galiléen, car le sol est immobile » : quelles durées faut-il comparer ?",
+          "La Terre fait un tour sur elle-même en un jour, soit environ $8{,}6 \\times 10^4\\ \\mathrm{s}$.",
+          "Compare $5\\ \\mathrm{s}$ à $8{,}6 \\times 10^4\\ \\mathrm{s}$ : la rotation de la Terre a-t-elle le temps d'agir pendant le vol ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-010",
+        "solution": "Le référentiel terrestre tourne avec la Terre : un tour en un jour, soit environ $8{,}6 \\times 10^4\\ \\mathrm{s}$. Le vol dure $5\\ \\mathrm{s}$, plus de dix mille fois moins : pendant ce temps, la rotation de la Terre a un effet négligeable. Le référentiel terrestre peut donc être considéré comme galiléen pour ce vol."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Un autocar prend un virage à vitesse constante. Une canette posée debout sur une tablette lisse, sans frottement, glisse vers l'extérieur du virage, alors que son poids et la réaction de la tablette se compensent. Que peut-on dire du référentiel de l'autocar ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Il n'est pas galiléen : le principe d'inertie n'y est pas vérifié",
+            "Il est galiléen, car la valeur de sa vitesse est constante",
+            "Il est galiléen, car le mouvement de la canette dure peu",
+            "On ne peut rien dire sans connaître la masse de la canette"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "La valeur de la vitesse est constante, mais sa direction change : l'autocar tourne, il n'est pas en translation rectiligne uniforme.",
+            "La durée compte pour le référentiel terrestre, qui tourne lentement avec la Terre. Ici, l'autocar tourne nettement : l'effet se voit tout de suite.",
+            "Le principe d'inertie ne dépend pas de la masse : des forces qui se compensent et pourtant une mise en mouvement suffisent pour conclure."
+          ]
+        },
+        "indices": [
+          "Relis la définition « Référentiel galiléen » : à quelle condition un référentiel l'est-il ?",
+          "Dans le référentiel de l'autocar, les forces sur la canette se compensent, et pourtant elle se met en mouvement. Le principe d'inertie est-il vérifié ?",
+          "Par rapport au sol, l'autocar est-il en translation rectiligne uniforme pendant le virage ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-007",
+        "solution": "Dans le référentiel de l'autocar, la canette, soumise à des forces qui se compensent, se met en mouvement : le principe d'inertie n'est pas vérifié. Ce référentiel n'est pas galiléen ; en effet, l'autocar tourne par rapport au sol, il n'est pas en translation rectiligne uniforme."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Le pendule de Foucault est un très long pendule. À Paris, son plan d'oscillation tourne lentement par rapport au sol, d'environ $11^\\circ$ par heure, sans qu'aucune force ne l'explique. Que montre cette expérience, qui dure plusieurs heures ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Le référentiel terrestre n'est pas rigoureusement galiléen : sur plusieurs heures, la rotation de la Terre se fait sentir",
+            "Le référentiel terrestre est galiléen, car le pendule ne quitte pas Paris",
+            "Le pendule n'a pas de centre de masse",
+            "La deuxième loi de Newton est fausse"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Le pendule ne quitte pas Paris, mais le sol tourne avec la Terre : sur plusieurs heures, ce n'est plus négligeable.",
+            "Tout système a un centre de masse ; l'expérience porte sur le référentiel, pas sur le pendule.",
+            "La loi vaut dans un référentiel galiléen : c'est le référentiel terrestre qui ne l'est pas sur une telle durée."
+          ]
+        },
+        "indices": [
+          "Relis la définition « Référentiel galiléen » : pour quelle durée de mouvement le référentiel terrestre peut-il être considéré comme galiléen ?",
+          "L'expérience dure plusieurs heures : est-ce bref devant un jour ?",
+          "Le plan d'oscillation tourne sans qu'aucune force ne l'explique : le principe d'inertie est-il vérifié dans le référentiel terrestre ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-007",
+        "solution": "Le référentiel terrestre ne peut être considéré comme galiléen que pour un mouvement bref devant un jour. L'expérience dure plusieurs heures : la rotation de la Terre n'est plus négligeable. Le plan du pendule semble tourner sans cause : c'est la rotation de la Terre, et du sol avec elle, qui se fait sentir. Le référentiel terrestre n'est pas rigoureusement galiléen."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Pour quels mouvements peut-on considérer le référentiel géocentrique comme galiléen ? Pourquoi ne l'est-il pas rigoureusement ?",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Relis la fin de la définition « Référentiel galiléen » : quel mouvement fait l'origine du référentiel géocentrique, le centre de la Terre ?",
+          "Le centre de la Terre fait le tour du Soleil en un an : sa trajectoire n'est pas une droite parcourue à vitesse constante.",
+          "Raisonne comme pour le référentiel terrestre et la durée d'un jour, mais avec la durée d'une année."
+        ],
+        "revoir": "l-newton-champ-uniforme-007",
+        "solution": "L'origine du référentiel géocentrique, le centre de la Terre, fait le tour du Soleil en un an : sa trajectoire est presque un cercle, ce n'est pas une translation rectiligne uniforme. Le référentiel géocentrique n'est donc pas rigoureusement galiléen. Il peut être considéré comme galiléen pour un mouvement bref devant un an : pendant une durée courte, le mouvement de la Terre autour du Soleil a un effet négligeable."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-025",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-champ-electrique", "n-newton-champ-uniforme-pesanteur"],
+    "capacites": ["bo-pc-champ-uniforme-03", "bo-pc-champ-uniforme-02", "bo-pc-champ-uniforme-09", "bo-pc-champ-uniforme-08"],
+    "titre": "Dévier un faisceau d'électrons",
+    "duree": 15,
+    "calculatrice": true,
+    "ordre": 250,
+    "preambule": "Dans un oscilloscope analogique, des électrons entrent au point $O$, à mi-distance des armatures horizontales d'un condensateur plan, avec une vitesse horizontale de valeur $v_0 = 2{,}5 \\times 10^7\\ \\mathrm{m \\cdot s^{-1}}$ (voir la figure). Les armatures ont une longueur $L = 5{,}0\\ \\mathrm{cm}$ et sont distantes de $d = 2{,}0\\ \\mathrm{cm}$ ; la tension entre elles vaut $U = 1{,}0 \\times 10^2\\ \\mathrm{V}$, l'armature du haut étant positive. Repère $(O\\,;\\,\\vec{i},\\,\\vec{j})$ : $\\vec{i}$ horizontal dans le sens de $\\vec{v}_0$, $\\vec{j}$ vertical vers le haut ; $t = 0$ à l'entrée en $O$. Le référentiel terrestre est considéré comme galiléen, et le poids de l'électron est négligeable devant la force électrique.\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; masse de l'électron $m = 9{,}1 \\times 10^{-31}\\ \\mathrm{kg}$ ; entre les armatures, $E = \\dfrac{U}{d}$.",
+    "figure": {
+      "type": "image",
+      "data": {
+        "src": "terminale/physique-chimie/newton-champ-uniforme/condensateur-plan.svg",
+        "alt": "Deux armatures horizontales, parallèles, séparées par la distance d : l'armature du haut porte des signes plus, celle du bas des signes moins. Une tension U est appliquée entre elles. Entre les armatures, des lignes de champ verticales, parallèles et également espacées, sont orientées vers le bas : c'est le champ électrique uniforme E. Un électron entre au point O, à mi-hauteur, avec une vitesse v0 horizontale. Il subit une force F verticale, vers le haut, et sa trajectoire s'incurve vers l'armature positive.",
+        "width": 560,
+        "height": 300
+      },
+      "caption": "Électron entrant en O, à mi-distance des armatures, avec une vitesse horizontale."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Calcule la valeur du champ électrique entre les armatures.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 5000,
+          "tolerance": 50,
+          "unite": "\\mathrm{V \\cdot m^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Utilise l'expression donnée, $E = \\dfrac{U}{d}$, avec $d$ en mètres.",
+          "$d = 2{,}0\\ \\mathrm{cm} = 2{,}0 \\times 10^{-2}\\ \\mathrm{m}$.",
+          "$E = \\dfrac{1{,}0 \\times 10^2}{2{,}0 \\times 10^{-2}}$ : divise les nombres, puis les puissances de dix."
+        ],
+        "revoir": "l-newton-champ-uniforme-042",
+        "solution": "$E = \\dfrac{U}{d} = \\dfrac{1{,}0 \\times 10^2}{2{,}0 \\times 10^{-2}} = 5{,}0 \\times 10^3\\ \\mathrm{V \\cdot m^{-1}}$. Le champ est vertical, orienté de l'armature positive vers l'armature négative, donc vers le bas."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Établis les coordonnées du vecteur accélération de l'électron, puis calcule sa valeur.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 8.79e14,
+          "toleranceRelative": 0.02,
+          "unite": "\\mathrm{m \\cdot s^{-2}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Applique la deuxième loi de Newton avec la seule force électrique $\\vec{F} = q\\,\\vec{E}$, où $q = -e$.",
+          "$\\vec{E} = -E\\,\\vec{j}$ (vers le bas) et $q = -e$ : $\\vec{F} = (-e) \\times (-E\\,\\vec{j}) = e\\,E\\,\\vec{j}$, vers le haut.",
+          "$\\vec{a} = \\dfrac{\\vec{F}}{m}$ : $a_x = 0$ et $a_y = \\dfrac{e\\,E}{m}$. Calcule d'abord $e\\,E$.",
+          "$e\\,E = 8{,}0 \\times 10^{-16}\\ \\mathrm{N}$ : divise par la masse de l'électron."
+        ],
+        "revoir": "l-newton-champ-uniforme-044",
+        "solution": "Système : l'électron ; référentiel terrestre, considéré comme galiléen. Seule force, le poids étant négligeable : $\\vec{F} = q\\,\\vec{E}$, avec $q = -e$ et $\\vec{E} = -E\\,\\vec{j}$, d'où $\\vec{F} = e\\,E\\,\\vec{j}$. Deuxième loi de Newton : $\\vec{a} = \\dfrac{e\\,E}{m}\\,\\vec{j}$, soit $a_x = 0$ et $a_y = \\dfrac{e\\,E}{m}$.\n\n$a = \\dfrac{1{,}6 \\times 10^{-19} \\times 5{,}0 \\times 10^3}{9{,}1 \\times 10^{-31}} = \\dfrac{8{,}0 \\times 10^{-16}}{9{,}1 \\times 10^{-31}} \\approx 8{,}8 \\times 10^{14}\\ \\mathrm{m \\cdot s^{-2}}$, vers le haut."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Établis les équations horaires, puis montre que la trajectoire a pour équation $y = \\dfrac{a}{2\\,v_0^2}\\,x^2$, où $a = \\dfrac{e\\,E}{m}$.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Même méthode que dans le champ de pesanteur : deux primitives successives sur chaque axe.",
+          "Conditions initiales : $v_{x0} = v_0$, $v_{y0} = 0$, $x(0) = 0$ et $y(0) = 0$. D'où $x(t) = v_0\\,t$ et $y(t) = \\frac{1}{2}\\,a\\,t^2$.",
+          "Élimine $t$ : tire $t$ de $x = v_0\\,t$, puis remplace-le dans $y(t)$."
+        ],
+        "revoir": "l-newton-champ-uniforme-044",
+        "solution": "Primitives de $a_x = 0$ et $a_y = a$, avec $v_{x0} = v_0$ et $v_{y0} = 0$ : $v_x(t) = v_0$ et $v_y(t) = a\\,t$. Puis, avec $x(0) = y(0) = 0$ : $x(t) = v_0\\,t$ et $y(t) = \\frac{1}{2}\\,a\\,t^2$.\n\nDe $x = v_0\\,t$, on tire $t = \\dfrac{x}{v_0}$, que l'on remplace : $y = \\frac{1}{2}\\,a\\,\\dfrac{x^2}{v_0^2} = \\dfrac{a}{2\\,v_0^2}\\,x^2$. C'est une portion de parabole."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "De combien, en millimètres, les électrons sont-ils déviés verticalement à la sortie des armatures ? Touchent-ils une armature ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 1.76,
+          "tolerance": 0.06,
+          "unite": "\\mathrm{mm}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "À la sortie, $x = L$ : calcule $y(L) = \\dfrac{a}{2\\,v_0^2}\\,L^2$, avec $L$ en mètres.",
+          "$\\dfrac{a}{2\\,v_0^2} = \\dfrac{8{,}8 \\times 10^{14}}{2 \\times (2{,}5 \\times 10^7)^2} \\approx 0{,}70\\ \\mathrm{m^{-1}}$.",
+          "$L^2 = (5{,}0 \\times 10^{-2})^2 = 2{,}5 \\times 10^{-3}\\ \\mathrm{m^2}$ : multiplie, puis convertis en millimètres.",
+          "Compare enfin la déviation à $\\dfrac{d}{2}$, la distance entre $O$ et chaque armature."
+        ],
+        "revoir": "l-newton-champ-uniforme-044",
+        "solution": "$y(L) = \\dfrac{a}{2\\,v_0^2}\\,L^2 \\approx 0{,}70 \\times (5{,}0 \\times 10^{-2})^2 \\approx 0{,}70 \\times 2{,}5 \\times 10^{-3} \\approx 1{,}8 \\times 10^{-3}\\ \\mathrm{m}$, soit environ $1{,}8\\ \\mathrm{mm}$ vers le haut. C'est moins que $\\dfrac{d}{2} = 1{,}0\\ \\mathrm{cm}$ : les électrons sortent sans toucher l'armature positive."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-026",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-champ-electrique"],
+    "capacites": ["bo-pc-champ-uniforme-04", "bo-pc-champ-uniforme-10", "bo-pc-champ-uniforme-03", "bo-pc-champ-uniforme-02"],
+    "titre": "Le premier tube d'un accélérateur linéaire",
+    "duree": 15,
+    "calculatrice": true,
+    "ordre": 260,
+    "preambule": "Dans un accélérateur linéaire (voir la figure), des protons traversent une suite de tubes métalliques alignés. Avant le tube 1, puis entre deux tubes voisins, un intervalle de longueur $d = 1{,}0\\ \\mathrm{cm}$ est soumis à une tension $U = 2{,}0 \\times 10^4\\ \\mathrm{V}$, qui y crée un champ électrique uniforme, parallèle à l'axe, de valeur $E = \\dfrac{U}{d}$ ; quand un proton traverse un intervalle, ce champ est orienté dans le sens de son mouvement. Dans les tubes, le champ est nul. La tension du générateur change de signe toutes les $5{,}0 \\times 10^{-8}\\ \\mathrm{s}$. Un proton entre dans le premier intervalle avec une vitesse négligeable. Le référentiel terrestre est considéré comme galiléen, et le poids du proton est négligeable devant la force électrique.\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; masse du proton $m = 1{,}67 \\times 10^{-27}\\ \\mathrm{kg}$.",
+    "figure": {
+      "type": "image",
+      "data": {
+        "src": "terminale/physique-chimie/newton-champ-uniforme/accelerateur-lineaire.svg",
+        "alt": "Une source de protons, à gauche, puis quatre tubes métalliques alignés sur un même axe horizontal, de plus en plus longs. Un intervalle sépare la source du tube 1, puis chaque tube du suivant. Un générateur de tension alternative a deux bornes : la source et les tubes 2 et 4 sont reliés à l'une, les tubes 1 et 3 à l'autre. Dans chaque intervalle, une flèche horizontale représente le champ électrique E, orienté vers la droite, dans le sens du mouvement du proton, au moment où celui-ci traverse l'intervalle. Le proton suit l'axe des tubes, de gauche à droite.",
+        "width": 670,
+        "height": 210
+      },
+      "caption": "Chaque flèche montre le champ au moment où le proton traverse l'intervalle ; dans les tubes, le champ est nul."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Explique pourquoi le proton accélère dans un intervalle, puis garde une vitesse constante dans un tube.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Relis la propriété « Particule chargée dans un champ électrique uniforme » : quelle force s'exerce sur le proton dans un intervalle ?",
+          "$\\vec{F} = e\\,\\vec{E}$ avec $e > 0$ : la force a le sens de $\\vec{E}$, donc celui du mouvement. Que donne la deuxième loi de Newton ?",
+          "Dans un tube, $\\vec{E} = \\vec{0}$ et le poids est négligeable : que vaut la somme des forces ? Pense au principe d'inertie."
+        ],
+        "revoir": "l-newton-champ-uniforme-046",
+        "solution": "Système : le proton ; référentiel terrestre, considéré comme galiléen. Dans un intervalle, il subit $\\vec{F} = e\\,\\vec{E}$ ; comme $e > 0$, $\\vec{F}$ a le sens de $\\vec{E}$, celui du mouvement. La deuxième loi de Newton donne $\\vec{a} = \\dfrac{e\\,\\vec{E}}{m}$, constant et dans le sens du mouvement : le mouvement est rectiligne uniformément accéléré, la vitesse augmente.\n\nDans un tube, le champ est nul et le poids négligeable : la somme des forces est nulle, donc $\\vec{a} = \\vec{0}$. Le mouvement est rectiligne uniforme : la vitesse reste constante."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Calcule la valeur de l'accélération du proton dans un intervalle.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 1.92e14,
+          "toleranceRelative": 0.02,
+          "unite": "\\mathrm{m \\cdot s^{-2}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Calcule d'abord $E = \\dfrac{U}{d}$, avec $d$ en mètres.",
+          "$E = \\dfrac{2{,}0 \\times 10^4}{1{,}0 \\times 10^{-2}} = 2{,}0 \\times 10^6\\ \\mathrm{V \\cdot m^{-1}}$. Ensuite, $a = \\dfrac{e\\,E}{m}$.",
+          "$e\\,E = 1{,}6 \\times 10^{-19} \\times 2{,}0 \\times 10^6 = 3{,}2 \\times 10^{-13}\\ \\mathrm{N}$ : divise par la masse du proton."
+        ],
+        "revoir": "l-newton-champ-uniforme-048",
+        "solution": "$E = \\dfrac{U}{d} = \\dfrac{2{,}0 \\times 10^4}{1{,}0 \\times 10^{-2}} = 2{,}0 \\times 10^6\\ \\mathrm{V \\cdot m^{-1}}$, puis $a = \\dfrac{e\\,E}{m} = \\dfrac{3{,}2 \\times 10^{-13}}{1{,}67 \\times 10^{-27}} \\approx 1{,}9 \\times 10^{14}\\ \\mathrm{m \\cdot s^{-2}}$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Calcule la vitesse $v_1$ du proton à la sortie du premier intervalle.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 1.96e6,
+          "toleranceRelative": 0.03,
+          "unite": "\\mathrm{m \\cdot s^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Écris les équations horaires d'un mouvement rectiligne uniformément accéléré, avec un départ sans vitesse à l'entrée de l'intervalle.",
+          "$v(t) = a\\,t$ et $x(t) = \\frac{1}{2}\\,a\\,t^2$. Le proton sort quand $x = d$ : cherche d'abord cette date $t_1$.",
+          "$t_1 = \\sqrt{\\dfrac{2\\,d}{a}} \\approx 1{,}0 \\times 10^{-8}\\ \\mathrm{s}$.",
+          "Il reste $v_1 = a\\,t_1$ : garde la valeur non arrondie de $t_1$ dans la calculatrice."
+        ],
+        "revoir": "l-newton-champ-uniforme-048",
+        "solution": "Départ sans vitesse à l'origine : $v(t) = a\\,t$ et $x(t) = \\frac{1}{2}\\,a\\,t^2$. Sortie de l'intervalle : $x(t_1) = d$, d'où $t_1 = \\sqrt{\\dfrac{2\\,d}{a}} = \\sqrt{\\dfrac{2 \\times 1{,}0 \\times 10^{-2}}{1{,}92 \\times 10^{14}}} \\approx 1{,}02 \\times 10^{-8}\\ \\mathrm{s}$. Alors $v_1 = a\\,t_1 \\approx 1{,}92 \\times 10^{14} \\times 1{,}02 \\times 10^{-8} \\approx 2{,}0 \\times 10^6\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Le proton doit traverser chaque tube pendant que la tension garde le même signe, soit en $5{,}0 \\times 10^{-8}\\ \\mathrm{s}$. Calcule la longueur du premier tube, en centimètres.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 9.8,
+          "tolerance": 0.3,
+          "unite": "\\mathrm{cm}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Dans un tube, le mouvement est rectiligne uniforme : la distance parcourue est la vitesse multipliée par la durée.",
+          "Longueur du tube $= v_1 \\times 5{,}0 \\times 10^{-8}$, avec $v_1$ de la question 3, en $\\mathrm{m \\cdot s^{-1}}$.",
+          "Le résultat est en mètres : multiplie-le par $100$ pour l'avoir en centimètres."
+        ],
+        "revoir": "l-newton-champ-uniforme-047",
+        "solution": "Dans le tube 1, la vitesse reste égale à $v_1$ : $L_1 = v_1 \\times 5{,}0 \\times 10^{-8} \\approx 1{,}96 \\times 10^6 \\times 5{,}0 \\times 10^{-8} \\approx 9{,}8 \\times 10^{-2}\\ \\mathrm{m}$, soit environ $9{,}8\\ \\mathrm{cm}$."
+      },
+      {
+        "id": "q5",
+        "label": "5.",
+        "enonce": "Après le deuxième intervalle, on admet que la vitesse du proton vaut $v_2 = 2{,}8 \\times 10^6\\ \\mathrm{m \\cdot s^{-1}}$. Quelle doit être la longueur du deuxième tube, en centimètres ? Explique pourquoi les tubes s'allongent.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 14,
+          "tolerance": 0.3,
+          "unite": "\\mathrm{cm}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Même raisonnement qu'à la question 4, avec $v_2$ au lieu de $v_1$.",
+          "$L_2 = v_2 \\times 5{,}0 \\times 10^{-8}$, puis conversion en centimètres.",
+          "Compare $L_2$ à $L_1$ : la durée de traversée est la même, mais qu'en est-il de la vitesse ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-047",
+        "solution": "$L_2 = v_2 \\times 5{,}0 \\times 10^{-8} = 2{,}8 \\times 10^6 \\times 5{,}0 \\times 10^{-8} = 0{,}14\\ \\mathrm{m}$, soit $14\\ \\mathrm{cm}$. Le proton doit passer la même durée dans chaque tube ; comme il va de plus en plus vite, chaque tube doit être plus long que le précédent."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-027",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-energie"],
+    "capacites": ["bo-pc-champ-uniforme-11", "bo-pc-champ-uniforme-05"],
+    "titre": "Un canon à électrons",
+    "duree": 10,
+    "calculatrice": true,
+    "ordre": 270,
+    "preambule": "Dans un canon à électrons, des électrons quittent une plaque négative, la cathode, avec une vitesse négligeable. Ils sont accélérés en ligne droite jusqu'à une plaque positive percée d'un trou, l'anode, par une tension $U = 2{,}0 \\times 10^3\\ \\mathrm{V}$ appliquée entre les deux plaques, distantes de $d$. Le champ électrique entre elles est uniforme, et le poids des électrons est négligeable. Le référentiel terrestre est considéré comme galiléen.\n\nDonnées : charge de l'électron $q = -e$, avec $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; masse de l'électron $m = 9{,}1 \\times 10^{-31}\\ \\mathrm{kg}$.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Justifie que le travail de la force électrique, de la cathode à l'anode, vaut $W = e\\,U$.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Relis la propriété « Théorème de l'énergie cinétique pour une particule chargée » : dans quel cas le travail vaut-il $|q|\\,U$ ?",
+          "L'électron, de charge négative, est attiré par l'anode, positive : la force électrique est dans le sens du déplacement.",
+          "La force est constante, de valeur $e\\,E$, parallèle au déplacement de longueur $d$ : $W = e\\,E\\,d$. Que vaut $E\\,d$ ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-058",
+        "solution": "Entre les plaques, le champ est uniforme, de valeur $E = \\dfrac{U}{d}$, orienté de l'anode (positive) vers la cathode (négative). L'électron, de charge $-e$, subit $\\vec{F} = -e\\,\\vec{E}$, de sens opposé à $\\vec{E}$ : vers l'anode, dans le sens du déplacement. Cette force est constante, de valeur $e\\,E$, parallèle au déplacement de longueur $d$ : $W = e\\,E\\,d = e\\,U$, car $E\\,d = U$. Le travail est moteur."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Calcule l'énergie cinétique d'un électron à son arrivée à l'anode.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 3.2e-16,
+          "toleranceRelative": 0.02,
+          "unite": "\\mathrm{J}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Applique le théorème de l'énergie cinétique entre la cathode et l'anode.",
+          "$E_c(\\text{anode}) - E_c(\\text{cathode}) = W = e\\,U$, avec $E_c(\\text{cathode})$ négligeable.",
+          "Multiplie $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ par $U = 2{,}0 \\times 10^3\\ \\mathrm{V}$."
+        ],
+        "revoir": "l-newton-champ-uniforme-059",
+        "solution": "Théorème de l'énergie cinétique, le poids étant négligeable : $E_c - 0 = e\\,U = 1{,}6 \\times 10^{-19} \\times 2{,}0 \\times 10^3 = 3{,}2 \\times 10^{-16}\\ \\mathrm{J}$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Calcule la vitesse des électrons à la sortie du canon.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 2.65e7,
+          "toleranceRelative": 0.03,
+          "unite": "\\mathrm{m \\cdot s^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "$E_c = \\frac{1}{2}\\,m\\,v^2$ : isole $v$.",
+          "$v = \\sqrt{\\dfrac{2\\,E_c}{m}}$, avec $E_c$ de la question 2.",
+          "$\\dfrac{2 \\times 3{,}2 \\times 10^{-16}}{9{,}1 \\times 10^{-31}} \\approx 7{,}03 \\times 10^{14}\\ \\mathrm{m^2 \\cdot s^{-2}}$ : prends la racine carrée."
+        ],
+        "revoir": "l-newton-champ-uniforme-059",
+        "solution": "$\\frac{1}{2}\\,m\\,v^2 = e\\,U$, donc $v = \\sqrt{\\dfrac{2\\,e\\,U}{m}} = \\sqrt{\\dfrac{2 \\times 3{,}2 \\times 10^{-16}}{9{,}1 \\times 10^{-31}}} \\approx \\sqrt{7{,}03 \\times 10^{14}} \\approx 2{,}7 \\times 10^7\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Quelle tension faudrait-il appliquer pour que les électrons sortent à $1{,}0 \\times 10^7\\ \\mathrm{m \\cdot s^{-1}}$ ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 284,
+          "tolerance": 6,
+          "unite": "\\mathrm{V}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Pars de la même relation, $\\frac{1}{2}\\,m\\,v^2 = e\\,U$, et isole cette fois $U$.",
+          "$U = \\dfrac{m\\,v^2}{2\\,e}$.",
+          "$v^2 = 1{,}0 \\times 10^{14}\\ \\mathrm{m^2 \\cdot s^{-2}}$ et $2\\,e = 3{,}2 \\times 10^{-19}\\ \\mathrm{C}$ : calcule $\\dfrac{9{,}1 \\times 10^{-31} \\times 1{,}0 \\times 10^{14}}{3{,}2 \\times 10^{-19}}$."
+        ],
+        "revoir": "l-newton-champ-uniforme-058",
+        "solution": "$\\frac{1}{2}\\,m\\,v^2 = e\\,U$ donne $U = \\dfrac{m\\,v^2}{2\\,e} = \\dfrac{9{,}1 \\times 10^{-31} \\times (1{,}0 \\times 10^7)^2}{2 \\times 1{,}6 \\times 10^{-19}} \\approx 2{,}8 \\times 10^2\\ \\mathrm{V}$. Pour une vitesse environ $2{,}7$ fois plus petite, il faut une tension environ $7$ fois plus petite, car $U$ est proportionnelle à $v^2$."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-028",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-energie"],
+    "capacites": ["bo-pc-champ-uniforme-11", "bo-pc-champ-uniforme-05"],
+    "titre": "Un ballon de basket : vitesse et frottements",
+    "duree": 12,
+    "calculatrice": true,
+    "ordre": 280,
+    "preambule": "Un joueur lance un ballon de basket de masse $m = 0{,}60\\ \\mathrm{kg}$. Le ballon quitte ses mains au point $A$, à l'altitude $z_A = 2{,}0\\ \\mathrm{m}$, avec une vitesse de valeur $v_A = 8{,}0\\ \\mathrm{m \\cdot s^{-1}}$. Il passe dans le cercle du panier au point $B$, à l'altitude $z_B = 3{,}05\\ \\mathrm{m}$. Les altitudes sont mesurées sur un axe vertical orienté vers le haut, d'origine le sol. Le référentiel terrestre est considéré comme galiléen ; $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "On néglige d'abord les actions de l'air. Justifie que l'énergie mécanique du ballon se conserve, puis écris cette conservation entre $A$ et $B$.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Relis les conditions de la propriété « Théorème de l'énergie cinétique et conservation de l'énergie mécanique ».",
+          "L'air étant négligé, quelle est la seule force qui s'exerce sur le ballon ?",
+          "$E_m = \\frac{1}{2}\\,m\\,v^2 + m\\,g\\,z$ : écris $E_m(A) = E_m(B)$."
+        ],
+        "revoir": "l-newton-champ-uniforme-055",
+        "solution": "Système : le ballon ; référentiel terrestre, considéré comme galiléen. L'air étant négligé, seul le poids s'exerce : l'énergie mécanique se conserve. Entre $A$ et $B$ : $\\frac{1}{2}\\,m\\,v_A^2 + m\\,g\\,z_A = \\frac{1}{2}\\,m\\,v_B^2 + m\\,g\\,z_B$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Calcule, dans ce modèle, la valeur $v_B$ de la vitesse du ballon quand il arrive au panier.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 6.59,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{m \\cdot s^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Divise la relation de la question 1 par $m$, puis isole $v_B^2$.",
+          "$v_B^2 = v_A^2 - 2\\,g\\,(z_B - z_A)$.",
+          "$v_B^2 = 8{,}0^2 - 2 \\times 9{,}8 \\times 1{,}05 = 64 - 20{,}58$ : calcule, puis prends la racine carrée."
+        ],
+        "revoir": "l-newton-champ-uniforme-056",
+        "solution": "En divisant par $m$, puis en multipliant par $2$ : $v_B^2 = v_A^2 - 2\\,g\\,(z_B - z_A) = 8{,}0^2 - 2 \\times 9{,}8 \\times 1{,}05 = 64 - 20{,}58 = 43{,}42\\ \\mathrm{m^2 \\cdot s^{-2}}$, donc $v_B = \\sqrt{43{,}42} \\approx 6{,}6\\ \\mathrm{m \\cdot s^{-1}}$. Le ballon a ralenti en montant : il a gagné de l'énergie potentielle."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Une vidéo montre que le ballon arrive en fait au panier à $6{,}3\\ \\mathrm{m \\cdot s^{-1}}$. Calcule le travail des actions de l'air entre $A$ et $B$.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": -1.12,
+          "tolerance": 0.05,
+          "unite": "\\mathrm{J}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Applique le théorème de l'énergie cinétique entre $A$ et $B$, en comptant deux forces : le poids et l'action de l'air.",
+          "$E_c(B) - E_c(A) = W_{AB}(\\vec{P}) + W_{AB}(\\text{air})$, avec $W_{AB}(\\vec{P}) = m\\,g\\,(z_A - z_B)$.",
+          "$E_c(B) - E_c(A) = \\frac{1}{2} \\times 0{,}60 \\times (6{,}3^2 - 8{,}0^2) \\approx -7{,}29\\ \\mathrm{J}$ et $W_{AB}(\\vec{P}) = 0{,}60 \\times 9{,}8 \\times (2{,}0 - 3{,}05) \\approx -6{,}17\\ \\mathrm{J}$.",
+          "Isole $W_{AB}(\\text{air})$ : attention aux signes."
+        ],
+        "revoir": "l-newton-champ-uniforme-063",
+        "solution": "Théorème de l'énergie cinétique : $E_c(B) - E_c(A) = W_{AB}(\\vec{P}) + W_{AB}(\\text{air})$.\n\n- $E_c(B) - E_c(A) = \\frac{1}{2} \\times 0{,}60 \\times (6{,}3^2 - 8{,}0^2) = 0{,}30 \\times (39{,}69 - 64) \\approx -7{,}29\\ \\mathrm{J}$ ;\n- $W_{AB}(\\vec{P}) = m\\,g\\,(z_A - z_B) = 0{,}60 \\times 9{,}8 \\times (2{,}0 - 3{,}05) \\approx -6{,}17\\ \\mathrm{J}$ : le ballon monte, le travail du poids est résistant.\n\nDonc $W_{AB}(\\text{air}) = -7{,}29 - (-6{,}17) \\approx -1{,}1\\ \\mathrm{J}$."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Que traduit le signe de ce travail ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "L'air freine le ballon : l'énergie mécanique diminue entre $A$ et $B$",
+            "L'air pousse le ballon : l'énergie mécanique augmente",
+            "L'énergie mécanique se conserve malgré l'air",
+            "Le poids ne travaille pas pendant la montée"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Un travail négatif est résistant : la force s'oppose au déplacement.",
+            "$E_m$ ne se conserve que si seul le poids travaille. Ici, l'air travaille : $E_m(B) - E_m(A) = W_{AB}(\\text{air}) < 0$.",
+            "Le poids travaille dès que l'altitude change : $W_{AB}(\\vec{P}) = m\\,g\\,(z_A - z_B) \\neq 0$."
+          ]
+        },
+        "indices": [
+          "Un travail négatif est-il moteur ou résistant ?",
+          "Relis le piège « L'énergie mécanique ne se conserve pas toujours » : que devient $E_m$ quand une autre force que le poids travaille ?",
+          "Comme $W_{AB}(\\vec{P}) = -\\left(E_{pp}(B) - E_{pp}(A)\\right)$, le théorème s'écrit $E_m(B) - E_m(A) = W_{AB}(\\text{air})$ : quel est son signe ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-063",
+        "solution": "Le travail des actions de l'air est négatif, donc résistant : l'air freine le ballon. Comme $W_{AB}(\\vec{P}) = -\\left(E_{pp}(B) - E_{pp}(A)\\right)$, le théorème de l'énergie cinétique s'écrit $E_m(B) - E_m(A) = W_{AB}(\\text{air}) \\approx -1{,}1\\ \\mathrm{J}$ : l'énergie mécanique n'est pas conservée, elle diminue entre $A$ et $B$."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-029",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 2,
+    "notions": ["n-newton-champ-uniforme-energie"],
+    "capacites": ["bo-pc-champ-uniforme-13", "bo-pc-champ-uniforme-12", "bo-pc-champ-uniforme-11", "bo-pc-mouvement-09"],
+    "titre": "Compléter un programme qui trace les énergies",
+    "duree": 12,
+    "calculatrice": true,
+    "ordre": 290,
+    "preambule": "On filme le lancer d'une balle de tennis de masse $m = 0{,}060\\ \\mathrm{kg}$, puis on pointe ses positions toutes les $\\tau = 0{,}050\\ \\mathrm{s}$ ; l'axe $(Oy)$ est vertical vers le haut, d'origine le point de lancer. Le programme ci-dessous doit calculer et tracer les énergies de la balle. Une ligne est à compléter : les trois points de suspension.",
+    "code": {
+      "langage": "python",
+      "source": "import matplotlib.pyplot as plt\n\nm = 0.060    # masse de la balle (kg)\ng = 9.8      # intensité de la pesanteur (N/kg)\ntau = 0.050  # durée entre deux images (s)\n# Positions pointées sur la vidéo (m), axe (Oy) vertical vers le haut\nx = [0.000, 0.150, 0.300, 0.450, 0.600, 0.750, 0.900]\ny = [0.000, 0.113, 0.201, 0.265, 0.304, 0.319, 0.309]\n\n# Quatre listes vides, remplies par la boucle\nt, Ec, Epp, Em = [], [], [], []\nfor i in range(1, len(x) - 1):\n    # vitesse approchée en M_i, avec les deux positions qui l'encadrent\n    vx = (x[i + 1] - x[i - 1]) / (2 * tau)\n    vy = ...  # ligne à compléter : coordonnée verticale de la vitesse approchée (m/s)\n    ec = 0.5 * m * (vx ** 2 + vy ** 2)  # énergie cinétique (J)\n    ep = m * g * y[i]                    # énergie potentielle de pesanteur (J)\n    t.append(i * tau)\n    Ec.append(ec)\n    Epp.append(ep)\n    Em.append(ec + ep)\n    print(\"t =\", round(i * tau, 2), \"s : Em =\", round(ec + ep, 2), \"J\")\n\nplt.plot(t, Ec, \"o-\", label=\"Ec\")\nplt.plot(t, Epp, \"s-\", label=\"Epp\")\nplt.plot(t, Em, \"^-\", label=\"Em\")\nplt.xlabel(\"t (s)\")\nplt.ylabel(\"énergie (J)\")\nplt.legend()\nplt.title(\"Énergies de la balle de tennis\")\nplt.show()"
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Quelle expression faut-il écrire à la place des points de suspension, pour obtenir la coordonnée $v_y$ de la vitesse approchée au point $M_i$ ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "$\\dfrac{y_{i+1} - y_{i-1}}{2\\,\\tau}$",
+            "$\\dfrac{y_{i+1} - y_{i-1}}{\\tau}$",
+            "$\\dfrac{y_{i+1} - y_{i}}{2\\,\\tau}$",
+            "$\\dfrac{y_i}{i\\,\\tau}$"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Entre $M_{i-1}$ et $M_{i+1}$, il s'écoule deux intervalles $\\tau$ : diviser par $\\tau$ seulement double la vitesse.",
+            "$M_i$ et $M_{i+1}$ ne sont séparés que par une durée $\\tau$ ; et la ligne doit utiliser les deux positions qui encadrent $M_i$, c'est-à-dire $M_{i-1}$ et $M_{i+1}$.",
+            "C'est la vitesse moyenne depuis le lancer, sur toute la durée $i\\,\\tau$ : elle ne donne pas la vitesse à l'instant $t_i$, qui change pendant la montée."
+          ]
+        },
+        "indices": [
+          "Relis la définition « Vitesse et accélération approchées » du chapitre « Décrire un mouvement » : quelles positions utilise-t-on pour approcher la vitesse au point $M_i$ ?",
+          "On utilise les deux positions qui encadrent $M_i$, c'est-à-dire $M_{i-1}$ et $M_{i+1}$. Quelle durée les sépare ?",
+          "Compare avec la ligne qui calcule $\\texttt{vx}$, juste au-dessus : la coordonnée verticale se calcule de la même façon, avec la liste des altitudes."
+        ],
+        "revoir": "l-mouvement-040",
+        "solution": "Au point $M_i$, la vitesse approchée utilise les deux positions qui l'encadrent, $M_{i-1}$ et $M_{i+1}$, séparées de deux intervalles, soit $2\\tau$ : $v_{y,i} \\approx \\dfrac{y_{i+1} - y_{i-1}}{2\\tau}$. La ligne complète s'écrit $\\texttt{vy = (y[i + 1] - y[i - 1]) / (2 * tau)}$, sur le modèle de celle qui calcule $\\texttt{vx}$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Calcule à la main la coordonnée $v_y$ que le programme obtient au point $M_2$, à la date $t = 0{,}10\\ \\mathrm{s}$.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 1.52,
+          "tolerance": 0.01,
+          "unite": "\\mathrm{m \\cdot s^{-1}}",
+          "chiffresSignificatifs": 3
+        },
+        "indices": [
+          "Applique au point $M_2$ l'expression de la question 1 : elle utilise les deux positions qui encadrent $M_2$.",
+          "$v_{y,2} \\approx \\dfrac{y_3 - y_1}{2\\tau}$, avec $y_1 = 0{,}113\\ \\mathrm{m}$ et $y_3 = 0{,}265\\ \\mathrm{m}$ (la liste commence à l'indice $0$).",
+          "$2\\tau = 0{,}100\\ \\mathrm{s}$ : calcule $y_3 - y_1$, puis divise."
+        ],
+        "revoir": "l-newton-champ-uniforme-062",
+        "solution": "$v_{y,2} \\approx \\dfrac{y_3 - y_1}{2\\tau} = \\dfrac{0{,}265 - 0{,}113}{0{,}100} = 1{,}52\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "On trouve de même $v_{x,2} = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$. Calcule à la main l'énergie mécanique de la balle au point $M_2$.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 0.4575,
+          "tolerance": 0.005,
+          "unite": "\\mathrm{J}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "$E_m = E_c + E_{pp}$, avec $E_c = \\frac{1}{2}\\,m\\,(v_x^2 + v_y^2)$ et $E_{pp} = m\\,g\\,y_2$.",
+          "$v_x^2 + v_y^2 = 3{,}0^2 + 1{,}52^2 \\approx 11{,}31\\ \\mathrm{m^2 \\cdot s^{-2}}$, donc $E_c = 0{,}5 \\times 0{,}060 \\times 11{,}31$.",
+          "$E_c \\approx 0{,}339\\ \\mathrm{J}$ et $E_{pp} = 0{,}060 \\times 9{,}8 \\times 0{,}201 \\approx 0{,}118\\ \\mathrm{J}$ : additionne."
+        ],
+        "revoir": "l-newton-champ-uniforme-062",
+        "solution": "$E_c = \\frac{1}{2}\\,m\\,(v_x^2 + v_y^2) = 0{,}5 \\times 0{,}060 \\times (3{,}0^2 + 1{,}52^2) \\approx 0{,}339\\ \\mathrm{J}$ ; $E_{pp} = m\\,g\\,y_2 = 0{,}060 \\times 9{,}8 \\times 0{,}201 \\approx 0{,}118\\ \\mathrm{J}$. Donc $E_m = E_c + E_{pp} \\approx 0{,}46\\ \\mathrm{J}$."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Le programme complété affiche $E_m = 0{,}46\\ \\mathrm{J}$ aux cinq dates. Comment évoluent les trois courbes tracées, et qu'en conclut-on ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "$E_c$ diminue, $E_{pp}$ augmente, $E_m$ reste constante : les frottements de l'air sont négligeables",
+            "$E_c$ augmente, $E_{pp}$ diminue : la balle descend",
+            "Les trois énergies restent constantes",
+            "$E_m$ reste constante : la balle n'est soumise à aucune force"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Aux cinq dates étudiées, les altitudes augmentent de $0{,}113$ à $0{,}319\\ \\mathrm{m}$ : la balle monte, son énergie potentielle augmente.",
+            "$E_c$ et $E_{pp}$ varient ; seule leur somme reste constante.",
+            "La balle est soumise à son poids ; $E_m$ se conserve parce que seul le poids travaille, pas parce qu'aucune force n'agit."
+          ]
+        },
+        "indices": [
+          "Regarde les valeurs de $\\texttt{y[1]}$ à $\\texttt{y[5]}$ : la balle monte-t-elle ou descend-elle aux dates étudiées ?",
+          "L'altitude augmente, donc $E_{pp}$ augmente ; avec $E_m$ constante, que fait $E_c$ ?",
+          "Relis l'expérience « Étudier les énergies d'une balle filmée » : que signifie une énergie mécanique constante ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-060",
+        "solution": "Aux dates étudiées, les altitudes augmentent : la balle monte, $E_{pp}$ augmente. Comme $E_m$ reste égale à $0{,}46\\ \\mathrm{J}$, $E_c$ diminue d'autant : la balle ralentit. La constance de $E_m$ montre que seul le poids travaille : les frottements de l'air sont négligeables pendant cet enregistrement."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-030",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 3,
+    "notions": ["n-newton-champ-uniforme-deuxieme-loi", "n-newton-champ-uniforme-energie"],
+    "capacites": ["bo-pc-newton-07", "bo-pc-newton-04", "bo-pc-newton-03", "bo-pc-champ-uniforme-11", "bo-pc-champ-uniforme-05", "bo-pc-mouvement-03"],
+    "titre": "Les trois phases d'un saut en parachute",
+    "duree": 25,
+    "calculatrice": true,
+    "ordre": 300,
+    "preambule": "Un parachutiste et son équipement forment un système de masse $m = 80\\ \\mathrm{kg}$. Il saute d'un hélicoptère immobile, sans vitesse initiale, et descend à la verticale. On étudie le mouvement de son centre de masse $G$ dans le référentiel terrestre, considéré comme galiléen, sur un axe $(Oz)$ vertical **orienté vers le bas**, d'origine le point de départ ; $t = 0$ au moment du saut. $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.\n\n- **Phase 1**, de $t = 0$ à $t_1 = 3{,}0\\ \\mathrm{s}$ : parachute fermé ; on admet que les actions de l'air sont négligeables pendant cette phase.\n- **Phase 2** : le parachute s'ouvre à $t_1$. En $2{,}0\\ \\mathrm{s}$, la vitesse passe de $v_1$ à $5{,}0\\ \\mathrm{m \\cdot s^{-1}}$ ; on modélise l'action de l'air par une force verticale, constante pendant cette phase.\n- **Phase 3** : le parachutiste descend ensuite à la vitesse constante de $5{,}0\\ \\mathrm{m \\cdot s^{-1}}$ sur ses $500$ derniers mètres, jusqu'au sol : au début de cette phase, le sol est $500\\ \\mathrm{m}$ sous lui.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Montre que, pendant la phase 1, l'accélération de $G$ est égale à $\\vec{g}$, puis calcule la valeur $v_1$ de sa vitesse à la date $t_1$.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 29.4,
+          "tolerance": 0.5,
+          "unite": "\\mathrm{m \\cdot s^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Relis la propriété « Deuxième loi de Newton » : pendant la phase 1, quelle est la seule force qui s'exerce sur le système ?",
+          "Seul le poids $m\\,\\vec{g}$ agit : $m\\,\\vec{g} = m\\,\\vec{a}_G$, donc $\\vec{a}_G = \\vec{g}$. Sur l'axe orienté vers le bas, $a_z = +g$.",
+          "Une primitive de $a_z = g$, avec une vitesse initiale nulle : $v_z(t) = g\\,t$. Remplace $t$ par $t_1$."
+        ],
+        "revoir": "l-newton-champ-uniforme-014",
+        "solution": "Système : le parachutiste et son équipement ; référentiel terrestre, considéré comme galiléen. Pendant la phase 1, seul le poids agit. La deuxième loi de Newton donne $m\\,\\vec{g} = m\\,\\vec{a}_G$, soit $\\vec{a}_G = \\vec{g}$ : sur l'axe $(Oz)$ orienté vers le bas, $a_z = g$. Le mouvement est rectiligne uniformément accéléré.\n\nAvec $v_z(0) = 0$ : $v_z(t) = g\\,t$, donc $v_1 = 9{,}8 \\times 3{,}0 \\approx 29\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Quelle hauteur le parachutiste a-t-il parcourue pendant la phase 1 ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 44.1,
+          "tolerance": 0.5,
+          "unite": "\\mathrm{m}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Remonte de la vitesse à la position : cherche une primitive de $v_z(t) = g\\,t$.",
+          "Avec $z(0) = 0$ : $z(t) = \\frac{1}{2}\\,g\\,t^2$.",
+          "Remplace $t$ par $3{,}0\\ \\mathrm{s}$ : $\\frac{1}{2} \\times 9{,}8 \\times 3{,}0^2$."
+        ],
+        "revoir": "l-newton-champ-uniforme-029",
+        "solution": "Une primitive de $v_z(t) = g\\,t$, avec $z(0) = 0$, est $z(t) = \\frac{1}{2}\\,g\\,t^2$. À $t_1$ : $z(t_1) = \\frac{1}{2} \\times 9{,}8 \\times 3{,}0^2 \\approx 44\\ \\mathrm{m}$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Pendant la phase 2, calcule la valeur $F$ de la force exercée par l'air, après avoir déterminé l'accélération du parachutiste.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 1760,
+          "tolerance": 50,
+          "unite": "\\mathrm{N}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Relis la méthode « Comment appliquer la deuxième loi de Newton ? » : ici, le mouvement est connu et l'on cherche une force.",
+          "La force étant constante, l'accélération l'est aussi : $a_z = \\dfrac{\\Delta v_z}{\\Delta t} = \\dfrac{5{,}0 - v_1}{2{,}0}$. Le signe négatif traduit le freinage.",
+          "Forces : le poids, vers le bas, et la force de l'air, vers le haut. Projection sur $(Oz)$ orienté vers le bas : $m\\,g - F = m\\,a_z$.",
+          "Isole $F$ : $F = m\\,(g - a_z)$, avec $a_z \\approx -12{,}2\\ \\mathrm{m \\cdot s^{-2}}$. Attention : retrancher un nombre négatif revient à l'ajouter."
+        ],
+        "revoir": "l-newton-champ-uniforme-017",
+        "solution": "L'accélération est constante : $a_z = \\dfrac{5{,}0 - 29{,}4}{2{,}0} \\approx -12{,}2\\ \\mathrm{m \\cdot s^{-2}}$ ; elle est orientée vers le haut, le parachutiste freine.\n\nForces : le poids $m\\,\\vec{g}$, vers le bas, et la force de l'air $\\vec{F}$, verticale, vers le haut. La deuxième loi de Newton, projetée sur $(Oz)$ orienté vers le bas, donne $m\\,g - F = m\\,a_z$, d'où $F = m\\,(g - a_z) = 80 \\times (9{,}8 + 12{,}2) = 80 \\times 22{,}0 \\approx 1{,}8 \\times 10^3\\ \\mathrm{N}$."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Pendant la phase 2, le parachutiste descend toujours, alors que la force de l'air est plus grande que son poids. Est-ce contradictoire ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Non : la somme des forces, vers le haut, donne le sens de l'accélération, pas celui de la vitesse ; il descend de moins en moins vite",
+            "Oui : s'il descend, la somme des forces est forcément vers le bas",
+            "Oui : il devrait remonter dès que le parachute s'ouvre",
+            "Non : la force de l'air et le poids se compensent pendant la phase 2"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "La deuxième loi de Newton relie les forces à l'accélération : la somme des forces dit comment la vitesse change, pas dans quel sens le système se déplace.",
+            "La force de l'air réduit la vitesse vers le bas ; elle ne peut l'inverser qu'après l'avoir annulée, ce qui n'arrive pas ici : la vitesse descend à $5{,}0\\ \\mathrm{m \\cdot s^{-1}}$, puis reste constante.",
+            "Si les forces se compensaient, la vitesse serait constante ; or elle passe de $29{,}4$ à $5{,}0\\ \\mathrm{m \\cdot s^{-1}}$."
+          ]
+        },
+        "indices": [
+          "Relis le piège « La force n'est pas dans le sens de la vitesse ».",
+          "La somme des forces est vers le haut : quel est le sens de $\\vec{a}_G$ ?",
+          "La vitesse est vers le bas et l'accélération vers le haut : la valeur de la vitesse augmente-t-elle ou diminue-t-elle ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-023",
+        "solution": "Ce n'est pas contradictoire. La somme des forces est verticale, vers le haut : d'après la deuxième loi de Newton, $\\vec{a}_G$ l'est aussi. La vitesse, elle, reste dirigée vers le bas ; comme l'accélération est de sens contraire, la valeur de la vitesse diminue. Le parachutiste continue de descendre, de moins en moins vite."
+      },
+      {
+        "id": "q5",
+        "label": "5.",
+        "enonce": "Pendant la phase 3, que vaut la force exercée par l'air ? Justifie.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 784,
+          "tolerance": 10,
+          "unite": "\\mathrm{N}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Relis la définition « Équilibre d'un système » : que dire de la somme des forces quand $G$ a un mouvement rectiligne uniforme ?",
+          "Le mouvement est rectiligne uniforme : $\\vec{a}_G = \\vec{0}$, donc les forces se compensent.",
+          "La force de l'air compense le poids : elle a la même valeur, $m\\,g$."
+        ],
+        "revoir": "l-newton-champ-uniforme-020",
+        "solution": "Pendant la phase 3, le mouvement est rectiligne uniforme : $\\vec{a}_G = \\vec{0}$, et la deuxième loi de Newton donne $\\sum \\vec{F}_{\\text{ext}} = \\vec{0}$. La force de l'air compense le poids : elle est verticale, vers le haut, de valeur $F = m\\,g = 80 \\times 9{,}8 \\approx 7{,}8 \\times 10^2\\ \\mathrm{N}$."
+      },
+      {
+        "id": "q6",
+        "label": "6.",
+        "enonce": "À l'aide du théorème de l'énergie cinétique, calcule le travail de la force exercée par l'air pendant la phase 3. Que devient l'énergie mécanique du parachutiste ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": -392000,
+          "toleranceRelative": 0.02,
+          "unite": "\\mathrm{J}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Relis la propriété « Théorème de l'énergie cinétique et conservation de l'énergie mécanique » : écris-le pour la phase 3, avec deux forces.",
+          "La vitesse est constante : $\\Delta E_c = 0$. Donc $W(\\vec{P}) + W(\\text{air}) = 0$.",
+          "Pendant la phase 3, le parachutiste descend de $500\\ \\mathrm{m}$ (préambule) : le travail du poids est moteur, $W(\\vec{P}) = m\\,g \\times 500$. Déduis-en $W(\\text{air})$."
+        ],
+        "revoir": "l-newton-champ-uniforme-055",
+        "solution": "Théorème de l'énergie cinétique pour la phase 3 : $\\Delta E_c = W(\\vec{P}) + W(\\text{air})$. La vitesse étant constante, $\\Delta E_c = 0$. Pendant cette phase, le système descend de $h = 500\\ \\mathrm{m}$, jusqu'au sol : $W(\\vec{P}) = m\\,g\\,h = 80 \\times 9{,}8 \\times 500 = 3{,}92 \\times 10^5\\ \\mathrm{J}$. Donc $W(\\text{air}) = -m\\,g\\,h \\approx -3{,}9 \\times 10^5\\ \\mathrm{J}$.\n\nL'énergie cinétique ne change pas et l'énergie potentielle de pesanteur diminue : l'énergie mécanique diminue de $3{,}9 \\times 10^5\\ \\mathrm{J}$, transférée à l'air par les frottements."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-031",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 3,
+    "notions": ["n-newton-champ-uniforme-pesanteur", "n-newton-champ-uniforme-centre-masse-referentiel", "n-newton-champ-uniforme-deuxieme-loi"],
+    "capacites": ["bo-pc-champ-uniforme-07", "bo-pc-champ-uniforme-01", "bo-pc-newton-01", "bo-pc-newton-02", "bo-pc-newton-06", "bo-pc-newton-03"],
+    "titre": "Résolution de problème : franchir un ravin à moto",
+    "duree": 25,
+    "calculatrice": true,
+    "ordre": 310,
+    "preambule": "Un cascadeur veut franchir un ravin à moto. Il quitte le tremplin au point $A$ avec une vitesse $\\vec{v}_0$ qui fait un angle $\\alpha = 30^\\circ$ avec l'horizontale. Il doit se poser sur l'autre bord, au point $B$, à la même altitude que $A$ et à une distance horizontale $D = 20\\ \\mathrm{m}$. Le système {moto + pilote} a une masse $m = 250\\ \\mathrm{kg}$. On néglige les actions de l'air pendant le saut, et l'on confond la position du centre de masse avec $A$ au départ et avec $B$ à l'arrivée.\n\nDonnées : $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$ ; $\\sin 30^\\circ = 0{,}50$ ; $\\cos 30^\\circ \\approx 0{,}87$ ; $1\\ \\mathrm{m \\cdot s^{-1}} = 3{,}6\\ \\mathrm{km \\cdot h^{-1}}$.",
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Pendant le saut, la moto tourne un peu sur elle-même et le pilote se penche. Quel point choisir pour étudier le mouvement d'ensemble ? Dans quel référentiel se placer, et pourquoi peut-on le considérer comme galiléen ?",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Relis la définition « Centre de masse d'un système » : quel point représente le mouvement d'ensemble du système ?",
+          "Les points de la roue ou du casque ont des mouvements compliqués ; le centre de masse, lui, suit une trajectoire simple. Pour le référentiel, pense au sol.",
+          "Compare la durée du saut, quelques secondes au plus, à la durée d'un tour de la Terre sur elle-même."
+        ],
+        "revoir": "l-newton-champ-uniforme-003",
+        "solution": "On étudie le mouvement du centre de masse $G$ du système {moto + pilote} : c'est le point qui représente la répartition de sa masse, et son mouvement est simple, alors que celui d'un point de la roue ou du casque est compliqué par les rotations.\n\nOn se place dans le référentiel terrestre. Le saut dure au plus quelques secondes, très peu devant un jour, durée d'un tour de la Terre sur elle-même : la rotation de la Terre a un effet négligeable, et ce référentiel peut être considéré comme galiléen."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Dans un repère d'origine $A$, d'axe $(Ox)$ horizontal vers $B$ et d'axe $(Oy)$ vertical vers le haut, avec $t = 0$ au départ, établis les équations horaires $x(t)$ et $y(t)$ du mouvement de $G$. Que devient la masse du système dans ces équations ?",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Suis la méthode « Comment établir les équations horaires d'un mouvement dans un champ uniforme ? » : commence par la deuxième loi de Newton, le poids étant la seule force.",
+          "$m\\,\\vec{g} = m\\,\\vec{a}_G$ donne $a_x = 0$ et $a_y = -g$. Coordonnées de $\\vec{v}_0$ : $v_0 \\cos\\alpha$ et $v_0 \\sin\\alpha$.",
+          "Deux primitives successives sur chaque axe, avec $x(0) = 0$ et $y(0) = 0$.",
+          "Regarde l'étape où tu obtiens $\\vec{a}_G$ : que s'est-il passé avec $m$ ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-030",
+        "solution": "Système {moto + pilote}, de centre de masse $G$ ; référentiel terrestre, considéré comme galiléen. Seule force : le poids $m\\,\\vec{g}$. Deuxième loi de Newton : $m\\,\\vec{g} = m\\,\\vec{a}_G$, d'où, en simplifiant par $m$, $\\vec{a}_G = \\vec{g}$ : $a_x = 0$ et $a_y = -g$.\n\nAvec $v_{x0} = v_0 \\cos\\alpha$ et $v_{y0} = v_0 \\sin\\alpha$ : $v_x(t) = v_0 \\cos\\alpha$ et $v_y(t) = -g\\,t + v_0 \\sin\\alpha$. Puis, avec $x(0) = y(0) = 0$ :\n\n$$x(t) = v_0 \\cos\\alpha \\; t \\qquad y(t) = -\\frac{1}{2}\\,g\\,t^2 + v_0 \\sin\\alpha \\; t$$\n\nLa masse s'est simplifiée : elle n'apparaît pas dans les équations horaires."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "À quelle vitesse minimale, en $\\mathrm{km \\cdot h^{-1}}$, le cascadeur doit-il quitter le tremplin pour atteindre $B$ ? Toute démarche, même partielle, sera valorisée.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 54,
+          "tolerance": 1,
+          "unite": "\\mathrm{km \\cdot h^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "$B$ est à la même altitude que $A$ : à quelle date $t_B$ la moto revient-elle à $y = 0$ ? Utilise $y(t)$ de la question 2.",
+          "$y(t) = t\\,\\left(-\\frac{1}{2}\\,g\\,t + v_0 \\sin\\alpha\\right) = 0$ avec $t \\neq 0$ donne $t_B = \\dfrac{2\\,v_0 \\sin\\alpha}{g}$.",
+          "À cette date, la moto doit avoir parcouru au moins $D$ : $x(t_B) = \\dfrac{2\\,v_0^2 \\sin\\alpha \\cos\\alpha}{g} \\geq D$. Isole $v_0^2$.",
+          "$v_0^2 \\geq \\dfrac{g\\,D}{2 \\sin\\alpha \\cos\\alpha} = \\dfrac{9{,}8 \\times 20}{2 \\times 0{,}50 \\times 0{,}87}$ : calcule, prends la racine carrée, puis multiplie par $3{,}6$."
+        ],
+        "revoir": "l-newton-champ-uniforme-033",
+        "solution": "La moto revient à l'altitude de $A$ quand $y(t) = 0$, soit $t\\,\\left(-\\frac{1}{2}\\,g\\,t + v_0 \\sin\\alpha\\right) = 0$. En dehors du départ, $t_B = \\dfrac{2\\,v_0 \\sin\\alpha}{g}$. Elle a alors parcouru $x(t_B) = v_0 \\cos\\alpha \\times \\dfrac{2\\,v_0 \\sin\\alpha}{g} = \\dfrac{2\\,v_0^2 \\sin\\alpha \\cos\\alpha}{g}$.\n\nPour atteindre $B$, il faut $x(t_B) \\geq D$, soit $v_0^2 \\geq \\dfrac{g\\,D}{2 \\sin\\alpha \\cos\\alpha} = \\dfrac{9{,}8 \\times 20}{2 \\times 0{,}50 \\times 0{,}87} \\approx 225\\ \\mathrm{m^2 \\cdot s^{-2}}$. D'où $v_0 \\geq 15{,}0\\ \\mathrm{m \\cdot s^{-1}}$, soit $15{,}0 \\times 3{,}6 \\approx 54\\ \\mathrm{km \\cdot h^{-1}}$.\n\nEn pratique, le cascadeur partira un peu plus vite, pour garder une marge : les actions de l'air, négligées ici, raccourcissent le saut."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Pour pouvoir partir moins vite, un ami propose d'alléger la moto. Qu'en penses-tu ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "C'est inutile : la masse s'est simplifiée, le mouvement de $G$ n'en dépend pas quand l'air est négligé",
+            "C'est utile : une moto plus légère va plus loin",
+            "C'est utile : le poids diminue, donc la moto retombe moins vite",
+            "Il faudrait au contraire alourdir la moto, pour qu'elle garde mieux sa vitesse"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "Les équations horaires de la question 2 ne contiennent pas $m$ : à vitesse de départ égale, la trajectoire est la même.",
+            "Le poids diminue, mais la masse à mettre en mouvement aussi : l'accélération reste $\\vec{g}$, quelle que soit la masse.",
+            "La masse ne change pas le mouvement de $G$ en chute libre : l'alourdir ne sert à rien non plus."
+          ]
+        },
+        "indices": [
+          "Relis la propriété « Chute libre dans un champ de pesanteur uniforme » : de quoi l'accélération ne dépend-elle pas ?",
+          "Regarde les équations horaires de la question 2 : la masse $m$ y apparaît-elle ?",
+          "La vitesse minimale trouvée à la question 3 dépend de $g$, $D$ et $\\alpha$ : dépend-elle de $m$ ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-027",
+        "solution": "C'est inutile. En chute libre, $\\vec{a}_G = \\vec{g}$ ne dépend pas de la masse : si le poids diminue, la masse à mettre en mouvement diminue dans la même proportion. Les équations horaires, et donc la vitesse minimale de $54\\ \\mathrm{km \\cdot h^{-1}}$, ne dépendent que de $g$, $D$ et $\\alpha$."
+      }
+    ]
+  },
+  {
+    "id": "x-newton-champ-uniforme-032",
+    "chapitre": "newton-champ-uniforme",
+    "niveau": 3,
+    "notions": ["n-newton-champ-uniforme-champ-electrique", "n-newton-champ-uniforme-energie", "n-newton-champ-uniforme-pesanteur"],
+    "capacites": ["bo-pc-champ-uniforme-03", "bo-pc-champ-uniforme-02", "bo-pc-champ-uniforme-09", "bo-pc-champ-uniforme-11", "bo-pc-champ-uniforme-05", "bo-pc-champ-uniforme-08"],
+    "titre": "Accélérer, puis dévier un faisceau d'électrons",
+    "duree": 30,
+    "calculatrice": true,
+    "ordre": 320,
+    "preambule": "Dans un tube à électrons, des électrons quittent la cathode avec une vitesse négligeable. Ils sont accélérés en ligne droite par une tension $U_1 = 1{,}6 \\times 10^3\\ \\mathrm{V}$, puis franchissent l'anode avec une vitesse $v_0$. Ils entrent alors au point $O$, à mi-distance des armatures horizontales d'un condensateur plan, avec une vitesse horizontale (voir la figure). Ces armatures ont une longueur $L = 8{,}0\\ \\mathrm{cm}$ et sont distantes de $d = 2{,}0\\ \\mathrm{cm}$ ; la tension entre elles vaut $U_2 = 1{,}5 \\times 10^2\\ \\mathrm{V}$, l'armature du haut étant positive. Repère $(O\\,;\\,\\vec{i},\\,\\vec{j})$ : $\\vec{i}$ horizontal dans le sens de $\\vec{v}_0$, $\\vec{j}$ vertical vers le haut ; $t = 0$ à l'entrée en $O$. Le référentiel terrestre est considéré comme galiléen.\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; masse de l'électron $m = 9{,}1 \\times 10^{-31}\\ \\mathrm{kg}$ ; $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$ ; entre des armatures distantes de $d$, $E = \\dfrac{U}{d}$.",
+    "figure": {
+      "type": "image",
+      "data": {
+        "src": "terminale/physique-chimie/newton-champ-uniforme/condensateur-plan.svg",
+        "alt": "Deux armatures horizontales, parallèles, séparées par la distance d : l'armature du haut porte des signes plus, celle du bas des signes moins. Une tension U est appliquée entre elles. Entre les armatures, des lignes de champ verticales, parallèles et également espacées, sont orientées vers le bas : c'est le champ électrique uniforme E. Un électron entre au point O, à mi-hauteur, avec une vitesse v0 horizontale. Il subit une force F verticale, vers le haut, et sa trajectoire s'incurve vers l'armature positive.",
+        "width": 560,
+        "height": 300
+      },
+      "caption": "Le condensateur de déviation : la tension notée U sur la figure est ici la tension U₂."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "label": "1.",
+        "enonce": "Calcule la vitesse $v_0$ des électrons à la sortie du canon.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 2.37e7,
+          "toleranceRelative": 0.03,
+          "unite": "\\mathrm{m \\cdot s^{-1}}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Relis la propriété « Théorème de l'énergie cinétique pour une particule chargée » : que vaut le travail de la force électrique entre la cathode et l'anode ?",
+          "Le poids étant négligeable et la vitesse de départ aussi : $\\frac{1}{2}\\,m\\,v_0^2 = e\\,U_1$.",
+          "Isole $v_0 = \\sqrt{\\dfrac{2\\,e\\,U_1}{m}}$, puis calcule $\\dfrac{2 \\times 1{,}6 \\times 10^{-19} \\times 1{,}6 \\times 10^3}{9{,}1 \\times 10^{-31}}$ avant de prendre la racine."
+        ],
+        "revoir": "l-newton-champ-uniforme-058",
+        "solution": "Théorème de l'énergie cinétique entre la cathode et l'anode, le poids étant négligeable : $\\frac{1}{2}\\,m\\,v_0^2 - 0 = e\\,U_1$. Donc $v_0 = \\sqrt{\\dfrac{2\\,e\\,U_1}{m}} = \\sqrt{\\dfrac{2 \\times 1{,}6 \\times 10^{-19} \\times 1{,}6 \\times 10^3}{9{,}1 \\times 10^{-31}}} \\approx \\sqrt{5{,}6 \\times 10^{14}} \\approx 2{,}4 \\times 10^7\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "id": "q2",
+        "label": "2.",
+        "enonce": "Entre les armatures, compare la force électrique au poids de l'électron, puis établis les coordonnées de son vecteur accélération en fonction de $e$, $U_2$, $m$ et $d$.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Calcule $E = \\dfrac{U_2}{d}$, puis la valeur $F = e\\,E$ de la force électrique, et celle du poids $P = m\\,g$.",
+          "$F = 1{,}2 \\times 10^{-15}\\ \\mathrm{N}$ et $P \\approx 8{,}9 \\times 10^{-30}\\ \\mathrm{N}$ : fais le rapport $\\dfrac{F}{P}$ et conclus.",
+          "Le champ est vers le bas et la charge négative : $\\vec{F} = -e\\,\\vec{E}$ est vers le haut. Applique la deuxième loi de Newton avec cette seule force."
+        ],
+        "revoir": "l-newton-champ-uniforme-044",
+        "solution": "$E = \\dfrac{U_2}{d} = \\dfrac{1{,}5 \\times 10^2}{2{,}0 \\times 10^{-2}} = 7{,}5 \\times 10^3\\ \\mathrm{V \\cdot m^{-1}}$, d'où $F = e\\,E = 1{,}6 \\times 10^{-19} \\times 7{,}5 \\times 10^3 = 1{,}2 \\times 10^{-15}\\ \\mathrm{N}$. Le poids vaut $P = m\\,g = 9{,}1 \\times 10^{-31} \\times 9{,}8 \\approx 8{,}9 \\times 10^{-30}\\ \\mathrm{N}$. Le rapport $\\dfrac{F}{P}$ est de l'ordre de $10^{14}$ : le poids est négligeable.\n\nLe champ est vertical, vers le bas : $\\vec{E} = -E\\,\\vec{j}$. Seule force : $\\vec{F} = -e\\,\\vec{E} = e\\,E\\,\\vec{j}$. Deuxième loi de Newton : $\\vec{a} = \\dfrac{e\\,E}{m}\\,\\vec{j}$, soit $a_x = 0$ et $a_y = \\dfrac{e\\,U_2}{m\\,d}$."
+      },
+      {
+        "id": "q3",
+        "label": "3.",
+        "enonce": "Établis l'équation de la trajectoire, puis montre que la déviation verticale à la sortie des armatures vaut $y_S = \\dfrac{U_2\\,L^2}{4\\,d\\,U_1}$.",
+        "reponse": { "type": "redaction" },
+        "indices": [
+          "Établis d'abord les équations horaires : $x(t) = v_0\\,t$ et $y(t) = \\frac{1}{2}\\,a_y\\,t^2$, avec $v_{y0} = 0$ et un départ en $O$.",
+          "Élimine $t$ : $y = \\dfrac{a_y}{2\\,v_0^2}\\,x^2$. À la sortie, $x = L$.",
+          "Remplace $a_y$ par $\\dfrac{e\\,U_2}{m\\,d}$ et $v_0^2$ par $\\dfrac{2\\,e\\,U_1}{m}$, trouvé à la question 1.",
+          "Dans le quotient obtenu, $e$ et $m$ apparaissent en haut et en bas : simplifie."
+        ],
+        "revoir": "l-newton-champ-uniforme-034",
+        "solution": "Primitives de $a_x = 0$ et $a_y$, avec $v_{x0} = v_0$, $v_{y0} = 0$ et $x(0) = y(0) = 0$ : $x(t) = v_0\\,t$ et $y(t) = \\frac{1}{2}\\,a_y\\,t^2$. Avec $t = \\dfrac{x}{v_0}$ : $y = \\dfrac{a_y}{2\\,v_0^2}\\,x^2$, une portion de parabole.\n\nÀ la sortie, $x = L$ :\n\n$$y_S = \\frac{a_y\\,L^2}{2\\,v_0^2} = \\frac{e\\,U_2}{m\\,d} \\times \\frac{L^2}{2} \\times \\frac{m}{2\\,e\\,U_1} = \\frac{U_2\\,L^2}{4\\,d\\,U_1}$$\n\nLa déviation ne dépend ni de la charge, ni de la masse de la particule : seulement des tensions et des dimensions du dispositif."
+      },
+      {
+        "id": "q4",
+        "label": "4.",
+        "enonce": "Calcule la déviation $y_S$, en millimètres.",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 7.5,
+          "tolerance": 0.1,
+          "unite": "\\mathrm{mm}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Utilise l'expression de la question 3, avec toutes les longueurs en mètres.",
+          "$y_S = \\dfrac{1{,}5 \\times 10^2 \\times (8{,}0 \\times 10^{-2})^2}{4 \\times 2{,}0 \\times 10^{-2} \\times 1{,}6 \\times 10^3}$.",
+          "Le numérateur vaut $0{,}96$ et le dénominateur $1{,}28 \\times 10^2$ : divise, puis convertis en millimètres."
+        ],
+        "revoir": "l-newton-champ-uniforme-044",
+        "solution": "$y_S = \\dfrac{1{,}5 \\times 10^2 \\times (8{,}0 \\times 10^{-2})^2}{4 \\times 2{,}0 \\times 10^{-2} \\times 1{,}6 \\times 10^3} = \\dfrac{0{,}96}{1{,}28 \\times 10^2} = 7{,}5 \\times 10^{-3}\\ \\mathrm{m}$, soit $7{,}5\\ \\mathrm{mm}$, vers le haut. C'est moins que $\\dfrac{d}{2} = 10\\ \\mathrm{mm}$ : les électrons sortent sans toucher l'armature."
+      },
+      {
+        "id": "q5",
+        "label": "5.",
+        "enonce": "Quelle valeur maximale peut-on donner à $U_2$ pour que les électrons ne heurtent pas l'armature positive ?",
+        "reponse": {
+          "type": "numerique",
+          "valeur": 200,
+          "tolerance": 3,
+          "unite": "\\mathrm{V}",
+          "chiffresSignificatifs": 2
+        },
+        "indices": [
+          "Les électrons entrent à mi-distance : ils heurtent l'armature si leur déviation atteint $\\dfrac{d}{2}$.",
+          "Écris la condition $y_S < \\dfrac{d}{2}$ avec l'expression de la question 3, puis isole $U_2$.",
+          "$U_2 < \\dfrac{2\\,d^2\\,U_1}{L^2}$ : remplace par les valeurs, en mètres."
+        ],
+        "revoir": "l-newton-champ-uniforme-044",
+        "solution": "Il faut $y_S < \\dfrac{d}{2}$, soit $\\dfrac{U_2\\,L^2}{4\\,d\\,U_1} < \\dfrac{d}{2}$, d'où $U_2 < \\dfrac{2\\,d^2\\,U_1}{L^2} = \\dfrac{2 \\times (2{,}0 \\times 10^{-2})^2 \\times 1{,}6 \\times 10^3}{(8{,}0 \\times 10^{-2})^2} = 2{,}0 \\times 10^2\\ \\mathrm{V}$. On retrouve que $y_S$ est proportionnelle à $U_2$ : $7{,}5\\ \\mathrm{mm}$ pour $150\\ \\mathrm{V}$, donc $10\\ \\mathrm{mm}$ pour $200\\ \\mathrm{V}$."
+      },
+      {
+        "id": "q6",
+        "label": "6.",
+        "enonce": "Sans changer $U_2$ ni les armatures, comment augmenter la déviation ?",
+        "reponse": {
+          "type": "qcm",
+          "choix": [
+            "Diminuer la tension d'accélération $U_1$",
+            "Augmenter la tension d'accélération $U_1$",
+            "Remplacer les électrons par des ions plus lourds, accélérés par la même tension",
+            "Inverser le signe de la tension $U_2$"
+          ],
+          "bonne": 0,
+          "pourquoiFaux": [
+            null,
+            "$y_S$ est inversement proportionnelle à $U_1$ : des électrons plus rapides restent moins longtemps entre les armatures et sont moins déviés.",
+            "$y_S$ ne dépend ni de la masse, ni de la charge : des ions accélérés par la même tension seraient déviés de la même distance (vers le bas, s'ils sont positifs).",
+            "Inverser la tension inverse le champ : la déviation change de sens, vers le bas, mais garde la même valeur."
+          ]
+        },
+        "indices": [
+          "Regarde l'expression $y_S = \\dfrac{U_2\\,L^2}{4\\,d\\,U_1}$ : de quelles grandeurs dépend-elle ?",
+          "$U_2$, $L$ et $d$ sont fixés : il ne reste qu'une grandeur sur laquelle agir.",
+          "$U_1$ est au dénominateur : faut-il l'augmenter ou la diminuer pour augmenter $y_S$ ?"
+        ],
+        "revoir": "l-newton-champ-uniforme-042",
+        "solution": "D'après $y_S = \\dfrac{U_2\\,L^2}{4\\,d\\,U_1}$, à $U_2$, $L$ et $d$ fixés, la déviation est inversement proportionnelle à $U_1$. Il faut diminuer $U_1$ : les électrons, plus lents, restent plus longtemps entre les armatures et sont davantage déviés."
+      }
+    ]
+  }
+]
